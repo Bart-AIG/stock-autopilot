@@ -1,22 +1,28 @@
-# Joint leveraged-ETF signal: 1:09 pm CT Fri Nov 27
+# Joint leveraged-ETF signal: 9:11 am CT Mon Nov 30
 
-Reading after the close. Session 2026-11-27. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
+Reading during the session (live prices stand in for today's close). Session 2026-11-30. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
 Advisory only. Ryan places every joint trade himself.
 
-**This run:** Friday update, on the close
+## Live, if it closed now
+
+| Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
+|---|---|---|---|---|---|---|---|---|
+| SPY (UPRO) | 731.10 | 733.59 | -0.3% | OFF since 2026-11-19 | 748.26 | 718.92 | 32% | 52% |
+| QQQ (TQQQ) | 655.26 | 683.96 | -4.2% | OFF since 2026-11-05 | 697.64 | 670.28 | 48% | 35% |
+| SOXX (SOXL) | 137.59 | 161.38 | -14.7% | OFF since 2026-11-02 | 164.60 | 158.15 | 98% | 17% |
 
 ## On the last completed close
 
 | Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
 |---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 728.97 | 733.35 | -0.6% | OFF since 2026-11-19 | 748.01 | 718.68 | 32% | 51% |
+| SPY (UPRO) | 728.32 | 733.34 | -0.7% | OFF since 2026-11-19 | 748.01 | 718.68 | 32% | 51% |
 | QQQ (TQQQ) | 650.99 | 683.69 | -4.8% | OFF since 2026-11-05 | 697.36 | 670.01 | 49% | 34% |
 | SOXX (SOXL) | 134.07 | 161.27 | -16.9% | OFF since 2026-11-02 | 164.50 | 158.05 | 102% | 16% |
 
 ## What the rule says
 
-- **UPRO** (core): hold no UPRO; turns ON above 748.01
-- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 697.36
-- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 164.50
+- **UPRO** (core): hold no UPRO; turns ON above 748.26
+- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 697.64
+- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 164.60
 
 The signal is the close: a live price past a line is a heads-up, decided at about 2:45 pm CT or on the close. Size = share of that fund's part of the sleeve held in the 3x fund, the rest in cash. Never fund it with margin.
