@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-11-25T18:03:30Z",
+  "updated_utc": "2026-11-30T19:04:00Z",
   "positions": [
     {
       "symbol": "ILMN",
@@ -93,6 +93,45 @@
         "iv": 0.4197,
         "dte": 204,
         "notified": "2026-11-25T14:3xZ, once"
+      }
+    },
+    {
+      "symbol": "SOXL",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "664e7757-c0ff-4a87-908f-4e22f13d1db7",
+      "option_type": "put",
+      "strike": 40.0,
+      "expiration_date": "2026-12-04",
+      "contracts": 1,
+      "entry_date": "2026-11-30",
+      "entry_premium_blended": 3.22,
+      "total_cost_basis_usd": 322.0,
+      "max_loss": 322.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 3.22,
+          "cost_usd": 322.0,
+          "filled_utc": "2026-11-30T18:48:50.036Z",
+          "order_id": "6b0dc511-9ed4-4ed3-9feb-3b7991442377"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false): limit 3.25 gfd placed 18:48:49Z, filled 3.22. Long put, 4 DTE. He placed his own sell-to-close limit 3.50 gfd at 19:01:10Z (order 6b0dc7f6, open). Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py; its $322 cost cut sleeve money from ~2724 to 2402. Opposite exposure to LEVX's SOXL night leg if that leg is on tonight.",
+      "_current_state": {
+        "asof_utc": "2026-11-30T19:01:26Z",
+        "mark": 3.3,
+        "bid": 3.25,
+        "ask": 3.35,
+        "value_usd": 330.0,
+        "pnl_usd": 8.0,
+        "delta": -0.4369,
+        "theta": -0.4241,
+        "iv": 2.0716,
+        "pending_sell": "limit 3.50 x1 gfd (Ryan's)"
       }
     }
   ],
@@ -2564,22 +2603,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9121621601259073,
+      "index": 0.9123798607248013,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -10.75,
+      "drawdown_pct": -10.73,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-11-30T18:47:00Z",
-        "sleeve_pnl": 31.53,
+        "utc": "2026-11-30T19:02:30Z",
+        "sleeve_pnl": 32.18,
         "realized": 26.36,
-        "unrealized": 5.17,
-        "sleeve_money": 2723.49,
-        "total_value": 3608.49,
-        "user_value": 885.0
+        "unrealized": 5.82,
+        "sleeve_money": 2402.09,
+        "total_value": 3617.09,
+        "user_value": 1215.0
       },
       "marks": {
         "day": "2026-11-30",
