@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-11-27T20:40Z",
+  "asof_utc": "2026-11-30T20:35Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -12,24 +12,6 @@
     "182791678945": "ira_traditional (managed)"
   },
   "lockouts": {
-    "AMZN": {
-      "loss_usd": -945.93,
-      "last_loss_sale": "2026-10-29",
-      "sales": 1,
-      "clear": "2026-11-29"
-    },
-    "IONQ": {
-      "loss_usd": -134.55,
-      "last_loss_sale": "2026-10-30",
-      "sales": 1,
-      "clear": "2026-11-30"
-    },
-    "SNDK": {
-      "loss_usd": -444.48,
-      "last_loss_sale": "2026-10-30",
-      "sales": 1,
-      "clear": "2026-11-30"
-    },
     "GOOGL": {
       "loss_usd": -43.65,
       "last_loss_sale": "2026-11-04",
@@ -277,26 +259,6 @@
       "managed": false
     },
     {
-      "symbol": "AMZN",
-      "account": "116713985343",
-      "buy_date": "2026-10-30",
-      "shares": 130.0,
-      "after_sale": true,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "AMZN",
-      "account": "181054271778",
-      "buy_date": "2026-11-05",
-      "shares": 0.538,
-      "after_sale": true,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
       "symbol": "APLD",
       "account": "116713985343",
       "buy_date": "2026-11-25",
@@ -477,16 +439,6 @@
       "managed": false
     },
     {
-      "symbol": "IONQ",
-      "account": "116713985343",
-      "buy_date": "2026-10-28",
-      "shares": 30.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
       "symbol": "IREN",
       "account": "116713985343",
       "buy_date": "2026-11-24",
@@ -649,8 +601,8 @@
     {
       "symbol": "QQQ",
       "account": "116713985343",
-      "buy_date": "2026-11-27",
-      "shares": 0.3333,
+      "buy_date": "2026-11-30",
+      "shares": 0.3409,
       "after_sale": true,
       "permanent": false,
       "recurring": true,
@@ -659,8 +611,8 @@
     {
       "symbol": "QQQI",
       "account": "116713985343",
-      "buy_date": "2026-11-27",
-      "shares": 697.7567,
+      "buy_date": "2026-11-30",
+      "shares": 697.8582,
       "after_sale": true,
       "permanent": false,
       "recurring": true,
@@ -669,8 +621,8 @@
     {
       "symbol": "RBRK",
       "account": "116713985343",
-      "buy_date": "2026-11-25",
-      "shares": 10.0,
+      "buy_date": "2026-11-30",
+      "shares": 85.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -681,16 +633,6 @@
       "account": "116713985343",
       "buy_date": "2026-11-05",
       "shares": 30.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "SNDK",
-      "account": "116713985343",
-      "buy_date": "2026-10-27",
-      "shares": 3.0,
       "after_sale": false,
       "permanent": false,
       "recurring": false,
@@ -787,34 +729,53 @@
     "MPWR": "2026-12-25",
     "NFLX": "2026-12-26",
     "NVDA": "2026-12-26",
-    "QQQ": "2026-12-28",
-    "QQQI": "2026-12-28",
-    "RBRK": "2026-12-26",
+    "QQQ": "2026-12-31",
+    "QQQI": "2026-12-31",
+    "RBRK": "2026-12-31",
     "SKHY": "2026-12-26",
     "SPCX": "2026-12-26"
   },
   "last_events": {
-    "locked": [
-      "ANT",
-      "KTOS"
-    ],
+    "locked": [],
     "cleared": [
-      "CRCL"
+      "AMZN",
+      "IONQ",
+      "SNDK"
     ],
     "extended": []
   },
   "lots_cache": {
-    "date": "2026-11-27",
+    "date": "2026-11-30",
     "data": {
+      "RBRK": {
+        "shares": 78.0,
+        "st_shares": 78.0,
+        "lt_shares": 0.0,
+        "loss_shares": 75.0,
+        "loss_usd": -75.0,
+        "gain_usd": 8.01,
+        "recent_shares": 78.0,
+        "next_lt": "2027-11-26"
+      },
       "META": {
         "shares": 17.0,
         "st_shares": 17.0,
         "lt_shares": 0.0,
         "loss_shares": 17.0,
-        "loss_usd": -3104.88,
+        "loss_usd": -3067.74,
         "gain_usd": 0.0,
         "recent_shares": 17.0,
         "next_lt": "2027-11-24"
+      },
+      "AMZN": {
+        "shares": 86.9167,
+        "st_shares": 86.9167,
+        "lt_shares": 0.0,
+        "loss_shares": 30.0,
+        "loss_usd": -73.5,
+        "gain_usd": 1175.99,
+        "recent_shares": 0.0,
+        "next_lt": "2027-02-07"
       },
       "APLD": {
         "shares": 25.0,
@@ -822,7 +783,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 12.87,
+        "gain_usd": 18.38,
         "recent_shares": 25.0,
         "next_lt": "2027-11-26"
       },
@@ -832,19 +793,9 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 13.7,
+        "gain_usd": 9.35,
         "recent_shares": 10.0,
         "next_lt": "2027-11-26"
-      },
-      "AMZN": {
-        "shares": 86.9167,
-        "st_shares": 86.9167,
-        "lt_shares": 0.0,
-        "loss_shares": 30.0,
-        "loss_usd": -181.5,
-        "gain_usd": 971.09,
-        "recent_shares": 50.0,
-        "next_lt": "2027-02-07"
       },
       "NFLX": {
         "shares": 75.0,
@@ -852,27 +803,17 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 160.5,
+        "gain_usd": 202.87,
         "recent_shares": 75.0,
-        "next_lt": "2027-11-26"
-      },
-      "RBRK": {
-        "shares": 3.0,
-        "st_shares": 3.0,
-        "lt_shares": 0.0,
-        "loss_shares": 3.0,
-        "loss_usd": -3.24,
-        "gain_usd": 0.0,
-        "recent_shares": 3.0,
         "next_lt": "2027-11-26"
       },
       "BE": {
         "shares": 4.0,
         "st_shares": 4.0,
         "lt_shares": 0.0,
-        "loss_shares": 4.0,
-        "loss_usd": -16.04,
-        "gain_usd": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 6.78,
         "recent_shares": 4.0,
         "next_lt": "2027-11-26"
       },
@@ -882,7 +823,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 38.37,
+        "gain_usd": 65.72,
         "recent_shares": 3.0,
         "next_lt": "2027-11-26"
       },
@@ -890,9 +831,9 @@
         "shares": 10.0,
         "st_shares": 10.0,
         "lt_shares": 0.0,
-        "loss_shares": 10.0,
-        "loss_usd": -13.7,
-        "gain_usd": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 42.9,
         "recent_shares": 10.0,
         "next_lt": "2027-11-26"
       },
@@ -902,7 +843,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 391.74,
+        "gain_usd": 563.26,
         "recent_shares": 5.0,
         "next_lt": "2027-11-25"
       },
@@ -912,11 +853,11 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 74.2,
+        "gain_usd": 305.55,
         "recent_shares": 35.0,
         "next_lt": "2027-11-24"
       }
     }
   },
-  "_run_note_2026-11-27": "Incremental update: lockouts = 2026-11-26 run's lockouts (dropping those whose clear date is today or earlier) plus today's joint loss sales from get_pnl_trade_history(span=week) (ANT -$273.94, KTOS -$5.75); buys = 2026-11-26 buys plus every filled order since 2026-11-26T20:00Z in all 7 accounts (only the joint had any: KTOS buy, QQQ/QQQI $5 recurring). Loss totals may still include a sale that left the 30-day window today (none did: CRCL, the only 10-27 sale, cleared). Tax lots re-read for all 11 joint stock holdings."
+  "_run_note_2026-11-30": "Incremental update: lockouts = 2026-11-27 run's lockouts minus those clear on or before today (AMZN, IONQ, SNDK); get_pnl_trade_history(span=week) shows no joint loss sale since 2026-11-27. Buys = 2026-11-27 buys plus every filled order since 2026-11-27T20:00Z in all 7 accounts (only the joint had any: RBRK 75 sh bought by Ryan 2026-11-30 at $118.82 inside the RBRK lockout (loss sale 2026-11-25, -$738), QQQ/QQQI $5 recurring). Agentic account read at ~20:33Z, during the sleeve decision window: later agentic fills today are not counted. Tax lots re-read for all 11 joint stock holdings."
 }
