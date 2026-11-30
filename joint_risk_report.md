@@ -1,48 +1,53 @@
-RISK RED (11) - margin cleared after Friday's sells; SPY back above 729, but QQQ still under 666 and AMZN is now 42% of the book
+RISK RED (11) - margin is back ($7,857) after today's 75-share RBRK buy, and RBRK reports after the close; SPY dipped through 729 at 10:32 ET
 
-**Joint risk watch, 2026-11-30 14:45Z (9:45 ET), Monday's first run.** Advisory only. Nothing was placed. Any sale is for you to place in-app.
+**Joint risk watch, 2026-11-30 15:45Z (10:45 ET).** Advisory only. Nothing was placed. Any sale is for you to place in-app.
 
-## What changed since Friday
-- **Your Friday sells (16:48-17:06Z, after the last report) paid off the margin.** You sold KTOS (all 50, the day's buy), MU, MUU, half of APLD, 22 SKHY, 20 SPCX, 7 RBRK, 8 BE, 12 MPWR and 200 ANT. Cash went from -$43,234 to **+$1,054**. Account value is $54,001. Ladder stage 4's first step (margin to zero) is **done**.
-- **Score 14 -> 11, still RED.** SPY is back above 729 (731.68, -2 points). VIXY is back under 21.15 (20.89); the VIX itself is 23.32, which scores 1 point.
-- Overnight alerts: VIXY fired 12:00Z (premarket) and is already back under. META fell under its 200-day at the open (that is a per-holding alert and does not score risk).
-- **META improved from WEAK to WATCH**: it is back above its 200-day (637 vs about 630). No holding turned WEAK.
+## What changed since 9:45 ET
+- **Margin is back.** RBRK shows 75 shares bought today (78 held, average cost $118.27, about $9.25k, now 15% of the book). Cash went from +$1,054 this morning to **-$7,857**. Friday's sells had cleared the margin; this buy borrowed $7.9k again.
+- **RBRK reports today after the close.** The whole $9.25k position goes through the print, and $7.9k of it is borrowed money. Holding through earnings is your call. If the gap goes against you, the loss falls on margin.
+- **SPY < 729 fired at 15:32Z (728.95).** SPY is back at 730.80, so it scores 0 for now. Score stays 11, tier RED.
+- VIXY is 21.10, just under its 21.15 alert. The VIX itself is 23.49 (1 point).
+- Health: RBRK moved WATCH -> OK (back above its 50-day on today's +5%). SKHY and SPCX moved WEAK -> WATCH (back above their 200-day). No name turned WEAK.
 
-## Benchmarks (live, 14:42Z)
+## Benchmarks (live, 15:42Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| QQQ < 733 / 704.88 / 666 | | 656.16 | all broken (1.5% under 666) |
-| QQQ < 20-day / 50-day | 663.51 / 705.73 | 656.16 | broken |
-| SPY < 50-day | 757.20 | 731.68 | broken |
-| IEF > 91.10 | 91.10 | 91.56 | firing (flight to safety) |
-| VIX (index) | 22 / 26 | 23.32 | elevated, 1 pt |
-| SPY < 729 | 729 | 731.68 | cleared (+0.4%) |
-| VIXY > 21.15 | 21.15 | 20.89 | cleared (-1.2%) |
-| HYG < 76.35 | 76.35 | 76.70 | 0.45% away |
+| QQQ < 733 / 704.88 / 666 | | 655.91 | all broken (1.5% under 666) |
+| QQQ < 20-day / 50-day | 663.51 / 705.73 | 655.91 | broken |
+| SPY < 50-day | 757.20 | 730.80 | broken |
+| IEF > 91.10 | 91.10 | 91.39 | firing (flight to safety) |
+| VIX (index) | 22 / 26 | 23.49 | elevated, 1 pt |
+| VIXY > 21.15 | 21.15 | 21.10 | 0.2% away |
+| SPY < 729 | 729 | 730.80 | fired 10:32 ET, back above (+0.25%) |
+| HYG < 76.35 | 76.35 | 76.68 | 0.4% away |
 | TIP, IEF < 88.95, KRE, SPY < 690, USO | | | not close |
 
-Crack watch: 0 RED. LQD/IEF 20-day -0.0% and HYG/IEF -0.7% on live prices (both GREEN; on Friday's closes both CAUTION). No pulled or weak hyperscaler bond deal found in today's news. Rally check: OK (as of Nov 25, stale by one session).
+Crack watch: 0 RED (unchanged from this morning; LQD/IEF and HYG/IEF both GREEN). Rally check: OK (as of Nov 27).
 
 ## The ladder
-Stage 4 (QQQ below 700). Margin to zero: done. Reinvest tranche 1 (QQQ 666) reached; tranche 2 at 633 not reached (QQQ is 3.6% above it). The reclaim rule does not apply: QQQ is far under its 50-day.
+Stage 4 (QQQ below 700). **Its first step is margin to zero, and that step is owed again: $7,857.** Reinvest tranche 1 (666) reached; tranche 2 at 633 not reached (QQQ is 3.5% above it). The reclaim rule does not apply.
 
 ## Holdings health
-- WEAK: NFLX (under both averages, -45% off high, growth slowing), APLD (-72%, losses widening), NVDA (-38%), BE (-49%), SKHY (-35%), SPCX (-33%), MPWR (-23%). All are under their 50- and 200-day.
-- WATCH: META (under 50-day, growth slowing), RBRK (under 50-day, growth slowing), QQQ/QQQI (tiny).
-- OK: AMZN, ANT, HTEC.
+- WEAK: NFLX (-44% off high, growth slowing), APLD (-73%, losses widening), NVDA (-38%), BE (-50%), MPWR (-23%). All are under their 50- and 200-day.
+- WATCH: META (under 50-day, growth slowing), SKHY (-36%), SPCX (-33%), QQQ/QQQI (tiny).
+- OK: AMZN, RBRK, ANT, HTEC.
 
 ## Earnings
-RBRK Nov 30 pm (today, after the close). You hold 3 shares (about $344).
+RBRK Nov 30 pm (today, after the close). You now hold 78 shares (about $9.25k).
 
-## Sell list (risk plan, for you to place in-app)
-Margin is gone, so the remaining RED plan is about concentration and the 15% cash target (about $8.1k; you hold $1.1k). The plan's full list adds up to about $35.8k, which is far more than that target. Read it as an order of preference, not a to-do list.
-1. **AMZN: trim about $16.0k (72%) to reach the 12% RED cap.** It is now 42% of the book ($22.4k), up 10.9%. Thesis intact (trend OK, revenue up 12% YoY). This is a concentration call only: a smaller trim still cuts single-name risk. Check lot dates: a short-term gain is taxed higher.
-2. **META: trim about $4.5k (41%)** to the 12% cap. 20% of the book, up 7.7%. Thesis intact; trend WATCH.
-3. **MPWR: about $6.5k (all 5 sh)**, up 7.6%. WEAK on trend; business strong (revenue +63% YoY). Thesis intact on the business, weakened on the trend.
-4. **NFLX: about $4.5k (all 75 sh)**, up 2.4%. WEAK; growth slowing three quarters running. Thesis weakened.
-5. **SPCX $1.35k, NVDA $1.48k, BE $0.71k, SKHY $0.39k, APLD $0.34k** (all remaining shares, all at gains of 0.6% to 20.6%). All WEAK on trend. Small positions: cleanup, not risk-critical.
+## Sell list (for you to place in-app)
+First job: raise **$7,857** to clear the margin. The full RED plan (margin plus the 15% cash target, about $33.7k) is an order of preference, not a to-do list.
+1. **Margin, $7.9k.** Two simple ways to clear it before the RBRK print:
+   - trim RBRK back toward its old size (about 66 of today's 75 shares). This removes the borrowed money and most of the earnings gap risk. Today's lot is a short-term gain of about 0.3%, so it is close to tax-neutral; or
+   - use the trims below (AMZN first).
+2. **AMZN: trim about $15.0k (67%) to the 12% RED cap.** 36% of the book ($22.4k), up 11.0%. Thesis intact (trend OK). Concentration only: any trim helps. Check lot dates; a short-term gain is taxed higher.
+3. **META: trim about $3.3k (31%).** 17% of the book, up 6.4%. Thesis intact; trend WATCH.
+4. **RBRK: trim about $1.8k (20%)** to the 12% cap (this happens anyway if you use RBRK for step 1). Thesis intact; the risk is the print tonight.
+5. **MPWR: about $6.5k (all 5 sh)**, up 7.6%. WEAK on trend; business strong. Thesis intact on the business, weakened on the trend.
+6. **NFLX: about $4.6k (all 75 sh)**, up 3.2%. WEAK; growth slowing three quarters running. Thesis weakened.
+7. **NVDA $1.5k, BE $0.7k, APLD $0.3k** (all shares, all at gains). WEAK on trend. Small: cleanup, not risk-critical.
 
-No new news found today on any of these names (a quiet Monday morning); verdicts rest on the trend and the last reported quarter. Every line is a gain, so none is a tax-loss harvest. KTOS was sold at a small loss Friday: if you buy it back before Dec 28, that loss is washed.
+Verdicts carry over from this morning's check; no new news on these names since. Every line is a gain, so none is a tax-loss harvest. KTOS was sold at a small loss Friday: a buy-back before Dec 28 washes that loss.
 
 ## What would move the tier down
-QQQ back above 666 (+1.5%) and its 20-day (663.51), IEF back under 91.10, and the VIX under 22. QQQ above 666 alone takes off 3 points (11 -> 8, still RED); with the 20-day and IEF it reaches 6 (ORANGE).
+QQQ back above 666 (+1.5%) and its 20-day (663.51), IEF back under 91.10, and the VIX under 22. QQQ above 666 alone takes off 3 points (11 -> 8, still RED); with the 20-day and IEF it reaches 6 (ORANGE). Watch the other way too: SPY under 729 (+2) and VIXY over 21.15 would take the score to 13-14.
