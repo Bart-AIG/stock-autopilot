@@ -200,6 +200,32 @@ def put_return(C, i, moneyness):
     return max(k - st, 0.0) / prem - 1 if prem > 0 else None
 
 
+def card_trade(C, i, s50_i, s200_i):
+    """The card's exact rules (perfection.py, "the put"): buy at the NEXT session's close a put
+    expiring 90 days out, strike 5% under the 50-day; sell at the first close above the
+    20-session high at the signal, at or below the target (lower of the 200-day and 10% under
+    the 50-day), or after 42 sessions (~30 days left). Black-Scholes on the prior 63 sessions'
+    realized vol x 1.15, held constant; 5% of premium lost on each side to the spread."""
+    e = i + 1
+    if e < 64 or e + 42 >= len(C):
+        return None
+    lr = [math.log(C[j] / C[j - 1]) for j in range(e - 62, e + 1)]
+    sig = statistics.stdev(lr) * math.sqrt(252) * IV_MULT
+    T = 90 / 365
+    k = s50_i * pf.STRIKE_BELOW
+    prem = bs_put(C[e], k, T, RATE, sig) * (1 + SPREAD)
+    lv = {"stop": max(C[i - 19:i + 1]), "target": min(s200_i, s50_i * pf.TARGET_MIN_DROP)}
+    if prem <= 0:
+        return None
+    for d in range(1, 43):
+        px = C[e + d]
+        why = "stop" if px > lv["stop"] else "target" if px <= lv["target"] else "time" if d == 42 else None
+        if why:
+            val = bs_put(px, k, max(T - d / 252, 1e-6), RATE, sig) * (1 - SPREAD)
+            return {"card_ret": val / prem - 1, "card_exit": why, "card_days": d}
+    return None
+
+
 def group_of(c):
     if c is None:
         return None
@@ -319,6 +345,8 @@ def main():
                     ev["mfe63"] = min(C[i + 1:i + 64]) / C[i] - 1     # best move for a short
                 ev["put_atm"] = put_return(C, i, 1.00)
                 ev["put_otm5"] = put_return(C, i, 0.95)
+                if trig == "T50":
+                    ev.update(card_trade(C, i, s50[i], s200[i]) or {})
                 events.append(ev)
 
     for name, rows in (("panel", panel), ("events", events)):
@@ -418,6 +446,30 @@ def report(panel, events, log):
         if X:
             crash.append(f"{name} {sum(1 for x in X if x <= -0.20) / len(X):.1%} of {len(X)}")
     L += ["", "Share that fell 20% or more within 63 sessions: " + "; ".join(crash) + ".", ""]
+    L += ["## 4. The card's exact rules (the routine's BUY / SELL lines), T50 only", "",
+          "Buy the session after the close below the 50-day; a put ~90 days out, strike 5% under "
+          "the 50-day; sell at the first close above the 20-session high (stop), at/below the lower "
+          "of the 200-day and 10% under the 50-day (target), or after 42 sessions (time). Return on "
+          "the premium paid, 5% spread each way, constant volatility (realized x 1.15).", "",
+          "| Period, group | Trades | Mean | Median | Made money | Avg sessions held | Stop / target / time (share, mean) |",
+          "|---|---|---|---|---|---|---|"]
+    for pname, a, b in PERIODS:
+        for gname, test in (("PRICED + BEYOND", lambda e: e["label"] in groups[:2]),
+                            ("STRETCHED", lambda e: e["label"] == "STRETCHED"),
+                            ("not flagged (control)", lambda e: e["label"] == "NONE")):
+            X = [e for e in events if a <= e["date"] <= b and e["trigger"] == "T50" and test(e)
+                 and e.get("card_ret") is not None]
+            if not X:
+                continue
+            r = [e["card_ret"] for e in X]
+            parts = []
+            for why in ("stop", "target", "time"):
+                y = [e["card_ret"] for e in X if e.get("card_exit") == why]
+                parts.append(f"{len(y) / len(X):.0%} {statistics.mean(y):+.0%}" if y else "0%")
+            L.append(f"| {pname}, {gname} | {len(X)} | {statistics.mean(r):+.0%} | {statistics.median(r):+.0%} | "
+                     f"{sum(1 for x in r if x > 0) / len(r):.0%} | "
+                     f"{statistics.mean(e['card_days'] for e in X):.0f} | {' / '.join(parts)} |")
+    L += [""]
     if log:
         L += ["## Skipped", ""] + [f"- {x}" for x in log] + [""]
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
@@ -433,7 +485,7 @@ if __name__ == "__main__":
                 for k, v in list(r.items()):
                     if v == "":
                         r[k] = None
-                    elif k not in ("sym", "month", "date", "state", "label", "trigger"):
+                    elif k not in ("sym", "month", "date", "state", "label", "trigger", "card_exit"):
                         try:
                             r[k] = float(v)
                         except ValueError:

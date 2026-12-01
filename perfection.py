@@ -188,7 +188,10 @@ def trend(closes: list[float]) -> dict | None:
         state = "STALLING"
     else:
         state = "INTACT"
+    above = sum(1 for j in range(len(closes) - 21, len(closes) - 1)
+                if closes[j] >= sum(closes[j - 49:j + 1]) / 50)
     return {"close": c, "sma50": s50, "sma200": s200, "sma50_rising": s50 >= s50_prev,
+            "above50_20": above,
             "low20": min(closes[-21:-1]), "high20": max(closes[-20:]), "high60": max(closes[-60:]),
             "ret_12m": c / closes[-253] - 1 if len(closes) >= 253 else None,
             "ext_200": c / s200, "off_high60_pct": (c / max(closes[-60:]) - 1) * 100,
@@ -212,6 +215,105 @@ def levels(t: dict, *, fair=None, street_target=None, fwd_target=None) -> dict:
             "trigger_alt": round(t["low20"], 2), "trigger_alt_pct": round((t["low20"] / c - 1) * 100, 1),
             "invalidation": round(t["high20"], 2), "invalidation_pct": round((t["high20"] / c - 1) * 100, 1),
             "objectives": obj}
+
+
+# ------------------------------------------------------------------ the put (set 2026-12-01)
+# Ryan, live turn 2026-12-01: "make it more simple so when i see it i know exactly what price
+# to watch and what put option to buy". One rule set, the same in perfection_card.py (live)
+# and perfection_backtest.py (the "card rules" table):
+#   BUY      the session after a name CLOSES below its 50-day for the first time after an
+#            uptrend (15+ of the prior 20 closes above it), while still above its 200-day.
+#   CONTRACT the listed expiry 60-110 days out closest to 90 (third Fridays preferred), the
+#            strike nearest 5% below the 50-day, bid/ask spread <= 10% of mid, open interest
+#            >= 100. Max loss = what you pay.
+#   SELL     the first of: a CLOSE above the 20-session high at the signal (wrong); a close at
+#            or below the target, the lower of the 200-day and 10% under the 50-day (right);
+#            30 days before expiry (time).
+EXPIRY_DAYS = (60, 110)
+EXPIRY_IDEAL = 90
+STRIKE_BELOW = 0.95
+TARGET_MIN_DROP = 0.90
+SELL_DAYS_BEFORE_EXPIRY = 30
+MAX_SPREAD = 0.10
+MIN_OI = 100
+MIN_ABOVE50 = 15
+
+
+def is_monthly(d: str) -> bool:
+    """Third Friday (or the Thursday before it, for a holiday) of its month."""
+    from datetime import date as _d
+    x = _d.fromisoformat(d)
+    return (x.weekday() == 4 and 15 <= x.day <= 21) or (x.weekday() == 3 and 14 <= x.day <= 20)
+
+
+def pick_expiry(expirations, today: str) -> str | None:
+    """The expiry for a new put: 60-110 days out, closest to 90, monthlies first."""
+    from datetime import date as _d
+    t = _d.fromisoformat(today)
+    ok = []
+    for e in expirations:
+        days = (_d.fromisoformat(e) - t).days
+        if EXPIRY_DAYS[0] <= days <= EXPIRY_DAYS[1]:
+            ok.append((0 if is_monthly(e) else 1, abs(days - EXPIRY_IDEAL), e))
+    return min(ok)[2] if ok else None
+
+
+def target_strike(trigger: float) -> float:
+    return round(trigger * STRIKE_BELOW, 2)
+
+
+def put_levels(trigger: float, sma200: float, high20: float, expiry: str) -> dict:
+    """The three sell rules, as prices and a date, fixed at the signal."""
+    from datetime import date as _d, timedelta as _td
+    return {"stop": round(high20, 2),
+            "target": round(min(sma200, trigger * TARGET_MIN_DROP), 2),
+            "sell_by": (_d.fromisoformat(expiry) - _td(days=SELL_DAYS_BEFORE_EXPIRY)).isoformat()}
+
+
+def pick_put(quotes: list[dict], strike_goal: float) -> dict:
+    """quotes: [{strike, bid, ask, open_interest, delta, instrument_id?}] for one expiry.
+    Returns the liquid contract nearest strike_goal, or {"error": why}."""
+    rows, bad = [], []
+    for q in quotes:
+        k, b, a = _f(q.get("strike")), _f(q.get("bid")), _f(q.get("ask"))
+        oi = _f(q.get("open_interest")) or 0
+        if not k or not a or b is None or b <= 0 or a < b:
+            bad.append(f"{k:g} no bid" if k else "a strike with no quote")
+            continue
+        mid = (a + b) / 2
+        spread = (a - b) / mid
+        if spread > MAX_SPREAD or oi < MIN_OI:
+            bad.append(f"{k:g} spread {spread:.0%} / OI {oi:.0f}")
+            continue
+        rows.append((abs(k - strike_goal), k, {"strike": k, "bid": b, "ask": a, "mid": round(mid, 2),
+                                                "spread_pct": round(spread * 100, 1), "open_interest": int(oi),
+                                                "delta": _f(q.get("delta")), "cost": round(round(mid, 2) * 100),
+                                                "instrument_id": q.get("instrument_id")}))
+    if not rows:
+        return {"error": "no liquid put near the target strike (" + "; ".join(bad[:4]) + ")"}
+    return min(rows, key=lambda r: (r[0], -r[1]))[2]
+
+
+def fresh_break(prev_close, prev_sma50, close, sma50, sma200, above50_20) -> bool:
+    """The BUY signal: today's close is the first one below the 50-day after an uptrend,
+    and the name is still above its 200-day (not late)."""
+    vals = [_f(x) for x in (prev_close, prev_sma50, close, sma50, sma200)]
+    if None in vals:
+        return False
+    pc, ps, c, s50, s200 = vals
+    return pc >= ps and c < s50 and c >= s200 and (above50_20 or 0) >= MIN_ABOVE50
+
+
+def put_check(close, levels: dict, today: str) -> str:
+    """A held put against its sell rules: 'stop' | 'target' | 'time' | 'hold'."""
+    c = _f(close)
+    if c is not None and levels.get("stop") and c > levels["stop"]:
+        return "stop"
+    if c is not None and levels.get("target") and c <= levels["target"]:
+        return "target"
+    if levels.get("sell_by") and today >= levels["sell_by"]:
+        return "time"
+    return "hold"
 
 
 # ------------------------------------------------------------------ growth inputs
