@@ -10648,6 +10648,184 @@
       "bbw": "decide output: sell, loss_time, candle 17:45Z, held 11, close 14.905, peak 15.285, late false. trade_log now 1 live trade; strategy equity -0.30%, drawdown from own high -0.30% (pause at -20%): no pause. Strategy flat; its 20% sits in cash until the next entry signal.",
       "why_flat": "Swing: outside window. LEVX decide (live, day, sleeve_usd 266.81): TQQQ usd 0 (last_check 13:00, rule off since 10:30), SOXL 0; nothing held. Options: Ryan's NFLX call only.",
       "duties": "Next: BBW 18:16 (18:00Z candle, entry check); LEVX catch-up 13:16, DAY check 13:31; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET; daily report 14:15 CT."
+    },
+    {
+      "run_utc": "2026-12-01T18:16:13Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "13:16 ET run: no orders. BBW NVDL flat, no entry signal on the 18:00Z candle (close 14.92). LEVX catch-up slot: nothing held.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; NVDL sold 18:02Z (flat); no TQQQ/SOXL. Ryan's NFLX call x1 (options_value 860). Total 3671.59, cash/UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2811.59, base 2671.01, reserve 140.58, deployable 784.44. Drawdown written: index 0.931254 vs hwm 1.022029 = -8.88%, action none; U 64.27, R 24.77; today +2.09%; $343.07 to notify, $497.35 to halt.",
+      "tape": "QQQ 667.65, QLD 75.47, NVDL 14.92.",
+      "why_flat": "Swing: outside window. BBW: decide none (no signal). LEVX: catch-up slot, no position to exit. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 18:31 (18:15Z candle); LEVX DAY check 13:31; daily report 14:15 CT; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T18:19:24Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "13:19 ET duplicate fire of the 13:16 slot (the 18:16Z run already handled it). No orders.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 860). Total 3671.89, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2811.89, base 2671.30, reserve 140.59, deployable 784.43. Drawdown written: index 0.931347 vs hwm 1.022029 = -8.87%, action none; U 64.55, R 24.77; today +2.10%.",
+      "tape": "QQQ 667.68, QLD 75.50.",
+      "why_flat": "Swing: outside window. BBW: no new 15-min candle since the 18:00Z one handled at 18:16Z (next 18:15Z candle closes 18:30Z); NVDL flat. LEVX: not a DAY check slot, nothing held. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 18:31; LEVX DAY check 13:31; daily report 14:15 CT; decision window 15:20-15:52 ET; NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T18:31:17Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "13:31 ET run: no orders. LEVX DAY check 13:30: TQQQ off. BBW NVDL flat, no entry on the 18:15Z candle.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 860). Total 3671.93, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2811.93, base 2671.33, reserve 140.60, deployable 784.42. Drawdown written: index 0.931393 vs hwm 1.022029 = -8.87%, action none; U 64.69, R 24.77; today +2.10%; $343.48 to notify, $497.76 to halt.",
+      "tape": "QQQ 667.64, SOXX 144.04, TQQQ 52.634, SOXL 44.93, NVDL 14.8895, QLD 75.47.",
+      "why_flat": "Swing: outside window. LEVX decide (live, day, sleeve_usd 267.13): TQQQ 13:30 close 52.61 vs band 51.19 x 1.039538 = 53.21, off; usd 0, nothing held; SOXL 0. BBW: 18:15Z candle close 14.87 below the close 10 candles back (15:45Z candle 15.275), so the momentum condition of entry_signal fails and the AND-ed entry cannot fire; bbw.py decide not re-run on a transcribed 6-day series this run (that arithmetic decides it); last_candle set to 18:15Z. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 18:46 (18:30Z candle); LEVX DAY check 14:01; daily report 14:15 CT; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T18:46:18Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "13:46 ET run (first run observed on prompt v21): no orders. BBW NVDL flat, no entry on the 18:30Z candle. LEVX catch-up slot, nothing held.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 860). Total 3675.31, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2815.31, base 2674.54, reserve 140.77, deployable 784.25. Drawdown written: index 0.932539 vs hwm 1.022029 = -8.76%, action none; U 68.15, R 24.77; today +2.23%; $346.93 to notify, $501.20 to halt.",
+      "tape": "QQQ 667.79, SOXX 144.17, TQQQ 52.671, SOXL 45.045, NVDL 14.72, QLD 75.527.",
+      "why_flat": "Swing: outside window. BBW: 18:30Z candle close 14.71 below the 16:00Z candle close 15.1805 (10 back), so the AND-ed entry_signal cannot fire (decide not run on a hand-transcribed 6-day series); last_candle 18:30Z. LEVX: :46 catch-up slot, nothing held. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 19:01 (18:45Z candle); LEVX DAY check 14:01; daily report 14:15 CT; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T19:01:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "14:01 ET run: no orders. LEVX DAY check 14:00: TQQQ off. BBW NVDL flat, no entry on the 18:45Z candle.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 860). Total 3677.64, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2817.64, base 2676.76, reserve 140.88, deployable 784.14. Drawdown written: index 0.933288 vs hwm 1.022029 = -8.68%, action none; U 70.41, R 24.77; today +2.31%; $349.20 to notify, $503.47 to halt.",
+      "tape": "QQQ 668.50, SOXX 144.57, TQQQ 52.8302, SOXL 45.415, NVDL 14.82, QLD 75.6686.",
+      "why_flat": "Swing: outside window. LEVX decide (live, day, sleeve_usd 267.68): TQQQ in false at the 14:00 check, usd 0, nothing held; SOXL 0. BBW: 18:45Z candle close 14.79 below the 16:15Z candle close 15.0541 (10 back), so entry_signal's momentum clause fails; flat, last_candle 18:45Z. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 19:16 (19:00Z candle); daily report 14:15 CT; growth mark after 15:00 ET; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T19:16:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "14:16 ET run: no orders. BBW NVDL flat, no entry on the 19:00Z candle. LEVX catch-up slot, nothing held.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 850). Total 3668.28, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2818.28, base 2677.37, reserve 140.91, deployable 784.11. Drawdown written: index 0.933582 vs hwm 1.022029 = -8.65%, action none; U 71.30, R 24.77; today +2.34%; $350.06 to notify, $504.32 to halt.",
+      "tape": "QQQ 668.65, SOXX 144.76, TQQQ 52.8576, SOXL 45.565, NVDL 14.805, QLD 75.685.",
+      "why_flat": "Swing: outside window. BBW: 19:00Z candle close 14.79 below the 16:30Z candle close 15.055 (10 back), so entry_signal's momentum clause fails; flat, last_candle 19:00Z. LEVX: :16 catch-up slot, nothing held. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 19:31; LEVX DAY check 14:31; daily report 14:15 CT; growth mark after 15:00 ET; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T19:18:43Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "14:18 ET duplicate fire of the 14:16 slot (the 19:16Z run already handled it). No orders.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL. Ryan's NFLX call x1 (options_value 853). Total 3672.30, UBP 925.02. Orders today 4 (no new).",
+      "capital": "sleeve money 2819.30, base 2678.34, reserve 140.97, deployable 784.05. Drawdown written: index 0.933831 vs hwm 1.022029 = -8.63%, action none; U 72.05, R 24.77; today +2.37%; $350.84 to notify, $505.12 to halt.",
+      "tape": "QQQ 669.15, QLD 75.75.",
+      "why_flat": "Swing: outside window. BBW: no new 15-min candle since the 19:00Z one handled at 19:16Z (19:15Z candle closes 19:30Z); NVDL flat. LEVX: not a DAY check slot, nothing held. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 19:31; LEVX DAY check 14:31; daily report 14:15 CT; growth mark after 15:00 ET; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T19:31:10Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "14:31 ET run: no agent orders. NEW: Ryan bought 3-DTE options in-app at 19:24Z (TQQQ 12/04 54C x2 $218, MUU 12/04 14C x2 $134, plus an open MUU 14C x4 @0.65 order $260). Recorded as placed_agent user, notified once.",
+      "reconciliation": "ZERO DRIFT on agent positions: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL shares. Options all Ryan's: NFLX x1, TQQQ 54C x2, MUU 14C x2 (options_value 1197). Total 3666.97, cash 572.94, UBP 312.86 (the open MUU order holds $260). Equity orders today 4 (no new).",
+      "capital": "sleeve money 2469.97 (was 2819.30 at 19:18Z; Ryan's option buys moved $352 into user value), base 2346.47, reserve 123.50, deployable 189.36. Drawdown written: index 0.934791 vs hwm 1.022029 = -8.54%, action none; U 74.95, R 24.77; today +2.48%; $309.59 to notify, $444.61 to halt.",
+      "tape": "QQQ 669.38, SOXX 145.20, TQQQ 53.03, SOXL 45.92, NVDL 14.985, QLD 75.86.",
+      "why_flat": "Swing: outside window. BBW decide: action none, no signal on the 19:15Z candle; NVDL flat. LEVX decide (live, day, sleeve_usd 234.65): TQQQ in false at the 14:30 check (log: buy 10:00, sell 10:30), usd 0; SOXL 0; nothing held. Options: no agentic option; Ryan's are his (notify, never close).",
+      "duties": "Next: BBW 19:46; daily report at the first run at or after 14:15 CT; growth mark after 15:00 ET; decision window 15:20-15:52 ET (first session of month; deployable is only ~$189 while the MUU order is open); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T19:46:17Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "14:46 ET run: no agent orders. Ryan's open MUU 14C x4 order filled 19:34:38Z at 0.70 ($280); ledger now MUU 14C x6 ($414). BBW NVDL flat. LEVX catch-up slot, nothing held.",
+      "reconciliation": "ZERO DRIFT on agent positions: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL shares. Options all Ryan's: NFLX x1, TQQQ 54C x2, MUU 14C x6 (options_value 1510). Total 3700.80, cash 292.86, UBP 292.86. Equity orders today 4 (no new).",
+      "capital": "sleeve money 2190.80, base 2081.26, reserve 109.54, deployable 183.32. Drawdown written: index 0.935098 vs hwm 1.022029 = -8.51%, action none; U 75.76, R 24.77; today +2.51%; $275.23 to notify, $394.95 to halt.",
+      "tape": "QQQ 669.65, SOXX 145.365, TQQQ 53.095, SOXL 46.09, NVDL 14.9866, QLD 75.91.",
+      "why_flat": "Swing: outside window. BBW decide: action none, no signal on the 19:30Z candle (close 14.975 below the 17:00Z candle close 15.005, 10 back); NVDL flat. LEVX decide (live, day, sleeve_usd 208.13): TQQQ in false (last check 14:30), usd 0; SOXL 0; :46 catch-up slot, nothing held. Options: no agentic option.",
+      "duties": "Next: daily report at the first run at or after 14:15 CT (15:15 ET); growth mark after 15:00 ET; decision window 15:20-15:52 ET (first session of month, deployable only ~$183 after Ryan's option buys); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T20:01:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:01 ET run: no orders. BBW NVDL no signal on the 19:45Z candle; LEVX TQQQ out at the 15:00 check; growth paper marked.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL shares. Options all Ryan's: NFLX x1, TQQQ 54C x2, MUU 14C x6 (options_value 1515). Total 3707.70, cash/UBP 292.86. Equity orders today 4 (no new).",
+      "capital": "sleeve money 2192.70, base 2083.06, reserve 109.63, deployable 183.23. Drawdown written: index 0.935977 vs hwm 1.022029 = -8.42%, action none; U 77.82, R 24.77; today +2.61%; $277.27 to notify, $396.98 to halt.",
+      "tape": "QQQ 670.105, SOXX 145.55, TQQQ 53.21, SOXL 46.249, NVDL 15.02, QLD 75.99.",
+      "why_flat": "Swing: outside window (opens 15:20 ET). BBW decide: none, no signal on 19:45Z candle (close 15.00); NVDL flat. LEVX decide (live, day, sleeve_usd 208.31): TQQQ in false at 15:00 (log: buy 10:00, sell 10:30), usd 0; SOXL 0. Options: no agentic option.",
+      "duties": "Growth mark done (value 184.89 / cost 196.46, -5.89%). Next: daily report 14:15 CT; decision window 15:20-15:52 ET (first session of month; deployable ~$183); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T20:16:12Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:16 ET run: no orders. Daily report written (first run at or after 14:15 CT). BBW NVDL no signal on the 20:00Z candle; LEVX catch-up slot, nothing held.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; no NVDL/TQQQ/SOXL shares. Options all Ryan's: NFLX x1, TQQQ 54C x2, MUU 14C x6 (options_value 1494). Total 3682.32, cash/UBP 292.86. Equity orders today 4 (no new).",
+      "capital": "sleeve money 2188.32, base 2078.90, reserve 109.42, deployable 183.44. Drawdown written: index 0.933992 vs hwm 1.022029 = -8.61%, action none; U 73.17, R 24.77; today +2.39%; $272.65 to notify, $392.38 to halt.",
+      "tape": "QQQ 669.57, SOXX 145.00, TQQQ 53.075, SOXL 45.77, NVDL 14.93, QLD 75.89.",
+      "why_flat": "Swing: outside window (opens 15:20 ET). BBW decide: none, no signal on the 20:00Z candle (close 14.955). LEVX decide (live, day, sleeve_usd 207.89): TQQQ in false (last check 15:00), usd 0; SOXL 0; catch-up slot. Options: no agentic option.",
+      "duties": "Daily report written (window run amends section 1). Next: decision window 15:20-15:52 ET (first session of month: 4 picks out, 4 in, resize check; deployable $183); NIGHT 15:46 ET (QQQ/SOXX below 200d)."
+    },
+    {
+      "run_utc": "2026-12-01T20:18:50Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:18 ET duplicate fire of the 15:16 slot (the 20:16Z run already landed the report, drawdown reading and BBW check). No orders.",
+      "reconciliation": "ZERO DRIFT vs broker at 20:19Z: QLD 14.228614 + 10 swing_m names; options all Ryan's (NFLX x1, TQQQ 54C x2, MUU 14C x6, options_value 1514). Total 3703.44, UBP 292.86. Equity orders today 4 (no new).",
+      "why_flat": "Started 15:18:50 ET, before the decision window. BBW NVDL no signal on the 20:00Z candle (close 14.955), matching the sibling. LEVX catch-up slot, nothing held. This run's own report and drawdown write were discarded in favour of the sibling's on master.",
+      "duties": "None new. Next: decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T20:31:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:31 ET decision-window run (first session of December). sleeves.py decide executed in full: 4 dropped picks sold, 6 first-session trims, 4 new picks bought; all 14 orders filled 20:32:05-20:32:34Z. BBW NVDL no signal (20:15Z candle). LEVX TQQQ out at the 15:30 check.",
+      "reconciliation": "Pre-trade ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; options all Ryan's (NFLX x1, TQQQ 54C x2, MUU 14C x6). No sibling orders in the window (broker re-read 20:31Z). Post-trade: UBP 969.38 after sells, then 4 x $62.46 buys.",
+      "capital": "Total 3747.41, user value 1556 (options), sleeve money 2191.41, base 2081.84, reserve 109.57, deployable 183.29 pre-sells. Drawdown written: index 0.935311 vs hwm 1.022029 = -8.48%, action none; U 76.26, R 24.77; today +2.53%.",
+      "decide": "--tv 2191.41: QLD target 832.74 (TOM); every SWING_M pick 62.46 (TOM; MRNA also IBS). Next session TOM. Errors none.",
+      "orders": {
+        "sells_full": {
+          "LITE": "0.14333 @ 586.2855",
+          "VIAV": "2.590196 @ 32.83",
+          "MRVL": "0.537502 @ 154.91",
+          "ILMN": "0.368508 @ 210.555"
+        },
+        "trims_first_session_resize": {
+          "QLD": "3.280878 @ 76.155 (held 1082.30 vs 832.74)",
+          "MU": "0.02774 @ 738.185 (82.91)",
+          "DELL": "0.063618 @ 353.295 (84.93)",
+          "WDC": "0.056873 @ 334.705 (81.46)",
+          "VLO": "0.049323 @ 348.6416 (79.66)",
+          "MPC": "0.046236 @ 379.30 (80.00)"
+        },
+        "kept": "MRNA held 77.59 vs 62.46 target, off 24.2% < 25%: no trim",
+        "buys": {
+          "PANW": "$62.46 = 0.156425 @ 399.295",
+          "AMD": "$62.46 = 0.133677 @ 467.245",
+          "TGT": "$62.46 = 0.364538 @ 171.34",
+          "CRWD": "$62.46 = 0.267907 @ 233.14"
+        },
+        "realized_usd": 32.97,
+        "approvals": "off",
+        "tradability": "all 4 buys tradable, fractional"
+      },
+      "why_flat": "BBW decide: action none, no signal on 20:15Z candle. LEVX decide (live, day, sleeve_usd 208.18): TQQQ in false at 15:30, usd 0; SOXL 0. Options: no agentic option.",
+      "duties": "Daily report section 1 amended. Next: NIGHT 15:46 ET (QQQ/SOXX below 200d, no position expected); post-bell BBW last candle + drawdown reading."
+    },
+    {
+      "run_utc": "2026-12-01T20:46:12Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:46 ET run (decision window + LEVX NIGHT slot). No orders: window re-decide matches holdings; LEVX NIGHT flat; BBW NVDL no signal.",
+      "reconciliation": "ZERO DRIFT vs broker: QLD 10.947736 + 10 swing_m names (MRNA MU DELL PANW WDC AMD VLO MPC TGT CRWD); no NVDL/TQQQ/SOXL. Options all Ryan's (NFLX x1, TQQQ x2, MUU x6; options_value 1570). Total 3762.77, UBP 719.54. No equity orders since 20:33Z.",
+      "capital": "sleeve money 2192.77, base 2083.13, reserve 109.64, deployable 609.90. Drawdown written: index 0.936007 vs hwm 1.022029 = -8.42%, action none; U 44.89, R 57.77; today +2.61%; $277.34 to notify, $397.05 to halt.",
+      "tape": "QQQ 670.68 (200d 684.32), SOXX 145.215 (200d 161.51), TQQQ 53.33, SOXL 45.935, NVDL 14.96, QLD 76.13.",
+      "why_flat": "Swing: sleeves.py decide --tv 2192.77 on 20:46Z prices: QLD target 833.25 (TOM) vs held 833.45; all 10 picks hold_through_close (TOM; MRNA IBS+TOM), all held; not a resize trigger after the 20:31Z run's resize. LEVX NIGHT (live, sleeve_usd 208.31): QQQ and SOXX below 200d, usd 0 both, nothing held. BBW decide on the 20:30Z candle: no signal. Options: no agentic option.",
+      "duties": "Daily report already on master (written 20:16Z, amended by the 20:31Z window run); no material change. Next session TOM."
     }
   ]
 }
