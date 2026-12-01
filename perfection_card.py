@@ -52,18 +52,32 @@ def load(path: Path, default):
         return default
 
 
-def owned() -> set[str]:
-    """Names Ryan or the sleeves hold long: a put against them is a hedge, not this trade."""
-    out = set()
+def owned() -> dict[str, str]:
+    """{symbol: who} for names held long by Ryan (joint) or the agent's sleeves: a put against
+    them is a hedge, not this trade."""
+    out = {}
     try:
-        out |= set(json.loads((HERE / "watchlist_joint.json").read_text())["symbols"])
+        out.update({p["symbol"]: "the agent's sleeves"
+                    for p in json.loads((HERE / "sleeves_state.json").read_text()).get("picks", [])})
     except (OSError, ValueError, KeyError):
         pass
     try:
-        out |= {p["symbol"] for p in json.loads((HERE / "sleeves_state.json").read_text()).get("picks", [])}
+        out.update({s: "you (joint)" for s in json.loads((HERE / "watchlist_joint.json").read_text())["symbols"]})
     except (OSError, ValueError, KeyError):
         pass
     return out
+
+
+def uptrend_count(g: dict, today: str, close_today=None) -> int | None:
+    """Closes at or above their own 50-day among the 20 sessions before the next possible
+    break: the 20 before `today` when close_today is None (a break today), else the 19 before
+    today plus today (a break on the next session)."""
+    flags = [f for f in (g.get("above") or []) if f[0] < today]
+    if close_today is None:
+        win = [f[1] for f in flags[-20:]]
+    else:
+        win = [f[1] for f in flags[-19:]] + [close_today >= g["sma50"]]
+    return sum(win) if len(win) >= 15 else None
 
 
 def listed(watch: dict) -> dict:
@@ -87,7 +101,7 @@ def breaks(watch: dict, state: dict, quotes: dict, today: str) -> list[dict]:
         if not prev:
             continue
         line = next((t[2] for t in tail if t[0] == today), g.get("sma50"))
-        if not pf.fresh_break(prev[-1][1], prev[-1][2], c, line, g.get("sma200"), g.get("above50_20")):
+        if not pf.fresh_break(prev[-1][1], prev[-1][2], c, line, g.get("sma200"), uptrend_count(g, today)):
             continue
         out.append({"sym": s, "close": c, "line": round(line, 2), "target_strike": pf.target_strike(line),
                     "owned": s in own})
@@ -114,8 +128,8 @@ def build(watch: dict, state: dict, quotes: dict, puts: dict, held: list[dict], 
     for b in breaks(watch, state, quotes, today):
         s, g = b["sym"], names[b["sym"]]
         if b["owned"]:
-            skipped.append(f"{s} closed {money(b['close'])}, below its line {money(b['line'])}, but you or the "
-                           "sleeves own it: no put (that would be a hedge, not this trade).")
+            skipped.append(f"{s} closed {money(b['close'])}, below its line {money(b['line'])}, but "
+                           f"{own[s]} hold it long: no put (that would be a hedge, not this trade).")
             continue
         p = puts.get(s) or {}
         pick = pf.pick_put(p.get("quotes") or [], b["target_strike"]) if p.get("expiry") else \
@@ -213,8 +227,10 @@ def build(watch: dict, state: dict, quotes: dict, puts: dict, held: list[dict], 
         c = quotes.get(s) or g.get("price")
         if s in sig or not c or c < g["sma50"] or c < g["sma200"]:
             continue
+        if (uptrend_count(g, today, c) or 0) < pf.MIN_ABOVE50:
+            continue                         # a close below the line would not count as a signal
         if s in own:
-            yours.append(s)
+            yours.append(f"{s} ({own[s]})")
             continue
         watch_rows.append(((1 - g["sma50"] / c) * 100, s, c, g))
     watch_rows.sort()
@@ -226,8 +242,8 @@ def build(watch: dict, state: dict, quotes: dict, puts: dict, held: list[dict], 
                      f"strike near ${pf.target_strike(g['sma50']):,.0f}, ~90 days out |")
         L.append("")
     if yours:
-        L += [f"You own {', '.join(sorted(yours))}, also priced for perfection: no put (it would only "
-              "hedge your own shares). A close below its line is a reason to re-check the thesis.", ""]
+        L += [f"Also priced for perfection but already held long: {', '.join(sorted(yours))}. No put on "
+              "these (it would only hedge the shares). A close below the line is a reason to re-check them.", ""]
     L += [EVIDENCE, ""]
     new_state = {"signals": sig,
                  "pushed_sells": {**{k: v for k, v in state.get("pushed_sells", {}).items()

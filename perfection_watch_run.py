@@ -144,6 +144,7 @@ def grade(sym, inp, dates, cl, today):
             "price": round(price, 2), "last_close": round(t["close"], 2), "last_close_date": dates[-1],
             "state": t["state"], "sma50": round(t["sma50"], 2), "sma200": round(t["sma200"], 2),
             "above50_20": t["above50_20"],
+            "above": [[dates[j], cl[j] >= sum(cl[j - 49:j + 1]) / 50] for j in range(len(cl) - 25, len(cl))],
             "tail": [[dates[j], round(cl[j], 2), round(sum(cl[j - 49:j + 1]) / 50, 2)]
                      for j in range(len(cl) - 5, len(cl))],
             "ret_12m_pct": round(t["ret_12m"] * 100, 1) if t["ret_12m"] is not None else None,
@@ -152,11 +153,15 @@ def grade(sym, inp, dates, cl, today):
             "fwd_target": fwd.get("target"), "fair": v.get("fair"), "levels": lv}
 
 
-def refresh(names, key, today):
+def refresh(names, key, today, final=True):
+    """Grades every name on COMPLETED sessions: before the close FMP's daily series carries
+    today's running bar, which is dropped so the levels and flags are as of the last close."""
     out, failed = {}, []
     for n, s in enumerate(names):
         inp = valuation.fetch_inputs(s, key, pause=0.15)
         ds, cl = closes(s, key, today)
+        if not final and ds and ds[-1] == today.isoformat():
+            ds, cl = ds[:-1], cl[:-1]
         g = grade(s, inp, ds, cl, today.isoformat()) if inp and len(cl) >= 253 else None
         if g:
             out[s] = g
@@ -301,7 +306,7 @@ def main():
     failed = state.get("failed", [])
     if need:
         syms = [s.strip().upper() for s in a.only.split(",") if s.strip()] or universe()
-        names, failed = refresh(syms, key, today)
+        names, failed = refresh(syms, key, today, final=final)
         if a.only:
             names = {**state.get("names", {}), **names}
         elif len(names) < 0.6 * len(syms):

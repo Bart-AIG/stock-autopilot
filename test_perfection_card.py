@@ -1,13 +1,16 @@
 """Tests for perfection_card.py (the Put watch routine's card). Run: python3 test_perfection_card.py"""
 import perfection_card as pc
 
-pc.owned = lambda: {"COST"}          # tests never read the repo's holdings files
+pc.owned = lambda: {"COST": "you (joint)"}     # tests never read the repo's holdings files
 
 
 def name(sma50, sma200, prev_close, high20=133.13, label="PRICED FOR PERFECTION", above=18,
          prev_date="2026-11-30"):
+    days = ["2026-10-%02d" % d for d in range(20, 32)] + ["2026-11-%02d" % d for d in range(1, 31)]
+    days = [d for d in days if d[5:7] != "10" or d[8:] <= "31"][-24:-1] + [prev_date]
+    flags = [[d, i >= 24 - above] for i, d in enumerate(days)]
     return {"label": label, "sma50": sma50, "sma200": sma200, "price": prev_close, "last_close": prev_close,
-            "above50_20": above, "levels": {"invalidation": high20},
+            "above50_20": above, "above": flags, "levels": {"invalidation": high20},
             "tail": [["2026-11-27", prev_close + 1, sma50 - 0.1], [prev_date, prev_close, sma50]]}
 
 
@@ -42,12 +45,12 @@ def test_no_break_is_silent():
     card, st, notify, title = run({"WMT": 121.5, "COST": 1005.0, "TSLA": 415.0})
     assert not notify and "nothing to do" in title
     assert "| WMT | $121.50 | $119.42 | 1.7% |" in card          # on the watch table
-    assert "You own COST" in card and "| COST |" not in card
+    assert "already held long: COST (you (joint))" in card and "| COST |" not in card
 
 
 def test_owned_name_gets_no_put():
     card, st, notify, _ = run({"COST": 990.0})
-    assert "COST" not in st["signals"] and "you or the sleeves own it" in card
+    assert "COST" not in st["signals"] and "you (joint) hold it long" in card
 
 
 def test_late_and_stretched_names_never_signal():
@@ -56,13 +59,16 @@ def test_late_and_stretched_names_never_signal():
     assert not st["signals"] and not notify
 
 
-def test_not_an_uptrend_no_signal():
-    WATCH["names"]["WMT"]["above50_20"] = 10
+def test_not_an_uptrend_no_signal_and_not_watched():
+    saved = WATCH["names"]["WMT"]
+    WATCH["names"]["WMT"] = name(119.42, 110.0, 121.0, above=10)
     try:
-        _, st, _, _ = run({"WMT": 118.7})
+        card, st, _, _ = run({"WMT": 118.7})
         assert not st["signals"]
+        card, _, _, _ = run({"WMT": 121.5})
+        assert "| WMT |" not in card            # a break would not count, so it is not watched
     finally:
-        WATCH["names"]["WMT"]["above50_20"] = 18
+        WATCH["names"]["WMT"] = saved
 
 
 def test_held_put_sell_rules_fire_once():
