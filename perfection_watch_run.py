@@ -201,20 +201,31 @@ def render(names, live, when, final, held, sleeve, ern, failed):
          "Levels: **Trigger** = a CLOSE below the 50-day average, the point the trend turns (a bet "
          "against an INTACT name is a bet against the trend). **Invalidation** = a close above the "
          "20-session high: step aside. Objectives are where the move could run to.", ""]
-    trig = [g for g in listed if (live.get(g["sym"]) or g["price"]) < g["levels"]["trigger"]]
-    if trig:
-        L += ["## Trend has turned (below the trigger)", "",
-              "| Name | Label | Price | Trigger (50d) | Invalidation | Objectives | State | Tags |",
+    def px_of(g):
+        return live.get(g["sym"]) or g["price"]
+    trig = [g for g in listed if px_of(g) < g["levels"]["trigger"]]
+    fresh = [g for g in trig if px_of(g) >= g["sma200"]]
+    late = [g for g in trig if px_of(g) < g["sma200"]]
+    for title, rows, note in (
+            ("Trend has turned: below the 50-day, still above the 200-day", fresh,
+             "The turn this watch waits for. The backtest still found these beat SPY on average."),
+            ("Already below the 200-day: late", late,
+             "The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS put).")):
+        if not rows:
+            continue
+        L += [f"## {title}", "", note, "",
+              "| Name | Label | Price | Trigger (50d) | 200-day | Invalidation | Objectives | Tags |",
               "|---|---|---|---|---|---|---|---|"]
-        for g in trig:
-            px, lv = live.get(g["sym"]) or g["price"], g["levels"]
-            L.append(f"| {g['sym']} | {g['label']} | {px:g} | {lv['trigger']:g} | {lv['invalidation']:g} "
-                     f"({(lv['invalidation'] / px - 1) * 100:+.0f}%) | {obj_cell(lv)} | {g['state']} | "
+        for g in rows:
+            px, lv = px_of(g), g["levels"]
+            L.append(f"| {g['sym']} | {g['label']} | {px:g} | {lv['trigger']:g} | {g['sma200']:g} | "
+                     f"{lv['invalidation']:g} ({(lv['invalidation'] / px - 1) * 100:+.0f}%) | {obj_cell(lv)} | "
                      f"{tags(g['sym'], held, sleeve, ern)} |")
         L += [""]
     L += ["## Priced for perfection or beyond", "",
           "| Name | Label | Checks | Why | Price | Trend | Trigger (50d) | Alt trigger (20d low) | "
           "Invalidation | Objectives | Tags |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    # Trend is the state at the last close; Price is live
     for g in listed:
         px, lv = live.get(g["sym"]) or g["price"], g["levels"]
         L.append(f"| {g['sym']} | {g['label']} | `{checks_cell(g)}` | {'; '.join(g['notes'])} | {px:g} | "
@@ -224,7 +235,8 @@ def render(names, live, when, final, held, sleeve, ern, failed):
     if not listed:
         L.append("| none | | | | | | | | | | |")
     L += ["", "## Stretched (one valuation check only)", "",
-          ", ".join(f"{g['sym']} ({'; '.join(g['notes'][:1])})" for g in stretched) or "none", "",
+          ", ".join(f"{g['sym']} ({'; '.join(g['notes'][:1])}{'; ' + tags(g['sym'], held, sleeve, ern) if tags(g['sym'], held, sleeve, ern) else ''})"
+                    for g in stretched) or "none", "",
           "## Before acting on any line", "",
           "1. A label is not an entry. Wait for a close below the trigger; until then the trend is "
           "on the other side.",
