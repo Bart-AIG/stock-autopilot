@@ -10778,6 +10778,43 @@
       "reconciliation": "ZERO DRIFT vs broker at 20:19Z: QLD 14.228614 + 10 swing_m names; options all Ryan's (NFLX x1, TQQQ 54C x2, MUU 14C x6, options_value 1514). Total 3703.44, UBP 292.86. Equity orders today 4 (no new).",
       "why_flat": "Started 15:18:50 ET, before the decision window. BBW NVDL no signal on the 20:00Z candle (close 14.955), matching the sibling. LEVX catch-up slot, nothing held. This run's own report and drawdown write were discarded in favour of the sibling's on master.",
       "duties": "None new. Next: decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-01T20:31:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "15:31 ET decision-window run (first session of December). sleeves.py decide executed in full: 4 dropped picks sold, 6 first-session trims, 4 new picks bought; all 14 orders filled 20:32:05-20:32:34Z. BBW NVDL no signal (20:15Z candle). LEVX TQQQ out at the 15:30 check.",
+      "reconciliation": "Pre-trade ZERO DRIFT vs broker: QLD 14.228614 + 10 swing_m names; options all Ryan's (NFLX x1, TQQQ 54C x2, MUU 14C x6). No sibling orders in the window (broker re-read 20:31Z). Post-trade: UBP 969.38 after sells, then 4 x $62.46 buys.",
+      "capital": "Total 3747.41, user value 1556 (options), sleeve money 2191.41, base 2081.84, reserve 109.57, deployable 183.29 pre-sells. Drawdown written: index 0.935311 vs hwm 1.022029 = -8.48%, action none; U 76.26, R 24.77; today +2.53%.",
+      "decide": "--tv 2191.41: QLD target 832.74 (TOM); every SWING_M pick 62.46 (TOM; MRNA also IBS). Next session TOM. Errors none.",
+      "orders": {
+        "sells_full": {
+          "LITE": "0.14333 @ 586.2855",
+          "VIAV": "2.590196 @ 32.83",
+          "MRVL": "0.537502 @ 154.91",
+          "ILMN": "0.368508 @ 210.555"
+        },
+        "trims_first_session_resize": {
+          "QLD": "3.280878 @ 76.155 (held 1082.30 vs 832.74)",
+          "MU": "0.02774 @ 738.185 (82.91)",
+          "DELL": "0.063618 @ 353.295 (84.93)",
+          "WDC": "0.056873 @ 334.705 (81.46)",
+          "VLO": "0.049323 @ 348.6416 (79.66)",
+          "MPC": "0.046236 @ 379.30 (80.00)"
+        },
+        "kept": "MRNA held 77.59 vs 62.46 target, off 24.2% < 25%: no trim",
+        "buys": {
+          "PANW": "$62.46 = 0.156425 @ 399.295",
+          "AMD": "$62.46 = 0.133677 @ 467.245",
+          "TGT": "$62.46 = 0.364538 @ 171.34",
+          "CRWD": "$62.46 = 0.267907 @ 233.14"
+        },
+        "realized_usd": 32.97,
+        "approvals": "off",
+        "tradability": "all 4 buys tradable, fractional"
+      },
+      "why_flat": "BBW decide: action none, no signal on 20:15Z candle. LEVX decide (live, day, sleeve_usd 208.18): TQQQ in false at 15:30, usd 0; SOXL 0. Options: no agentic option.",
+      "duties": "Daily report section 1 amended. Next: NIGHT 15:46 ET (QQQ/SOXX below 200d, no position expected); post-bell BBW last candle + drawdown reading."
     }
   ]
 }
