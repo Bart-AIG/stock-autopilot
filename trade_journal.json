@@ -10623,6 +10623,31 @@
       "tape": "QQQ 667.635, SOXX 143.95, TQQQ 52.63, SOXL 44.855, NVDL 15.0006, QLD 75.4339.",
       "why_flat": "Swing: outside window. LEVX decide (live, day): TQQQ usd 0 (last_check 12:30, rule off), SOXL 0; no position to exit. BBW: hold (green, so the 10-candle losing limit does not apply). Options: Ryan's NFLX call only.",
       "duties": "Next: BBW 18:01 (17:45Z candle); LEVX DAY check 13:01; NIGHT 15:46 ET; decision window 15:20-15:52 ET (month roll); daily report 14:15 CT."
+    },
+    {
+      "run_utc": "2026-12-01T18:01:13Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-01",
+      "headline": "13:01 ET run: BBW NVDL SOLD on loss_time. 17:45Z candle close 14.905 < entry 14.97 after 11 candles (10-candle limit when losing). Filled 34.900467 @ 14.9245 (order 6b0f0bbd), -0.30%, -$1.61 incl $0.02 fee. LEVX DAY check 13:00: TQQQ off.",
+      "reconciliation": "ZERO DRIFT vs broker before the order: QLD 14.228614 + 10 swing_m names + NVDL 34.900467 (bbw); no TQQQ/SOXL. Ryan's NFLX call x1 (options_value 863). Total 3671.55, UBP 404.17. Orders today: 3 earlier + this NVDL sell.",
+      "capital": "sleeve money 2808.55, base 2668.12, reserve 140.43, deployable 263.74 (before the sale; +520.85 proceeds after). Drawdown written: index 0.930551 vs hwm 1.022029 = -8.95%, action none; U 60.56, R 26.36; today +2.01%; $340.84 to notify, $495.07 to halt.",
+      "tape": "QQQ 667.55, SOXX 143.82, TQQQ 52.62, SOXL 44.76, NVDL 14.925, QLD 75.44.",
+      "orders": [
+        {
+          "symbol": "NVDL",
+          "side": "sell",
+          "qty": 34.900467,
+          "avg": 14.9245,
+          "fees": 0.02,
+          "id": "6b0f0bbd-687b-41d9-8cba-dfe998e9e813",
+          "filled_utc": "2026-12-01T18:02:38Z",
+          "sleeve": "bbw",
+          "why": "loss_time"
+        }
+      ],
+      "bbw": "decide output: sell, loss_time, candle 17:45Z, held 11, close 14.905, peak 15.285, late false. trade_log now 1 live trade; strategy equity -0.30%, drawdown from own high -0.30% (pause at -20%): no pause. Strategy flat; its 20% sits in cash until the next entry signal.",
+      "why_flat": "Swing: outside window. LEVX decide (live, day, sleeve_usd 266.81): TQQQ usd 0 (last_check 13:00, rule off since 10:30), SOXL 0; nothing held. Options: Ryan's NFLX call only.",
+      "duties": "Next: BBW 18:16 (18:00Z candle, entry check); LEVX catch-up 13:16, DAY check 13:31; decision window 15:20-15:52 ET (month roll); NIGHT 15:46 ET; daily report 14:15 CT."
     }
   ]
 }

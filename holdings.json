@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-01T15:03:00Z",
+  "updated_utc": "2026-12-01T18:03:00Z",
   "positions": [
     {
       "symbol": "ILMN",
@@ -228,21 +228,6 @@
       "order_id": "6b0ddd44-784d-43fb-81f9-b6575af92fa8",
       "filled_utc": "2026-11-30T20:32:05Z",
       "cost_usd": 78.47
-    },
-    {
-      "symbol": "NVDL",
-      "sleeve": "bbw",
-      "strategy": "bbw_nvdl",
-      "entry_date": "2026-12-01",
-      "entry_price": 14.97,
-      "shares": 34.900467,
-      "placed_agent": "agentic",
-      "stop": null,
-      "target": null,
-      "order_id": "6b0ee50d-e2e5-4e6b-b895-ffcd898b24fb",
-      "filled_utc": "2026-12-01T15:17:33Z",
-      "cost_usd": 522.46,
-      "signal_candle": "2026-12-01T15:00:00+00:00"
     }
   ],
   "_resolved_flags": [
@@ -2663,6 +2648,29 @@
       "exit_filled_utc": "2026-11-30T20:11:33Z",
       "closed_by": "user",
       "_close_note": "Ryan's own sell-to-close limit 3.50 gfd (placed_agent user, agent_initiated false) filled 20:11:33Z: $350 proceeds vs $322 basis = +$28.00 / +8.7%. Detected by the 20:16Z run. Proceeds (cash +$349.95 after fees) join sleeve money under capital.py."
+    },
+    {
+      "symbol": "NVDL",
+      "sleeve": "bbw",
+      "strategy": "bbw_nvdl",
+      "entry_date": "2026-12-01",
+      "entry_price": 14.97,
+      "shares": 34.900467,
+      "placed_agent": "agentic",
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ee50d-e2e5-4e6b-b895-ffcd898b24fb",
+      "filled_utc": "2026-12-01T15:17:33Z",
+      "cost_usd": 522.46,
+      "signal_candle": "2026-12-01T15:00:00+00:00",
+      "exit_date": "2026-12-01",
+      "exit_price": 14.9245,
+      "proceeds_usd": 520.85,
+      "realized_pnl_usd": -1.61,
+      "exit_order_id": "6b0f0bbd-687b-41d9-8cba-dfe998e9e813",
+      "exit_filled_utc": "2026-12-01T18:02:38Z",
+      "closed_by": "agentic",
+      "exit_why": "bbw loss_time: 11 candles held, 17:45Z candle close 14.905 below entry 14.97 (10-candle limit when losing)"
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -2748,22 +2756,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9317041192069182,
+      "index": 0.9305514217947695,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -8.84,
+      "drawdown_pct": -8.95,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-01T17:47:40Z",
-        "sleeve_pnl": 90.4,
+        "utc": "2026-12-01T18:02:30Z",
+        "sleeve_pnl": 86.92,
         "realized": 26.36,
-        "unrealized": 64.04,
-        "sleeve_money": 2812.82,
-        "total_value": 3672.82,
-        "user_value": 860.0
+        "unrealized": 60.56,
+        "sleeve_money": 2808.55,
+        "total_value": 3671.55,
+        "user_value": 863.0
       },
       "marks": {
         "day": "2026-12-01",
