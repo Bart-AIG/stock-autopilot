@@ -1,0 +1,85 @@
+name: ANT lockup watch
+
+# Anthropic (ANT) lock-up release reminders for Ryan (live turn 2026-11-30): a push before each
+# date when more pre-IPO shares can be sold, sized and risk-tiered against the shares already
+# trading, a recap after the big ones, and same-day alerts for new SEC offerings, resale
+# registrations, Form 144 sale notices and 8-Ks. Read-only: FMP prices and SEC EDGAR in, a report
+# and a push out. No broker connection and no trading. It runs here, not as a Claude routine, so
+# it never draws on the usage allowance the trading routine needs. Spec: docs/ant-lockup.md.
+#
+# What triggers it (GitHub's own cron runs hours late in this repo, measured 2026-11-20):
+#   workflow_run       right after every Bottom watch run on master, which follows every Stock
+#                      Report run (fired on time by cron-job.org, hourly 9:00 am to 2:00 pm Central).
+#   workflow_dispatch  the manual button.
+#   schedule           a late fallback only.
+#   push (claude/*)    a dry run of the code on a working branch: tests plus a reading printed to
+#                      the log. It commits nothing and pushes nothing to Ryan's phone.
+
+on:
+  workflow_run:
+    workflows: ["Bottom watch"]
+    types: [completed]
+    branches: [master]
+  schedule:
+    - cron: '40 23 * * 1-5'
+  workflow_dispatch:
+  push:
+    branches: ['claude/**', '!claude/joint-risk-watch**', '!claude/quality-watch**']
+    paths: ['ant_lockup.py', 'ant_lockup_run.py', 'ant_lockup.json', 'test_ant_lockup.py',
+            '.github/workflows/ant-lockup-watch.yml']
+
+permissions:
+  contents: write
+  issues: write        # ntfy_send.py --fallback-issue opens an issue when a push cannot be delivered
+
+concurrency:
+  group: ant-lockup-watch-${{ github.event_name == 'push' && github.ref || 'master' }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the engine against its tests
+        run: python test_ant_lockup.py
+      - name: Dry run (working branch)
+        if: github.event_name == 'push'
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python ant_lockup_run.py --dry
+      - name: Reading
+        id: run
+        if: github.event_name != 'push'
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python ant_lockup_run.py
+      - name: Commit the report and state
+        if: github.event_name != 'push'
+        run: |
+          git config user.name 'stock-autopilot-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add ant_lockup_state.json ant_lockup_report.md 2>/dev/null || true
+          git commit -m "ant lockup watch: reading $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "no change"; exit 0; }
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --quiet && git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then git rebase --abort; fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::could not push the ANT lockup report"
+          exit 1
+      - name: Push to Ryan's phone
+        if: github.event_name != 'push' && steps.run.outputs.notify == 'true'
+        env:
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ steps.run.outputs.title }}
+          PRIO: ${{ steps.run.outputs.priority }}
+        run: |
+          python3 .github/scripts/ntfy_send.py --title "$TITLE" --priority "$PRIO" \
+            --tags lock --file ant_lockup_push.txt --fallback-issue \
+            --click https://github.com/Bart-AIG/stock-autopilot/blob/master/ant_lockup_report.md
