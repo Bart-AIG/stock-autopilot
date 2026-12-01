@@ -60,7 +60,7 @@ jobs:
         id: run
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: python perfection_watch_run.py ${{ inputs.force && '--force' || '' }}
+        run: python perfection_watch_run.py ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
       - name: Commit the report and state (a branch test run commits to its own branch)
         run: |
           git config user.name 'stock-autopilot-bot'

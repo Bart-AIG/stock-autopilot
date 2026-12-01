@@ -195,7 +195,9 @@ def build(watch: dict, state: dict, quotes: dict, puts: dict, held: list[dict], 
             L.append(f"**{s}** closed {money(x['close'])}, below its line {money(x['line'])}.")
             p = x["put"]
             if "error" in p:
-                L.append(f"- No put to buy: {p['error']}. Skip it.")
+                why = ("its options are too thin to trade fairly (spread over 10% of the price or under 100 "
+                       "contracts open)" if "no liquid put" in p["error"] else p["error"])
+                L.append(f"- No put to buy: {why}. Skip it.")
             else:
                 L.append(f"- Buy: **{s} {nice_date(x['expiry'])} ${p['strike']:g} put**. Limit about "
                          f"{money(p['mid'])} (bid {money(p['bid'])} / ask {money(p['ask'])}). "
@@ -236,7 +238,7 @@ def build(watch: dict, state: dict, quotes: dict, puts: dict, held: list[dict], 
     watch_rows.sort()
     if watch_rows:
         L += ["## Watch: buy only after a CLOSE below the line", "",
-              "| Stock | Close | Line (50-day) | Drop to the line | Put if it breaks |", "|---|---|---|---|---|"]
+              "| Stock | Close | Line (50-day) | Drop to the line | Put if it breaks (if liquid) |", "|---|---|---|---|---|"]
         for drop, s, c, g in watch_rows[:WATCH_ROWS]:
             L.append(f"| {s} | {money(c)} | {money(g['sma50'])} | {drop:.1f}% | "
                      f"strike near ${pf.target_strike(g['sma50']):,.0f}, ~90 days out |")
