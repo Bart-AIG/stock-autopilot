@@ -18,6 +18,10 @@ buy."*
 - **Schedule:** `CRON_TZ=America/Chicago 23 15 * * 1-5` (3:23 pm CT, after the close and after the
   Trading Autopilot's last fire, so it never competes with the decision window for usage).
 - **Connector:** Robinhood. **Model:** the account default.
+- **The routine:** "Put watch", trigger `trig_01WM3qvBRbsURX969bAX1WSJ`, created 2026-12-01 with the
+  stored text below. The session that created it could not attach connectors, so Ryan adds the
+  Robinhood connector (and the Bart-AIG/stock-autopilot repository if none is shown) in the
+  claude.ai routines UI. Until then step 0 ends each run with one line and commits nothing.
 
 The stored prompt is everything below the line. Replace `<DATE>` in line 1 with the date it is
 stored.
@@ -35,7 +39,11 @@ any order on any account, and you never call review_option_order or place_option
 EACH RUN (weekdays, after the close). Work in Python; save every tool result you need to a file
 under /tmp and read it with Python, not by eye.
 
-0) SYNC: git fetch origin master && git checkout -B <your branch> origin/master. If
+0) CHECKS, then SYNC. If you have no Robinhood tools (get_equity_quotes, get_option_positions),
+   end the run with exactly this line and commit nothing: "Put watch: the Robinhood connector is
+   not attached to this routine; add it in the routine's settings." If no git checkout of
+   Bart-AIG/stock-autopilot is in your working directory, end the run with one line saying so.
+   Otherwise: git fetch origin master && git checkout -B <your branch> origin/master. If
    perfection_card.py or perfection_watch.json is missing, or `python3 perfection_card.py symbols`
    says nothing is graded yet, end the run with one line saying so. Do not commit anything.
 
