@@ -460,6 +460,8 @@ def fetch_inputs(sym: str, key: str, pause: float = 0.2) -> dict | None:
             "price": prof.get("price"), "mcap": kt.get("marketCap") or prof.get("marketCap"),
             "ev": kt.get("enterpriseValueTTM"), "ttm": ttm, "annual": list(by_year.values()),
             "target_median": pt.get("targetMedian") or pt.get("targetConsensus"),
+            # perfection.py (2026-12-01): "beyond perfection" = above the HIGHEST target
+            "target_high": pt.get("targetHigh"), "target_consensus": pt.get("targetConsensus"),
             "income": inc if isinstance(inc, list) else [],
             "estimates": est if isinstance(est, list) else []}
 
