@@ -87,21 +87,6 @@ def test_revenue_cagr():
     assert pf.revenue_cagr_pct(inc[:4]) is None
 
 
-def test_events_fire_once_and_on_close():
-    prev = {"WMT": {"label": "PRICED FOR PERFECTION", "below_trigger": False}}
-    cur = {"WMT": {"label": "PRICED FOR PERFECTION", "below_trigger": True, "trigger": 97},
-           "COST": {"label": "BEYOND PERFECTION", "below_trigger": False, "trigger": 900}}
-    ev = pf.events(prev, cur, final=False)
-    kinds = {(e["sym"], e["kind"]) for e in ev}
-    assert ("WMT", "heads_up") in kinds and ("COST", "listed") in kinds
-    ev = pf.events(prev, cur, final=True)
-    assert ("WMT", "trigger") in {(e["sym"], e["kind"]) for e in ev}
-    same = {"WMT": {"label": "PRICED FOR PERFECTION", "below_trigger": True}}
-    assert pf.events(same, {"WMT": cur["WMT"]}, final=True) == []
-    gone = pf.events(prev, {"WMT": {"label": "NONE", "below_trigger": False, "trigger": 1}}, final=True)
-    assert gone and gone[0]["kind"] == "delisted"
-
-
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

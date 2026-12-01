@@ -6,12 +6,12 @@ Runs on a GitHub runner after every Bottom watch run (.github/workflows/perfecti
     refresh: valuation inputs and a year of daily closes for every name in the universe (the
     report's universe, the joint holdings and the sleeves' picks), graded by perfection.py.
   - Every other run re-quotes only the listed names and checks the live price against the trigger.
-Pushes (perfection.events): a name newly PRICED / BEYOND, a listed name trading below its trigger
-(heads-up, once per name per day), a listed name CLOSING below it, a name dropping off the list,
-and a Monday digest. Spec and rules: docs/perfection-watch.md.
+It sends no push: the "Put watch" routine reads perfection_watch.json after the close and is the
+one voice (perfection_card.py). Only PRICED / BEYOND / STRETCHED names are kept in the file.
+Spec and rules: docs/perfection-watch.md.
 
   python3 perfection_watch_run.py           normal run (needs FMP_API_KEY)
-  python3 perfection_watch_run.py --dry     print the report and the push, write nothing
+  python3 perfection_watch_run.py --dry     print the report, write nothing
   python3 perfection_watch_run.py --force   full refresh even if this close is already graded
   python3 perfection_watch_run.py --only NVDA,WMT   refresh just these names (testing)
 """
@@ -36,8 +36,7 @@ import valuation
 HERE = Path(__file__).resolve().parent
 BASE = "https://financialmodelingprep.com/stable"
 ET, CT = ZoneInfo("America/New_York"), ZoneInfo("America/Chicago")
-STATE, REPORT, PUSH = HERE / "perfection_watch.json", HERE / "perfection_watch_report.md", HERE / "perfection_watch_push.txt"
-REPORT_URL = "https://github.com/Bart-AIG/stock-autopilot/blob/master/perfection_watch_report.md"
+STATE, REPORT = HERE / "perfection_watch.json", HERE / "perfection_watch_report.md"
 SKIP = {"SPY", "QQQ", "IWM", "DIA", "QQQI", "SOXL", "AAOX", "SPCX", "TQQQ", "QLD", "UPRO", "SOXX", "SMH"}
 CLOSES_DAYS = 420            # calendar days of closes: 253+ sessions for the 12-month return
 EVIDENCE = ("**Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these "
@@ -194,13 +193,13 @@ def tags(s, held, sleeve, ern):
     return ", ".join(t)
 
 
-def render(names, live, when, final, held, sleeve, ern, failed):
+def render(names, live, when, final, held, sleeve, ern, failed, graded=None):
     listed = sorted((g for g in names.values() if pf.rank(g["label"]) <= 1),
                     key=lambda g: (pf.rank(g["label"]), -g["score"], g["sym"]))
     stretched = sorted((g for g in names.values() if g["label"] == "STRETCHED"), key=lambda g: g["sym"])
     L = [f"# Perfection watch: {when}", "",
          f"{len(listed)} names priced for perfection or beyond, {len(stretched)} stretched, "
-         f"out of {len(names)} graded. Prices {'at the close' if final else 'live'}. Advisory only: "
+         f"out of {graded or len(names)} graded. Prices {'at the close' if final else 'live'}. Advisory only: "
          "the agent places no short or put. " + EVIDENCE, "",
          "Checks: H history (25%+ above its own 10-yr valuation), I implied growth (price needs more "
          "growth than shown or expected), F forward (10%+ above next year's numbers at its own "
@@ -260,21 +259,6 @@ def render(names, live, when, final, held, sleeve, ern, failed):
     return "\n".join(L) + "\n"
 
 
-def push_text(evs, names, live):
-    lines = []
-    for e in evs:
-        g = names.get(e["sym"]) or {}
-        lv = g.get("levels") or {}
-        px = live.get(e["sym"]) or g.get("price")
-        extra = ""
-        if e["kind"] in ("trigger", "heads_up") and lv:
-            extra = f" | price {px:g}, invalidation {lv['invalidation']:g}, objectives {obj_cell(lv)}"
-        elif e["kind"] == "listed" and lv:
-            extra = f" | {'; '.join(g.get('notes', [])[:2])} | trigger {lv['trigger']:g} ({g.get('state')})"
-        lines.append(e["text"] + extra)
-    return "\n".join(lines) + f"\nReport: {REPORT_URL}\n"
-
-
 def last_close_session(now):
     d = now.date()
     if d.weekday() < 5 and (now.hour, now.minute) >= (16, 5):
@@ -311,10 +295,11 @@ def main():
             names = {**state.get("names", {}), **names}
         elif len(names) < 0.6 * len(syms):
             print(f"::error::only {len(names)} of {len(syms)} names graded; keeping the last state")
-            _output(False, "default", "")
             return 1
+        graded = len(names) if not a.only else state.get("graded")
     else:
         names = state["names"]
+    names = {s: g for s, g in names.items() if pf.rank(g["label"]) <= 2}   # NONE names are not kept
     ern = earnings_dates(key, today) if need else state.get("earnings", {})
     live = {}
     for s, g in names.items():
@@ -322,64 +307,20 @@ def main():
             q = quote(s, key)
             if q:
                 live[s] = q
-
-    cur = {s: {"label": g["label"], "trigger": g["levels"]["trigger"],
-               "below_trigger": (live.get(s) or g["price"]) < g["levels"]["trigger"]} for s, g in names.items()}
-    prev = state.get("pushed", {})
-    evs = pf.events(prev, cur, final=final) if prev else []
-    heads = state.get("heads_up", {})
-    evs = [e for e in evs if not (e["kind"] == "heads_up" and heads.get(e["sym"]) == today.isoformat())]
-    first = not prev
-    digest = today.weekday() == 0 and state.get("digest_date") != today.isoformat() and not final
-
-    new_pushed = {}
-    for s, c in cur.items():
-        p = prev.get(s, {})
-        new_pushed[s] = {"label": c["label"],
-                         "below_trigger": c["below_trigger"] if (final or first) else p.get("below_trigger", False)}
-    for e in evs:
-        if e["kind"] == "heads_up":
-            heads[e["sym"]] = today.isoformat()
-
     when = datetime.now(CT).strftime("%-I:%M %p CT %a %b %-d").replace("AM", "am").replace("PM", "pm")
-    report = render(names, live, when, final, held, sleeve, ern, failed)
-    notify, prio, title = False, "default", ""
-    if first or digest:
-        listed = [g for g in names.values() if pf.rank(g["label"]) <= 1]
-        notify, title = True, f"Perfection watch: {len(listed)} names priced for perfection" + (" (weekly)" if digest else "")
-        body = "\n".join(f"{g['sym']} {g['label']} | {g['state']} | trigger {g['levels']['trigger']:g}"
-                         for g in sorted(listed, key=lambda g: (pf.rank(g['label']), g['sym']))[:20])
-        push = body + f"\nReport: {REPORT_URL}\n"
-    elif evs:
-        notify = True
-        kinds = {e["kind"] for e in evs}
-        prio = "high" if "trigger" in kinds else "default"
-        title = "Perfection watch: " + ("trend turned on " if kinds & {"trigger", "heads_up"} else "") + \
-            ", ".join(e["sym"] for e in evs[:6])
-        push = push_text(evs, names, live)
-    else:
-        push = ""
+    report = render(names, live, when, final, held, sleeve, ern, failed,
+                    graded=graded if need else state.get("graded"))
     print(report)
-    print("-" * 60, "\nPUSH:", notify, title, "\n" + push)
     if a.dry:
         return 0
     STATE.write_text(json.dumps({"graded_close": session if not a.only else state.get("graded_close"),
                                  "refreshed_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ") if need else state.get("refreshed_utc"),
                                  "last_run_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
-                                 "failed": failed, "earnings": ern, "pushed": new_pushed, "heads_up": heads,
-                                 "digest_date": today.isoformat() if digest else state.get("digest_date"),
+                                 "graded": graded if need else state.get("graded"),
+                                 "failed": failed, "earnings": ern,
                                  "names": dict(sorted(names.items()))}, indent=1) + "\n")
     REPORT.write_text(report)
-    PUSH.write_text(push)
-    _output(notify, prio, title)
     return 0
-
-
-def _output(notify, priority, title):
-    path = os.environ.get("GITHUB_OUTPUT")
-    if path:
-        with open(path, "a") as fh:
-            fh.write(f"notify={'true' if notify else 'false'}\npriority={priority}\ntitle={title}\n")
 
 
 if __name__ == "__main__":

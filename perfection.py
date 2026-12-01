@@ -330,27 +330,7 @@ def revenue_cagr_pct(income: list[dict], years: int = 5) -> float | None:
     return ((b / a) ** (1 / years) - 1) * 100
 
 
-# ------------------------------------------------------------------ what to push
-
-def events(prev: dict, cur: dict, *, final: bool) -> list[dict]:
-    """Changes worth a push between the last pushed state and this reading.
-    prev / cur: {sym: {"label", "state", "below_trigger": bool}}. A trigger counts on a
-    CLOSE (final=True); a live price below the trigger is a heads-up, once per name per day
-    (the caller dedupes)."""
-    out = []
-    for s, c in cur.items():
-        p = prev.get(s) or {}
-        lbl, plbl = c.get("label"), p.get("label", "NONE")
-        if rank(lbl) <= 1 and rank(lbl) < rank(plbl):
-            out.append({"sym": s, "kind": "listed", "text": f"{s} now {lbl}"})
-        if rank(lbl) <= 1 and c.get("below_trigger") and not p.get("below_trigger"):
-            out.append({"sym": s, "kind": "trigger" if final else "heads_up",
-                        "text": f"{s} {'closed' if final else 'trading'} below its 50-day "
-                                f"({c.get('trigger')}): the trend has turned on a {lbl} name"})
-        if rank(plbl) <= 1 and rank(lbl) > 1:
-            out.append({"sym": s, "kind": "delisted", "text": f"{s} no longer {plbl} (now {lbl})"})
-    return out
-
+# ------------------------------------------------------------------ statistics
 
 def mean_t(xs: list[float]) -> tuple[float | None, float | None]:
     """Mean and t-statistic of a sample (None when n < 3)."""
