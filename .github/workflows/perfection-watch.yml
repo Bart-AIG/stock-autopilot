@@ -13,9 +13,8 @@ name: Perfection watch
 #                      2:00 pm Central), and after the close when the bottom watch's after-close run
 #                      lands. Intraday runs re-quote only the listed names (cheap).
 #   workflow_dispatch  The manual button (force = full refresh now).
-#   push               A push to a claude/* branch that changes perfection_watch_run.py runs it over
-#                      the whole universe and uploads perfection_watch.json as an artifact. Nothing
-#                      is committed.
+#   push               A push to a claude/* branch that changes the job or this file runs it over
+#                      the whole universe and commits the output to that branch (a test run).
 #   schedule           Fallbacks only, for the after-close refresh. They arrive hours late. The
 #                      first run after a close re-grades the whole universe (about 15 minutes of
 #                      FMP calls); later runs see that close graded and only re-quote.
@@ -27,7 +26,7 @@ on:
     branches: [master]
   push:
     branches: ['claude/**', '!claude/joint-risk-watch**', '!claude/quality-watch**']
-    paths: ['perfection_watch_run.py']
+    paths: ['perfection_watch_run.py', '.github/workflows/perfection-watch.yml']
   schedule:
     - cron: '35 21 * * 1-5'
     - cron: '5 23 * * 1-5'
@@ -62,16 +61,7 @@ jobs:
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
         run: python perfection_watch_run.py ${{ inputs.force && '--force' || '' }}
-      - name: Keep the branch run's output (a push run commits nothing)
-        if: github.event_name == 'push'
-        uses: actions/upload-artifact@v4
-        with:
-          name: perfection-watch
-          path: |
-            perfection_watch.json
-            perfection_watch_report.md
-      - name: Commit the report and state
-        if: github.event_name != 'push'
+      - name: Commit the report and state (a branch test run commits to its own branch)
         run: |
           git config user.name 'stock-autopilot-bot'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
