@@ -83,8 +83,10 @@ def main():
             log[name] = f'index failed: {e}'
             print(name, log[name])
             continue
-        items = [i for i in idx['directory']['item'] if i['name'].lower().endswith(('.htm', '.html', '.txt'))
-                 and not i['name'].endswith('-index.htm') and not i['name'].endswith('-index-headers.html')]
+        # Main .htm documents only: the full-submission .txt bundles run to 90-130 MB (over GitHub's
+        # 100 MB file limit) and the -index pages carry nothing.
+        items = [i for i in idx['directory']['item'] if i['name'].lower().endswith(('.htm', '.html'))
+                 and '-index' not in i['name'] and not re.fullmatch(r'R\d+\.htm', i['name'])]
         log[name] = []
         for it in items:
             try:
