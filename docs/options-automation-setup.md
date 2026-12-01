@@ -1,6 +1,6 @@
 # Options autopilot — server-side routine + sub-hourly cron-job.org trigger
 
-> **Renamed 2026-12-01: the routine is now "Sleeve Autopilot"** (same trigger id
+> **Renamed 2026-12-01: the routine is now "Trading Autopilot"** (same trigger id
 > `trig_01NzocNeZGHw31LmsJdbJ1Jy`, same cron-job.org URL and token). Since prompt v16 it runs
 > the sleeves and opens no options. Most of this file describes the v10/v11 era; the live
 > duties are in `docs/routine-prompt-v20.md` and the SLEEVE PROCESS section of `CLAUDE.md`.
