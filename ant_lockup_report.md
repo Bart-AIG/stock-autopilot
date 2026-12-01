@@ -1,4 +1,4 @@
-# Anthropic (ANT) lock-up watch, Mon Nov 30, 2026
+# Anthropic (ANT) lock-up watch, Tue Dec 1, 2026
 
 Price $106.45 (IPO $83.00). Shares that can trade now: up to 1.44B of 13.37B outstanding. Average volume: 297M shares a day.
 
