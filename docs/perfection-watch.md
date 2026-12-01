@@ -45,14 +45,34 @@ and expensive stocks keep rising for years. So each listed name carries levels f
   50-day), CRACKING (below the 50-day, above the 200-day: the turn this watch waits for), BROKEN
   (below the 200-day: the move is under way and a new bet is late; the 2026-08-10 ZTS put lesson).
 
-## When it runs and when it pushes
+## When it runs
 
-- After every Bottom watch run (so after every on-time Stock Report run). The first run after a
-  close re-grades the whole universe (report universe + joint holdings + sleeve picks, about 220
-  names, about 15 minutes of FMP calls). Every other run re-quotes only the listed names.
-- Pushes: the first reading; a name newly PRICED or BEYOND; a listed name trading below its trigger
-  (heads-up, once per name per day); a listed name closing below it (high priority); a name dropping
-  off the list; a Monday digest.
+- The **job** (`perfection-watch.yml`, no Claude usage) runs after every Bottom watch run. The first
+  run after a close re-grades the whole universe (report universe + joint holdings + sleeve picks,
+  about 220 names, about 15 minutes of FMP calls); other runs re-quote only the listed names. It
+  writes `perfection_watch.json` and `perfection_watch_report.md` and **sends no push** (set
+  2026-12-01).
+- The **"Put watch" routine** (`docs/perfection-routine-prompt.md`) is the one voice. Once a weekday
+  at 3:23 pm CT it reads that file, takes the closes and option quotes from Robinhood, runs
+  `perfection_card.py` and, when there is something to do, commits `perfection_card.md`, which
+  `perfection-card-notify.yml` pushes to Ryan's phone.
+
+## The card: what to watch, what to buy, when to sell (Ryan, live turn 2026-12-01)
+
+*"Make it more simple so when i see it and i know exactly what price to watch and what put option
+to buy."* One rule set, in `perfection.py` ("the put"), the same in the routine and the backtest:
+
+| Step | Rule |
+|---|---|
+| Watch | Every PRICED / BEYOND name still above its 50-day and 200-day. The line is the 50-day average. Names Ryan or the sleeves own get no put (it would hedge his own shares) and are listed once. |
+| Buy signal | The first CLOSE below the line after an uptrend (15+ of the prior 20 closes above it), still above the 200-day. Buy the next session after 9:45 am ET, not at the open. |
+| The put | The listed expiry 60-110 days out closest to 90, monthlies first; the strike nearest 5% under the line; bid/ask spread at most 10% of mid and open interest at least 100, else "no put, skip". Limit at the mid. One contract's price is the most it can lose. |
+| Sell | The FIRST of: a close above the 20-session high at the signal (wrong); a close at or below the target, the lower of the 200-day and 10% under the line (right); 30 days before expiry (time). |
+| Your puts | Every open put in the agentic and joint accounts on a watched name is checked against those rules each day; a SELL line is pushed once. |
+| Pushes | A BUY, a SELL, the Monday watch list, the first run. Otherwise silent. |
+
+Earnings inside the put's life are flagged on the card: after the report the put loses its
+volatility premium even if the stock does not move. A BUY not taken drops off after 3 sessions.
 
 ## Tags and what they mean for Ryan
 
@@ -63,13 +83,13 @@ and expensive stocks keep rising for years. So each listed name carries levels f
 
 ## Rules
 
-- No unattended run places a short or a put off this report. The agentic account may not short
+- No unattended run places a short or a put off this report or the card; Ryan places every order. The agentic account may not short
   (HARD RULE: no margin borrowing, ever) and may not open options without a live Ryan turn; the
   2026-11-13 options research found buying premium loses on average and asked for new evidence
   before re-proposing it.
 - Not a gate, filter or signal for the sleeves (the standing ban).
-- Changing a threshold, a check or the levels needs a live Ryan turn and a re-run of
-  `perfection_backtest.py`; `test_perfection.py` must pass.
+- Changing a threshold, a check, the levels or the put rules needs a live Ryan turn and a re-run of
+  `perfection_backtest.py`; `test_perfection.py` and `test_perfection_card.py` must pass.
 
 ## Evidence: betting against these names lost money (measured 2026-12-01)
 
@@ -102,6 +122,15 @@ forecasts and targets) could not be tested, so BEYOND never appears in the test.
   ([Greenwood, Shleifer & You 2019](https://www.nber.org/system/files/working_papers/w23191/w23191.pdf));
   the growth "earnings torpedo" ([Skinner & Sloan 2002](https://ideas.repec.org/a/spr/reaccs/v7y2002i2d10.1023_a1020294523516.html))
   disappears in later work where shorting is unconstrained.
+
+**The card's exact rules (section 4 of `perfection_results.md`), 880 trades on PRICED names after a
+close below the 50-day, 2012-2026:** mean **-27%** of the premium per trade, median -65%; **22%
+made money** (+125% on average), the rest lost 69% on average; positive in only 3 of 15 years
+(2012, 2020, 2022). Exits: 54% stopped out (-74%), 15% hit the target (+159%), 31% ran out of time
+(-37%). Unflagged names under the same rules: -27%, the same. Better than holding the put to
+expiry (-45%), still a loser. About 59 signals a year in that 159-name list, so taking every one
+at $200 a put would have cost roughly $3,200 a year. Ryan chose to watch it with these numbers on
+the table (live turn 2026-12-01).
 
 **Not tested, so not ruled out:** speculative pre-profit names (quantum, small nuclear, AI small
 caps) flagged on EV/Sales alone, and the analyst-target checks. A test of the first needs a

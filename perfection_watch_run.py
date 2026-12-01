@@ -143,6 +143,9 @@ def grade(sym, inp, dates, cl, today):
             "profile": v["profile"], "sector": inp.get("sector"),
             "price": round(price, 2), "last_close": round(t["close"], 2), "last_close_date": dates[-1],
             "state": t["state"], "sma50": round(t["sma50"], 2), "sma200": round(t["sma200"], 2),
+            "above50_20": t["above50_20"],
+            "tail": [[dates[j], round(cl[j], 2), round(sum(cl[j - 49:j + 1]) / 50, 2)]
+                     for j in range(len(cl) - 5, len(cl))],
             "ret_12m_pct": round(t["ret_12m"] * 100, 1) if t["ret_12m"] is not None else None,
             "ext_200_pct": round((t["ext_200"] - 1) * 100, 1),
             "target_consensus": tc, "target_high": pf._f(inp.get("target_high")),

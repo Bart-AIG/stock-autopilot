@@ -13,9 +13,9 @@ name: Perfection watch
 #                      2:00 pm Central), and after the close when the bottom watch's after-close run
 #                      lands. Intraday runs re-quote only the listed names (cheap).
 #   workflow_dispatch  The manual button (force = full refresh now).
-#   push               A push to a claude/* branch that changes perfection_watch_run.py runs it with
-#                      --dry over the whole universe: the report goes to the log only, nothing is
-#                      committed and nothing is pushed to the phone.
+#   push               A push to a claude/* branch that changes perfection_watch_run.py runs it over
+#                      the whole universe and uploads perfection_watch.json as an artifact. Nothing
+#                      is committed.
 #   schedule           Fallbacks only, for the after-close refresh. They arrive hours late. The
 #                      first run after a close re-grades the whole universe (about 15 minutes of
 #                      FMP calls); later runs see that close graded and only re-quote.
@@ -56,12 +56,20 @@ jobs:
         with:
           python-version: '3.12'
       - name: Check the engine against its tests
-        run: python test_perfection.py
+        run: python test_perfection.py && python test_perfection_card.py
       - name: Reading
         id: run
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
-        run: python perfection_watch_run.py ${{ github.event_name == 'push' && '--dry' || '' }} ${{ inputs.force && '--force' || '' }}
+        run: python perfection_watch_run.py ${{ inputs.force && '--force' || '' }}
+      - name: Keep the branch run's output (a push run commits nothing)
+        if: github.event_name == 'push'
+        uses: actions/upload-artifact@v4
+        with:
+          name: perfection-watch
+          path: |
+            perfection_watch.json
+            perfection_watch_report.md
       - name: Commit the report and state
         if: github.event_name != 'push'
         run: |
