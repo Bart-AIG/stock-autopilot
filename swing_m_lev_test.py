@@ -413,10 +413,32 @@ def main():
     for wts, label in (((0.40, 0.30, 0.30), "40 SWING_Q / 30 SWING_M / 30 cash (today's weights)"),
                        ((0.70, 0.30, 0.0), "70 / 30 / 0 (the original tested split)")):
         for k in ("1x (live SWING_M)", "2x always, 15 bp a side", "2x in either of those, else 1x"):
-            df = pd.concat([swq.rename("q"), S[k].rename("m"), cash.rename("c")], axis=1).dropna()
+            df = pd.concat([swq.rename("q"), S[k].rename("m"), cash.rename("c")], axis=1, sort=True).dropna()
             df = df[df.index >= START]
             mix = combine(wts, df[["q", "m", "c"]])
             L_.append(f"| {label} | {k} | " + " | ".join(st_cells(mix, periods)) + " |")
+
+    # 5. is it one year, or one window?
+    def dd_dates(x):
+        eq = (1 + x).cumprod()
+        dd = eq / eq.cummax() - 1
+        t = dd.idxmin()
+        return f"{eq[:t].idxmax().date()} to {t.date()}"
+    k1, kb, k2 = "1x (live SWING_M)", "2x only in the 60 sessions after a bottom signal", "2x always, 15 bp a side"
+    L_ += ["", "## 5. Robustness: without 2026, since 2022, and without the April 2026 rebound", "",
+           "| Vehicle | 2019-25 (no 2026) | 2022-25 | Worst drawdown, 2019-26 |", "|---|---|---|---|"]
+    for k in v:
+        L_.append(f"| {k} | {st_cells(S[k], [(START, '2025-12-31')])[0]} | {st_cells(S[k], [('2022-01-01', '2025-12-31')])[0]} | "
+                  f"{dd_dates(S[k][S[k].index >= START])} |")
+    apr = [sg for sg in sigs if sg["date"].startswith("2026-04")]
+    if apr:
+        t0 = apr[0]["t0"]
+        a, b_ = cal[t0 + 1], cal[min(t0 + WINDOW, len(cal) - 1)]
+        x = S[kb].copy()
+        m = (x.index >= a) & (x.index <= b_)
+        x[m] = S[k1][m]
+        L_ += ["", f"With the {apr[0]['date']} rebound window held at 1x instead of 2x, \"{kb}\" makes "
+               f"{st_cells(x, [(START, end)])[0]} for 2019-26, against {st_cells(S[k1], [(START, end)])[0]} at 1x."]
     (D.CACHE.parent.parent / OUT).write_text("\n".join(L_) + "\n")
     print("\n".join(L_))
 
