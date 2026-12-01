@@ -214,37 +214,6 @@ def levels(t: dict, *, fair=None, street_target=None, fwd_target=None) -> dict:
             "objectives": obj}
 
 
-# ------------------------------------------------------------------ repricing a snapshot
-
-PRICE_KEYS = ("pe", "pb", "pfcf", "pocf")
-EV_KEYS = ("ev_sales", "ev_ebitda")
-
-
-def reprice(inp: dict, price: float) -> dict:
-    """valuation.fetch_inputs() output moved to a new price: price multiples scale with the
-    price, EV multiples with EV (EV moves by the change in market value). Lets an intraday run
-    re-grade the morning's snapshot without fetching statements again."""
-    p0, p1 = _f(inp.get("price")), _f(price)
-    if not p0 or not p1:
-        return inp
-    k = p1 / p0
-    mcap, ev = _f(inp.get("mcap")), _f(inp.get("ev"))
-    ev1 = ev + mcap * (k - 1) if ev is not None and mcap is not None else None
-    ek = ev1 / ev if ev1 is not None and ev else None
-    ttm = dict(inp.get("ttm") or {})
-    for key in PRICE_KEYS:
-        v = _f(ttm.get(key))
-        if v is not None:
-            ttm[key] = v * k
-    for key in EV_KEYS:
-        v = _f(ttm.get(key))
-        if v is not None and ek is not None:
-            ttm[key] = v * ek
-    out = dict(inp)
-    out.update(price=p1, mcap=mcap * k if mcap is not None else None, ev=ev1, ttm=ttm)
-    return out
-
-
 # ------------------------------------------------------------------ growth inputs
 
 def revenue_cagr_pct(income: list[dict], years: int = 5) -> float | None:

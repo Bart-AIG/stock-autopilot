@@ -1,6 +1,6 @@
 # Priced to perfection: has betting against it paid?
 
-Run 2026-12-01 18:28Z by perfection_backtest.py. Universe: S&P 100 + Nasdaq-100 as of end-2018. Point-in-time grades from annual filings (history, implied growth, run-up checks); the forward and analyst-target checks have no history and are not tested. Returns are vs SPY unless marked raw. t = month-clustered t-statistic. A negative excess return is what a short or put needs.
+Run 2026-12-01 18:30Z by perfection_backtest.py. Universe: S&P 100 + Nasdaq-100 as of end-2018. Point-in-time grades from annual filings (history, implied growth, run-up checks); the forward and analyst-target checks have no history and are not tested. Returns are vs SPY unless marked raw. t = month-clustered t-statistic. A negative excess return is what a short or put needs.
 
 ## 1. Month-end panel, 2012-2018: forward return vs SPY by label
 
@@ -21,7 +21,7 @@ Run 2026-12-01 18:28Z by perfection_backtest.py. Universe: S&P 100 + Nasdaq-100 
 | P2P, INTACT | 964 | 84 | +2.42% | 4.4 | 45% |
 | not flagged, INTACT | 3512 | 84 | +1.12% | 3.8 | 47% |
 | P2P, STALLING | 74 | 42 | +1.03% | 0.8 | 49% |
-| not flagged, STALLING | 386 | 73 | +1.67% | 1.9 | 47% |
+| not flagged, STALLING | 386 | 73 | +1.67% | 1.9 | 46% |
 | P2P, CRACKING | 254 | 69 | +3.42% | 3.4 | 42% |
 | not flagged, CRACKING | 1322 | 81 | +1.70% | 3.0 | 46% |
 | P2P, BROKEN | 193 | 64 | +0.30% | 0.5 | 51% |
@@ -136,4 +136,34 @@ T50 = first close below the 50-day after an uptrend; T20 = close below the prior
 | T50, not flagged (control) (n=2716) | +0.24% | +4.49% | +9.0% | 27% | -42% / -100% / 21% | -42% / -100% / 14% |
 | T20, PRICED + BEYOND (n=1134) | +0.38% | +5.70% | +9.9% | 32% | -44% / -100% / 20% | -44% / -100% / 15% |
 | T20, not flagged (control) (n=3505) | +0.11% | +4.45% | +9.3% | 28% | -44% / -100% / 20% | -45% / -100% / 14% |
+
+## 3. By year and by check (month-end panel, mean 63d vs SPY, pooled)
+
+| Year | PRICED for perfection | n | Not flagged | n |
+|---|---|---|---|---|
+| 2012 | +3.46% | 41 | +1.63% | 1500 |
+| 2013 | +4.30% | 158 | +3.41% | 1188 |
+| 2014 | +2.55% | 204 | +1.15% | 1052 |
+| 2015 | +1.50% | 188 | +0.96% | 1104 |
+| 2016 | +1.26% | 233 | +1.52% | 1076 |
+| 2017 | +1.42% | 385 | +0.05% | 834 |
+| 2018 | +1.15% | 276 | -0.04% | 1019 |
+| 2019 | +0.34% | 201 | -0.36% | 1117 |
+| 2020 | +2.27% | 209 | +2.06% | 1132 |
+| 2021 | -0.80% | 467 | -0.70% | 854 |
+| 2022 | +0.66% | 168 | +1.95% | 1252 |
+| 2023 | +0.59% | 203 | -2.02% | 1258 |
+| 2024 | +0.16% | 192 | -0.43% | 1298 |
+| 2025 | +4.02% | 200 | -0.37% | 1243 |
+| 2026 | +2.84% | 202 | -1.48% | 750 |
+
+| Check combination | Obs | Months | Mean 63d vs SPY | t | Share below SPY |
+|---|---|---|---|---|---|
+| history only | 5010 | 176 | +1.12% | 4.2 | 47% |
+| implied growth only | 2967 | 176 | -0.14% | -0.4 | 54% |
+| history and implied | 2917 | 175 | +0.56% | 1.8 | 49% |
+| valuation + run-up | 552 | 143 | +8.24% | 5.0 | 45% |
+| no check at all | 16368 | 176 | +0.46% | 1.9 | 50% |
+
+Share that fell 20% or more within 63 sessions: PRICED for perfection 3.3% of 3327; not flagged 3.9% of 16677.
 

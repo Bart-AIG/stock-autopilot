@@ -391,6 +391,33 @@ def report(panel, events, log):
                          f"{(sum(1 for x in mae if x >= 0.15) / len(mae) if mae else 0):.0%} | "
                          f"{put_cell('put_atm')} | {put_cell('put_otm5')} |")
         L += [""]
+    L += ["## 3. By year and by check (month-end panel, mean 63d vs SPY, pooled)", "",
+          "| Year | PRICED for perfection | n | Not flagged | n |", "|---|---|---|---|---|"]
+    for y in sorted({str(r["month"])[:4] for r in panel}):
+        a_ = [r["ex63"] for r in panel if str(r["month"])[:4] == y and r.get("ex63") is not None
+              and r["label"] in groups[:2]]
+        b_ = [r["ex63"] for r in panel if str(r["month"])[:4] == y and r.get("ex63") is not None
+              and r["label"] == "NONE"]
+        if a_ and b_:
+            L.append(f"| {y} | {statistics.mean(a_) * 100:+.2f}% | {len(a_)} | "
+                     f"{statistics.mean(b_) * 100:+.2f}% | {len(b_)} |")
+    L += ["", "| Check combination | Obs | Months | Mean 63d vs SPY | t | Share below SPY |",
+          "|---|---|---|---|---|---|"]
+    G = [r for r in panel if r["label"] != "UNGRADED"]
+    for name, test in (("history only", lambda r: r.get("history") is True and r.get("implied") is not True),
+                       ("implied growth only", lambda r: r.get("implied") is True and r.get("history") is not True),
+                       ("history and implied", lambda r: r.get("history") is True and r.get("implied") is True),
+                       ("valuation + run-up", lambda r: (r.get("history") is True or r.get("implied") is True)
+                        and r.get("runup") is True),
+                       ("no check at all", lambda r: not any(r.get(k) is True for k in ("history", "implied", "runup")))):
+        L.append(stats_line(name, [r for r in G if test(r)], "ex63"))
+    crash = []
+    for name, test in (("PRICED for perfection", lambda r: r["label"] in groups[:2]),
+                       ("not flagged", lambda r: r["label"] == "NONE")):
+        X = [r["raw63"] for r in G if test(r) and r.get("raw63") is not None]
+        if X:
+            crash.append(f"{name} {sum(1 for x in X if x <= -0.20) / len(X):.1%} of {len(X)}")
+    L += ["", "Share that fell 20% or more within 63 sessions: " + "; ".join(crash) + ".", ""]
     if log:
         L += ["## Skipped", ""] + [f"- {x}" for x in log] + [""]
     OUT.write_text("\n".join(L) + "\n", encoding="utf-8")
