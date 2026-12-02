@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-01T20:40Z",
+  "asof_utc": "2026-12-02T20:35Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -144,12 +144,6 @@
       "sales": 1,
       "clear": "2026-12-24"
     },
-    "MRVL": {
-      "loss_usd": -11.82,
-      "last_loss_sale": "2026-11-23",
-      "sales": 1,
-      "clear": "2026-12-24"
-    },
     "NVDA": {
       "loss_usd": -67.65,
       "last_loss_sale": "2026-11-23",
@@ -245,6 +239,12 @@
       "last_loss_sale": "2026-11-27",
       "sales": 1,
       "clear": "2026-12-28"
+    },
+    "MRVL": {
+      "loss_usd": -16.06,
+      "last_loss_sale": "2026-12-01",
+      "sales": 2,
+      "clear": "2027-01-01"
     }
   },
   "buys_in_window": [
@@ -427,6 +427,16 @@
       "permanent": false,
       "recurring": false,
       "managed": false
+    },
+    {
+      "symbol": "CRWD",
+      "account": "718757339",
+      "buy_date": "2026-12-01",
+      "shares": 0.2679,
+      "after_sale": true,
+      "permanent": false,
+      "recurring": false,
+      "managed": true
     },
     {
       "symbol": "ENPH",
@@ -771,57 +781,39 @@
   ],
   "sell_traps": {
     "AMZN": "2026-12-06",
-    "ANEL": "2027-01-01",
     "ANET": "2027-01-01",
     "ANT": "2027-01-01",
-    "APLD": "2027-01-01",
-    "BE": "2026-12-31",
     "BUG": "2027-01-01",
     "CDNS": "2027-01-01",
     "HTEC": "2026-12-24",
-    "IREN": "2026-12-31",
     "META": "2026-12-24",
     "MPWR": "2027-01-01",
-    "MRVL": "2027-01-01",
-    "MU": "2026-12-31",
-    "MUU": "2027-01-01",
-    "NBIS": "2026-12-31",
     "NFLX": "2026-12-26",
     "NOW": "2027-01-01",
     "NVDA": "2026-12-26",
-    "QQQ": "2027-01-01",
-    "QQQI": "2027-01-01",
-    "RBRK": "2027-01-01",
-    "SKHY": "2027-01-01",
-    "SPCX": "2026-12-31"
+    "QQQ": "2027-01-02",
+    "QQQI": "2027-01-02",
+    "RBRK": "2027-01-01"
   },
   "last_events": {
     "locked": [],
     "cleared": [],
-    "extended": []
+    "extended": [
+      "MRVL"
+    ]
   },
   "lots_cache": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "data": {
       "META": {
         "shares": 17.0,
         "st_shares": 17.0,
         "lt_shares": 0.0,
         "loss_shares": 17.0,
-        "loss_usd": -2763.52,
+        "loss_usd": -2838.91,
         "gain_usd": 0.0,
         "recent_shares": 17.0,
         "next_lt": "2027-11-24"
-      },
-      "APLD": {
-        "shares": 175.0,
-        "st_shares": 175.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 192.12,
-        "recent_shares": 175.0,
-        "next_lt": "2027-11-26"
       },
       "NVDA": {
         "shares": 10.0,
@@ -829,7 +821,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 78.64,
+        "gain_usd": 32.8,
         "recent_shares": 10.0,
         "next_lt": "2027-11-26"
       },
@@ -838,8 +830,8 @@
         "st_shares": 86.9167,
         "lt_shares": 0.0,
         "loss_shares": 5.0,
-        "loss_usd": -46.75,
-        "gain_usd": 1405.64,
+        "loss_usd": -42.15,
+        "gain_usd": 1481.0,
         "recent_shares": 0.0,
         "next_lt": "2027-02-07"
       },
@@ -849,7 +841,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 164.62,
+        "gain_usd": 93.76,
         "recent_shares": 75.0,
         "next_lt": "2027-11-26"
       },
@@ -857,8 +849,8 @@
         "shares": 50.0,
         "st_shares": 50.0,
         "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
+        "loss_shares": 50.0,
+        "loss_usd": -1283.75,
         "gain_usd": 0.0,
         "recent_shares": 50.0,
         "next_lt": "2027-12-02"
@@ -868,87 +860,17 @@
         "st_shares": 113.0,
         "lt_shares": 0.0,
         "loss_shares": 93.0,
-        "loss_usd": -2185.35,
-        "gain_usd": 0.0,
+        "loss_usd": -2148.22,
+        "gain_usd": 35.4,
         "recent_shares": 113.0,
-        "next_lt": "2027-11-26"
-      },
-      "IREN": {
-        "shares": 100.0,
-        "st_shares": 100.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 33.5,
-        "recent_shares": 100.0,
-        "next_lt": "2027-12-01"
-      },
-      "NBIS": {
-        "shares": 20.0,
-        "st_shares": 20.0,
-        "lt_shares": 0.0,
-        "loss_shares": 20.0,
-        "loss_usd": -788.0,
-        "gain_usd": 0.0,
-        "recent_shares": 20.0,
-        "next_lt": "2027-12-01"
-      },
-      "MRVL": {
-        "shares": 5.0,
-        "st_shares": 5.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 0.0,
-        "recent_shares": 5.0,
-        "next_lt": "2027-12-02"
-      },
-      "MU": {
-        "shares": 3.0,
-        "st_shares": 3.0,
-        "lt_shares": 0.0,
-        "loss_shares": 3.0,
-        "loss_usd": -452.61,
-        "gain_usd": 0.0,
-        "recent_shares": 3.0,
-        "next_lt": "2027-12-01"
-      },
-      "BE": {
-        "shares": 39.0,
-        "st_shares": 39.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 919.31,
-        "recent_shares": 39.0,
-        "next_lt": "2027-11-26"
-      },
-      "SKHY": {
-        "shares": 18.0,
-        "st_shares": 18.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 140.97,
-        "recent_shares": 18.0,
-        "next_lt": "2027-11-26"
-      },
-      "SPCX": {
-        "shares": 50.0,
-        "st_shares": 50.0,
-        "lt_shares": 0.0,
-        "loss_shares": 40.0,
-        "loss_usd": -1669.5,
-        "gain_usd": 58.9,
-        "recent_shares": 50.0,
         "next_lt": "2027-11-26"
       },
       "CDNS": {
         "shares": 20.0,
         "st_shares": 20.0,
         "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
+        "loss_shares": 20.0,
+        "loss_usd": -453.4,
         "gain_usd": 0.0,
         "recent_shares": 20.0,
         "next_lt": "2027-12-02"
@@ -959,7 +881,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 1128.84,
+        "gain_usd": 1124.16,
         "recent_shares": 8.0,
         "next_lt": "2027-11-25"
       },
@@ -969,7 +891,7 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 580.0,
+        "gain_usd": 597.05,
         "recent_shares": 65.0,
         "next_lt": "2027-11-24"
       },
@@ -979,11 +901,11 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 0.0,
+        "gain_usd": 313.6,
         "recent_shares": 20.0,
         "next_lt": "2027-12-02"
       }
     }
   },
-  "_run_note_2026-12-01": "Incremental update: no joint loss sale since 2026-11-27 (get_pnl_trade_history span=week; COHX sold 12-01 at a +$192 gain), no lockout cleared. Buys = 2026-11-30 buys plus every filled order since 2026-11-30T20:00Z in all 7 accounts (joint and agentic only). Ryan bought locked names after the bell 11-30 and overnight 12-01: ANT, APLD, BE, CDNS, COHX, IREN, MRVL, MU, MUU, NBIS, NOW, NVDL, QQQ, QQQI, RBRK, SPCX, TQQQ. Tax lots re-read for all 18 joint stock holdings; lots opened 12-01 show no per-share basis yet (pending), so their P/L is not counted."
+  "_run_note_2026-12-02": "Incremental update: Ryan sold MU, MUU, ANEL, BE, SPCX, APLD, SKHY, NBIS, IREN in joint on 12-02, all at gains (get_pnl_trade_history span=day), so no new lockout; MRVL sold 12-01T21:20Z (after the prior run) at -$4.24, which pushes MRVL's clear date to 2027-01-01. Buys = every filled order since 2026-12-01T20:30Z in all 7 accounts (joint: recurring QQQ/QQQI; agentic 12-01 20:32Z: CRWD (locked, added), TGT, AMD, PANW; other accounts none). Sell traps dropped for names no longer held. Tax lots re-read for the 10 joint stock holdings."
 }
