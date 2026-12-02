@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-01T20:35Z",
+  "updated_utc": "2026-12-02T15:48:00Z",
   "positions": [
     {
       "symbol": "VLO",
@@ -242,11 +242,11 @@
       "option_type": "call",
       "strike": 54.0,
       "expiration_date": "2026-12-04",
-      "contracts": 2,
+      "contracts": 3,
       "entry_date": "2026-12-01",
-      "entry_premium_blended": 1.09,
-      "total_cost_basis_usd": 218.0,
-      "max_loss": 218.0,
+      "entry_premium_blended": 0.883333,
+      "total_cost_basis_usd": 265.0,
+      "max_loss": 265.0,
       "lots": [
         {
           "qty": 2,
@@ -254,15 +254,24 @@
           "cost_usd": 218.0,
           "filled_utc": "2026-12-01T19:24:53.623Z",
           "order_id": "6b0f1efa-0be3-40c9-9867-897726b9ae60"
+        },
+        {
+          "qty": 1,
+          "price": 0.47,
+          "cost_usd": 47.0,
+          "filled_utc": "2026-12-02T15:33:34.646Z",
+          "order_id": "6b103a4d-9465-40c4-ac69-2728d2ccfcb7"
         }
       ],
       "stop": null,
       "target": null,
       "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false): TQQQ 2026-12-04 54C x2, limit 1.09 filled 19:24:53Z ($218). 3 DTE. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py. LEVX also trades TQQQ shares; the two are kept separate.",
       "_current_state": {
-        "asof_utc": "2026-12-01T19:33Z",
-        "dte": 3,
-        "notified": "2026-12-01T19:3xZ, once"
+        "asof_utc": "2026-12-02T15:46Z",
+        "dte": 2,
+        "broker_avg": 0.883333,
+        "resting_sell": "his limit sell-to-close x3 @1.20 gfd, order 6b103a63 (placed 15:33:55Z)",
+        "notified": "2026-12-01T19:3xZ, once; the 12-02 add of x1 @0.47 is his own add to the same position, recorded not re-notified"
       }
     },
     {
@@ -274,11 +283,11 @@
       "option_type": "call",
       "strike": 14.0,
       "expiration_date": "2026-12-04",
-      "contracts": 6,
+      "contracts": 8,
       "entry_date": "2026-12-01",
-      "entry_premium_blended": 0.69,
-      "total_cost_basis_usd": 414.0,
-      "max_loss": 414.0,
+      "entry_premium_blended": 0.6775,
+      "total_cost_basis_usd": 542.0,
+      "max_loss": 542.0,
       "lots": [
         {
           "qty": 2,
@@ -293,15 +302,24 @@
           "cost_usd": 280.0,
           "filled_utc": "2026-12-01T19:34:38.852Z",
           "order_id": "6b0f214e-5a7a-4125-981d-da4de55c698b"
+        },
+        {
+          "qty": 2,
+          "price": 0.64,
+          "cost_usd": 128.0,
+          "filled_utc": "2026-12-02T15:33:16.760Z",
+          "order_id": "6b103a3c-59e7-4cec-8694-8c24ba6d60a8"
         }
       ],
       "stop": null,
       "target": null,
       "_note": "Ryan's own in-app buys (placed_agent user, agent_initiated false): MUU 2026-12-04 14C. Lot 1: x2, limit 0.70 filled 0.67 at 19:24:11Z ($134). Lot 2: x4, after limits 0.65 (19:27Z) and 0.70 (19:34:07Z) were cancelled, limit 0.75 filled 0.70 at 19:34:38Z ($280). Broker: 6 @ avg 0.69 ($414). 3 DTE. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py.",
       "_current_state": {
-        "asof_utc": "2026-12-01T19:47Z",
-        "dte": 3,
-        "notified": "2026-12-01T19:3xZ, once (the 4-lot order was reported open then; its fill is not a new incident)"
+        "asof_utc": "2026-12-02T15:46Z",
+        "dte": 2,
+        "broker_avg": 0.6775,
+        "resting_sell": "his limit sell-to-close x8 @1.10 gfd, order 6b103a8b (placed 15:34:35Z; replaced his x6 @1.10 order 6b103413, cancelled 15:34:20Z)",
+        "notified": "2026-12-01T19:3xZ, once; the 12-02 add of x2 @0.64 is his own add, recorded not re-notified"
       }
     },
     {
@@ -3011,22 +3029,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9298817832059625,
+      "index": 0.9297110162116681,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -9.02,
+      "drawdown_pct": -9.03,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-02T15:32:32Z",
-        "sleeve_pnl": 88.3,
+        "utc": "2026-12-02T15:46:41Z",
+        "sleeve_pnl": 87.9,
         "realized": 57.78,
-        "unrealized": 30.52,
-        "sleeve_money": 2178.13,
-        "total_value": 3428.13,
-        "user_value": 1250.0
+        "unrealized": 30.12,
+        "sleeve_money": 2002.58,
+        "total_value": 3402.58,
+        "user_value": 1400.0
       },
       "marks": {
         "day": "2026-12-02",
