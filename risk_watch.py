@@ -169,7 +169,32 @@ def lev_ladder_alert_ids(path: str | Path | None = None) -> set[str]:
     return {a.get("alert_id") for a in alerts.values() if a.get("alert_id")}
 
 
-_UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+def margin_ladder_alert_ids(path: str | Path | None = None) -> set[str]:
+    """alert_ids of the joint margin-ladder alerts (margin_ladder_plan.json, set 2026-11-21):
+    QQQ / SPY stage levels for adding margin, not risk benchmarks, so they never score points."""
+    p = Path(path) if path else Path(__file__).with_name("margin_ladder_plan.json")
+    try:
+        alerts = json.loads(p.read_text()).get("alerts") or {}
+    except (OSError, ValueError):
+        return set()
+    return {v for k, v in alerts.items() if not k.startswith("_") and isinstance(v, str)}
+
+
+def advisory_alert_ids(path: str | Path | None = None) -> set[str]:
+    """alert_ids of personal decision-trigger alerts set in a live session
+    (advisory_alerts.json, first used 2026-12-02 for the QQQ 661 / 677 trim triggers).
+    They are not risk benchmarks: a QQQ price_below would score the QQQ ladder a second
+    time, and a price_above would score a risk point on a rally."""
+    p = Path(path) if path else Path(__file__).with_name("advisory_alerts.json")
+    try:
+        alerts = json.loads(p.read_text()).get("alerts") or {}
+    except (OSError, ValueError):
+        return set()
+    return {a.get("alert_id") for a in alerts.values()
+            if isinstance(a, dict) and a.get("alert_id")}
+
+
+_UUID =re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
 
 def option_watch_alert_ids(path: str | Path | None = None) -> set[str]:
@@ -208,8 +233,9 @@ def grade(alerts: list[dict], prices: dict[str, float], smas: dict | None = None
     smas = {(sym, period): value} for every *_sma alert (e.g. ("QQQ", 20), ("QQQ", 50)).
     ignore_ids: alert_ids to skip; defaults to the Quality @ 200-day routine's alerts, the
     joint per-holding support alerts, the joint re-buy watch alerts and the
-    monitored option positions' exit alerts and the joint price-target alerts.
-    vix = the CBOE VIX level from get_index_quotes. When given it is scored on VIX_LEVELS,
+    monitored option positions' exit alerts, the joint price-target alerts, the margin-ladder
+    alerts and the advisory decision-trigger alerts (advisory_alerts.json).
+    vix =the CBOE VIX level from get_index_quotes. When given it is scored on VIX_LEVELS,
     and the VIXY alert and the VIX reading share ONE volatility slot (the larger of the
     two counts), so the same fear is never scored twice.
     Returns score, tier, and a per-alert breakdown including distance to trigger."""
@@ -217,7 +243,8 @@ def grade(alerts: list[dict], prices: dict[str, float], smas: dict | None = None
     if ignore_ids is None:
         ignore = (quality_watch_alert_ids() | holding_support_alert_ids()
                   | rebuy_watch_alert_ids() | option_watch_alert_ids()
-                  | price_target_alert_ids() | lev_ladder_alert_ids())
+                  | price_target_alert_ids() | lev_ladder_alert_ids()
+                  | margin_ladder_alert_ids() | advisory_alert_ids())
     else:
         ignore = ignore_ids
     rows, score = [], 0

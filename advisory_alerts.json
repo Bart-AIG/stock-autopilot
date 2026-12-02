@@ -1,0 +1,19 @@
+{
+  "_comment": "Robinhood alerts set in a live session as personal decision triggers for the JOINT account (trim levels, buy-back levels and the like). They are NOT market-risk benchmarks: risk_watch.grade() skips every alert_id listed here (advisory_alert_ids()). Without this, a QQQ price_below alert scores the 3-point QQQ ladder weight a second time on top of the 666 alert, and a price_above alert scores a risk point when the market RISES. Add an entry whenever a session creates such an alert; remove it when the alert is deleted. Advisory only: the agent never trades the joint account.",
+  "alerts": {
+    "QQQ_below_661": {
+      "alert_id": "3204d5d1-ab58-4c83-b738-ca61b4b0af7a",
+      "symbol": "QQQ",
+      "condition": "price_below 661",
+      "set": "2026-12-02",
+      "why": "Step 2 trim trigger: QQQ under its 20-day average (~661). A CLOSE under 661 means sell CDNS, half of MPWR and half of ANET (Ryan, live turn 2026-12-02: \"set the qqq 661 and 677 alerts\")."
+    },
+    "QQQ_above_677": {
+      "alert_id": "489097c3-4966-45ea-81dc-61d16a1b7736",
+      "symbol": "QQQ",
+      "condition": "price_above 677",
+      "set": "2026-12-02",
+      "why": "Step 2 sell-into-strength trigger: QQQ reaching 677-684 means sell CDNS, half of MPWR and half of ANET (same live turn)."
+    }
+  }
+}
