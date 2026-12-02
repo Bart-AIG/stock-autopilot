@@ -1,0 +1,76 @@
+name: Perfection watch
+
+# Which names are priced to perfection or beyond, and at what price a short or a put would have the
+# trend on its side (perfection_watch_run.py, docs/perfection-watch.md). Advisory only: FMP data
+# in, perfection_watch.json and perfection_watch_report.md out. It sends NO phone push (set
+# 2026-12-01, Ryan: "make it more simple"): the "Put watch" routine reads this file after the
+# close and is the one voice (docs/perfection-routine-prompt.md). No broker connection and no trading. It runs here, not as a
+# Claude routine, so it never draws on the usage allowance the trading routine needs.
+#
+# What triggers it (GitHub's own cron fired 5 to 8 hours late here, measured 2026-11-20):
+#   workflow_run       THE INTRADAY TRIGGER: right after every Bottom watch run, which runs after
+#                      every Stock Report run (cron-job.org fires those on time, hourly 9:00 am to
+#                      2:00 pm Central), and after the close when the bottom watch's after-close run
+#                      lands. Intraday runs re-quote only the listed names (cheap).
+#   workflow_dispatch  The manual button (force = full refresh now).
+#   push               A push to a claude/* branch that changes the job or this file runs it over
+#                      the whole universe and commits the output to that branch (a test run).
+#   schedule           Fallbacks only, for the after-close refresh. They arrive hours late. The
+#                      first run after a close re-grades the whole universe (about 15 minutes of
+#                      FMP calls); later runs see that close graded and only re-quote.
+
+on:
+  workflow_run:
+    workflows: ["Bottom watch"]
+    types: [completed]
+    branches: [master]
+  push:
+    branches: ['claude/**', '!claude/joint-risk-watch**', '!claude/quality-watch**']
+    paths: ['perfection_watch_run.py', '.github/workflows/perfection-watch.yml']
+  schedule:
+    - cron: '35 21 * * 1-5'
+    - cron: '5 23 * * 1-5'
+    - cron: '40 1 * * 2-6'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Re-grade the whole universe now'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: perfection-watch-${{ github.event_name == 'push' && github.ref || 'live' }}
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check the engine against its tests
+        run: python test_perfection.py && python test_perfection_card.py
+      - name: Reading
+        id: run
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python perfection_watch_run.py ${{ (inputs.force || github.event_name == 'push') && '--force' || '' }}
+      - name: Commit the report and state (a branch test run commits to its own branch)
+        run: |
+          git config user.name 'stock-autopilot-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add perfection_watch.json perfection_watch_report.md 2>/dev/null || true
+          git commit -m "perfection watch: reading $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "no change"; exit 0; }
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --quiet && git push; then echo "pushed on attempt $attempt"; exit 0; fi
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then git rebase --abort; fi
+            sleep $((attempt * 3))
+          done
+          echo "::error::could not push the perfection watch report"
+          exit 1

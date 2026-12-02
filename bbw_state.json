@@ -12,11 +12,30 @@
       "added": "2026-11-01",
       "added_by": "Ryan, REAL live turn 2026-11-01: 'just add this as a sleeve to the auto options routine' + '20%, from SWING_Q'",
       "evidence": "Backtest 2026-02-23..2026-10-30 (15-min candles from Robinhood 5-min bars): +92.9% vs buy-and-hold -5.0%, 23 trades, 39% wins, max DD -3.2%, +30.5% without its 3 best trades. Matches TrendSpider's published curve (~+95-100% same window). Weak points: same rules failed on SOXL/TQQQ/QQQ; profits concentrated; ~2-day holds carry overnight gap risk on a 2x fund.",
-      "last_candle": "2026-11-20T20:45:00+00:00"
+      "last_candle": "2026-12-02T18:45:00+00:00"
     }
   ],
   "positions": {},
-  "trade_log": [],
+  "trade_log": [
+    {
+      "strategy": "bbw_nvdl",
+      "symbol": "NVDL",
+      "in": "2026-12-01T15:17:33Z",
+      "out": "2026-12-01T18:02:38Z",
+      "entry_price": 14.97,
+      "exit_price": 14.9245,
+      "ret": -0.003039,
+      "why": "loss_time",
+      "late": false,
+      "shares": 34.900467,
+      "order_id_in": "6b0ee50d-e2e5-4e6b-b895-ffcd898b24fb",
+      "order_id_out": "6b0f0bbd-687b-41d9-8cba-dfe998e9e813",
+      "exit_candle": "2026-12-01T17:45:00+00:00",
+      "held_candles": 11,
+      "peak_close": 15.285,
+      "fees_usd": 0.02
+    }
+  ],
   "universe": [
     "NVDL",
     "NVDA",
@@ -49,44 +68,65 @@
     "TECL"
   ],
   "last_search": {
-    "run_utc": "2026-11-16T15:35Z",
+    "run_utc": "2026-11-30T15:36Z",
     "cache_refreshed": [
-      "PLTU",
-      "MU",
-      "QLD",
-      "SPY",
-      "SPXL",
-      "SMH",
-      "USD",
-      "TECL"
+      "TSLL",
+      "NVDU",
+      "AMZN",
+      "TSLA",
+      "AMDL",
+      "AVGO",
+      "GGLL",
+      "GOOGL"
     ],
     "results": [
       {
         "symbol": "SOXL",
         "pass": false,
         "variant": "hold30",
-        "score": 0.5594515915231714,
-        "why": "in-sample 20.9% does not beat buy-and-hold 126.0%; without its 3 best trades it makes -9.9%; drawdown -23.8% worse than -15%"
-      },
-      {
-        "symbol": "AMDL",
-        "pass": false,
-        "variant": "hold30",
-        "score": 0.4437307904342167,
-        "why": "in-sample return -13.3% <= 0; in-sample -13.3% does not beat buy-and-hold 345.8%; without its 3 best trades it makes -26.3%; drawdown -32.2% worse than -15%"
-      },
-      {
-        "symbol": "NVDL",
-        "pass": true,
-        "variant": "template",
-        "score": 0.42818508499163344,
-        "why": "passes every rule"
+        "score": 0.7992653758539634,
+        "why": "in-sample 11.1% does not beat buy-and-hold 90.8%; without its 3 best trades it makes -12.2%; drawdown -23.8% worse than -15%"
       },
       {
         "symbol": "NVDU",
         "pass": true,
         "variant": "template",
-        "score": 0.36349247936421425,
+        "score": 0.6540702323953348,
+        "why": "passes every rule"
+      },
+      {
+        "symbol": "AMDL",
+        "pass": false,
+        "variant": "hold30",
+        "score": 0.630950825904082,
+        "why": "in-sample return -16.7% <= 0; in-sample -16.7% does not beat buy-and-hold 257.8%; without its 3 best trades it makes -29.7%; drawdown -32.2% worse than -15%"
+      },
+      {
+        "symbol": "NVDL",
+        "pass": true,
+        "variant": "template",
+        "score": 0.5784877489586315,
+        "why": "passes every rule"
+      },
+      {
+        "symbol": "AVGO",
+        "pass": false,
+        "variant": "hold80",
+        "score": 0.31766608408483743,
+        "why": "in-sample 15.2% does not beat buy-and-hold 31.5%; without its 3 best trades it makes -8.1%"
+      },
+      {
+        "symbol": "GGLL",
+        "pass": false,
+        "variant": "hold80",
+        "score": 0.3088305818633358,
+        "why": "out-of-sample return -9.3% <= 0; without its 3 best trades it makes -5.4%"
+      },
+      {
+        "symbol": "NVDA",
+        "pass": true,
+        "variant": "template",
+        "score": 0.2734358726054147,
         "why": "passes every rule"
       },
       {
@@ -97,11 +137,11 @@
         "why": "in-sample 24.1% does not beat buy-and-hold 26.0%; out-of-sample return -11.3% <= 0; without its 3 best trades it makes -14.7%"
       },
       {
-        "symbol": "GGLL",
+        "symbol": "TQQQ",
         "pass": false,
         "variant": "hold80",
-        "score": 0.2138978886284737,
-        "why": "out-of-sample return -6.7% <= 0; without its 3 best trades it makes -2.5%"
+        "score": 0.1923880475696368,
+        "why": "in-sample 6.8% does not beat buy-and-hold 45.0%; out-of-sample return -11.5% <= 0; without its 3 best trades it makes -26.9%; drawdown -21.5% worse than -15%"
       },
       {
         "symbol": "MU",
@@ -111,18 +151,11 @@
         "why": "in-sample return -23.1% <= 0; in-sample -23.1% does not beat buy-and-hold 85.8%; without its 3 best trades it makes -28.8%; drawdown -24.1% worse than -15%"
       },
       {
-        "symbol": "AMD",
+        "symbol": "GOOGL",
         "pass": false,
         "variant": "hold80",
-        "score": 0.15028510319473076,
-        "why": "in-sample return -6.4% <= 0; in-sample -6.4% does not beat buy-and-hold 141.3%; without its 3 best trades it makes -16.4%; drawdown -17.9% worse than -15%"
-      },
-      {
-        "symbol": "AVGO",
-        "pass": false,
-        "variant": "hold80",
-        "score": 0.14718729360140548,
-        "why": "in-sample 15.2% does not beat buy-and-hold 15.6%; out-of-sample return -1.4% <= 0; without its 3 best trades it makes -13.4%"
+        "score": 0.14378530070878048,
+        "why": "in-sample 13.3% does not beat buy-and-hold 14.4%; out-of-sample return -5.1% <= 0; without its 3 best trades it makes -7.5%"
       },
       {
         "symbol": "TECL",
@@ -132,18 +165,18 @@
         "why": "in-sample 24.3% does not beat buy-and-hold 59.4%; out-of-sample return -10.8% <= 0; without its 3 best trades it makes -30.7%; drawdown -22.2% worse than -15%"
       },
       {
-        "symbol": "NVDA",
-        "pass": true,
-        "variant": "hold80",
-        "score": 0.12808488316432376,
-        "why": "passes every rule"
-      },
-      {
-        "symbol": "GOOGL",
+        "symbol": "AMD",
         "pass": false,
         "variant": "hold80",
-        "score": 0.07975552672365116,
-        "why": "out-of-sample return -3.8% <= 0; without its 3 best trades it makes -6.2%"
+        "score": 0.10633569162420864,
+        "why": "in-sample return -6.4% <= 0; in-sample -6.4% does not beat buy-and-hold 123.3%; without its 3 best trades it makes -21.0%; drawdown -17.9% worse than -15%"
+      },
+      {
+        "symbol": "AMZN",
+        "pass": false,
+        "variant": "macd12_26",
+        "score": 0.07908343053153943,
+        "why": "in-sample return -3.5% <= 0; in-sample -3.5% does not beat buy-and-hold 32.8%; without its 3 best trades it makes -10.1%"
       },
       {
         "symbol": "PLTU",
@@ -151,6 +184,13 @@
         "variant": "hold30",
         "score": 0.07646517269302966,
         "why": "in-sample return -7.4% <= 0; without its 3 best trades it makes -23.5%"
+      },
+      {
+        "symbol": "QQQ",
+        "pass": false,
+        "variant": "macd12_26",
+        "score": 0.06270167232819146,
+        "why": "in-sample 5.7% does not beat buy-and-hold 17.6%; out-of-sample return -2.1% <= 0; without its 3 best trades it makes -5.7%"
       },
       {
         "symbol": "SMH",
@@ -165,13 +205,6 @@
         "variant": "hold80",
         "score": 0.04378286006859888,
         "why": "in-sample 7.4% does not beat buy-and-hold 24.6%; out-of-sample return -6.6% <= 0; without its 3 best trades it makes -15.7%"
-      },
-      {
-        "symbol": "QQQ",
-        "pass": false,
-        "variant": "macd12_26",
-        "score": 0.03206334022937307,
-        "why": "in-sample 4.4% does not beat buy-and-hold 13.8%; without its 3 best trades it makes -1.8%"
       },
       {
         "symbol": "SPXL",
@@ -195,34 +228,6 @@
         "why": "out-of-sample 5.4% does not beat buy-and-hold 8.2%; without its 3 best trades it makes -2.9%"
       },
       {
-        "symbol": "AAPU",
-        "pass": false,
-        "variant": "hold30",
-        "score": -0.06427642677961887,
-        "why": "in-sample 2.7% does not beat buy-and-hold 33.8%; out-of-sample return -2.8% <= 0; out-of-sample -2.8% does not beat buy-and-hold 3.6%; without its 3 best trades it makes -14.4%"
-      },
-      {
-        "symbol": "AAPL",
-        "pass": false,
-        "variant": "hold30",
-        "score": -0.06917850900472466,
-        "why": "in-sample 4.3% does not beat buy-and-hold 20.0%; out-of-sample return -2.8% <= 0; out-of-sample -2.8% does not beat buy-and-hold 4.1%; without its 3 best trades it makes -6.0%"
-      },
-      {
-        "symbol": "AMZN",
-        "pass": false,
-        "variant": "macd12_26",
-        "score": -0.08233241068152553,
-        "why": "in-sample return -3.8% <= 0; in-sample -3.8% does not beat buy-and-hold 11.1%; out-of-sample 0.4% does not beat buy-and-hold 8.6%; without its 3 best trades it makes -8.3%"
-      },
-      {
-        "symbol": "TQQQ",
-        "pass": false,
-        "variant": "macd12_26",
-        "score": -0.10561550622103866,
-        "why": "in-sample 12.8% does not beat buy-and-hold 33.0%; out-of-sample return -16.3% <= 0; out-of-sample -16.3% does not beat buy-and-hold -5.7%; without its 3 best trades it makes -23.6%; drawdown -20.5% worse than -15%"
-      },
-      {
         "symbol": "PLTR",
         "pass": false,
         "variant": "hold30",
@@ -230,18 +235,32 @@
         "why": "in-sample return -5.9% <= 0; in-sample -5.9% does not beat buy-and-hold -5.0%; out-of-sample 25.4% does not beat buy-and-hold 36.8%; without its 3 best trades it makes -13.2%"
       },
       {
-        "symbol": "AMZU",
+        "symbol": "AAPL",
         "pass": false,
-        "variant": "macd12_26",
-        "score": -0.2850589748601623,
-        "why": "in-sample return -7.6% <= 0; in-sample -7.6% does not beat buy-and-hold 9.2%; out-of-sample return -1.9% <= 0; out-of-sample -1.9% does not beat buy-and-hold 26.6%; without its 3 best trades it makes -17.9%"
+        "variant": "hold30",
+        "score": -0.11388215645433997,
+        "why": "in-sample 3.6% does not beat buy-and-hold 15.6%; out-of-sample 0.2% does not beat buy-and-hold 11.6%; without its 3 best trades it makes -4.2%"
+      },
+      {
+        "symbol": "AAPU",
+        "pass": false,
+        "variant": "hold30",
+        "score": -0.16520994580460457,
+        "why": "in-sample 1.2% does not beat buy-and-hold 22.6%; out-of-sample 2.9% does not beat buy-and-hold 19.4%; without its 3 best trades it makes -12.1%"
       },
       {
         "symbol": "TSLA",
         "pass": false,
         "variant": "macd12_26",
-        "score": -0.3254662137854737,
-        "why": "out-of-sample return -2.4% <= 0; out-of-sample -2.4% does not beat buy-and-hold 30.2%; without its 3 best trades it makes -10.5%"
+        "score": -0.2802309070592991,
+        "why": "5 out-of-sample trades < 6; out-of-sample return -4.9% <= 0; out-of-sample -4.9% does not beat buy-and-hold 23.2%; without its 3 best trades it makes -10.6%"
+      },
+      {
+        "symbol": "AMZU",
+        "pass": false,
+        "variant": "macd12_26",
+        "score": -0.2850589748601623,
+        "why": "in-sample return -7.6% <= 0; in-sample -7.6% does not beat buy-and-hold 9.2%; out-of-sample return -1.9% <= 0; out-of-sample -1.9% does not beat buy-and-hold 26.6%; without its 3 best trades it makes -17.9%"
       },
       {
         "symbol": "MSFT",
@@ -254,8 +273,8 @@
         "symbol": "TSLL",
         "pass": false,
         "variant": "macd12_26",
-        "score": -0.6126023311738786,
-        "why": "out-of-sample return -5.2% <= 0; out-of-sample -5.2% does not beat buy-and-hold 56.1%; without its 3 best trades it makes -19.9%"
+        "score": -0.4403657571960714,
+        "why": "out-of-sample return -10.0% <= 0; out-of-sample -10.0% does not beat buy-and-hold 34.1%; without its 3 best trades it makes -20.1%"
       },
       {
         "symbol": "MSFU",
@@ -264,7 +283,8 @@
         "score": -0.6774813270417566,
         "why": "out-of-sample 10.0% does not beat buy-and-hold 77.8%; without its 3 best trades it makes -3.3%"
       }
-    ]
+    ],
+    "new_proposals": "none: passing symbols NVDL (live), NVDU and NVDA (already proposed 2026-11-02)"
   },
   "candidates": [
     {
@@ -325,6 +345,36 @@
           "reason": "hold80 passes: out-of-sample 11.5% vs buy-and-hold -1.3%; SAME UNDERLYING as live NVDL, so it adds to that bet"
         }
       ]
+    },
+    {
+      "date": "2026-12-01",
+      "run_utc": "2026-12-01T15:36Z",
+      "results": [
+        {
+          "id": "bbw_nvdl",
+          "symbol": "NVDL",
+          "live_trades": 0,
+          "live_return": 0.0,
+          "live_dd": 0.0,
+          "recent_test": "passes every rule",
+          "recent_score": 0.5785,
+          "verdict": "KEEP",
+          "reason": "no live trades yet (first entry today 15:17Z, open)"
+        },
+        {
+          "id": null,
+          "symbol": "NVDU",
+          "verdict": "PROPOSE ADD",
+          "reason": "template passes: out-of-sample 2.5% vs buy-and-hold -62.9%; SAME UNDERLYING as live NVDL"
+        },
+        {
+          "id": null,
+          "symbol": "NVDA",
+          "verdict": "PROPOSE ADD",
+          "reason": "template passes: out-of-sample 3.9% vs buy-and-hold -23.5%; SAME UNDERLYING as live NVDL"
+        }
+      ],
+      "note": "NVDU and NVDA have been 'proposed' since 2026-11-02 with no Ryan decision; re-sent in one notice per the monthly duty."
     }
   ]
 }

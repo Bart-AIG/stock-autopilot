@@ -1,82 +1,46 @@
-# Daily report: trading day 2026-11-20 (Friday)
+# Daily report: trading day 2026-12-01 (Tuesday, first session of December)
 
-*Written by the run that started at 20:16Z (15:16 ET, prompt v20), before the 15:20–15:52 ET decision window. The decision-window run amends section 1 if it places a sleeve order. Figures are from the broker at 20:16Z.*
+*Written by the 15:16 ET run (20:16Z, prompt v21). Figures are from the broker at about 20:17Z. The 15:20-15:52 ET decision-window run amends section 1 with the sleeve orders.*
 
-**Today in one line:** a heavy selloff, led by semis.
-- QQQ is **−4.86%** at 613.68 (prior close 645.04).
-- SOXX is **−9.87%** at 124.33.
-- NVDL is **−25.7%** at 10.59.
+**Today in one line:** a third straight up day. QQQ **+1.74%** at 669.57 (prior close 658.15), still under its 200-day average (about 684). SOXX **+5.14%** at 145.00, also under its 200-day (about 162). NVDL **+6.1%** at 14.93.
 
-**No agent orders today.** You sold all four SWING_M positions yourself in the app at 14:34–14:35Z, and you added one MU 2026-12-18 1000C at $2.50. That leaves **$26.98 of sleeve money**, so the sleeves can't take a meaningful position until cash comes back to the account.
+**Agent orders today (all filled):** LEVX bought TQQQ $265.47 at 51.745 (10:02 ET) and sold it at 51.745 (10:32 ET), a flat round trip. BBW bought NVDL $522.46 at 14.97 (10:17 ET) and sold it at 14.9245 (13:02 ET), **−0.30% / −$1.61**. No swing orders yet.
+
+**Your own trades today (agentic account):** at 19:24Z you bought **2 TQQQ 2026-12-04 54C** ($218) and **MUU 2026-12-04 14C**, 2 at once and 4 more filled at 0.70 at 19:34Z (**6 contracts, $414**). You still hold **1 NFLX 2027-06-17 call**. Your options are marked at **$1,494**. They expire Friday; the agent never closes them.
 
 ## 1. Sleeves (SWING_Q 40% / SWING_M 30%)
-- **Your sales (placed_agent user, so they are recorded, not reversed):**
+*Amended by the 15:31 ET decision-window run (20:31Z). All 14 orders filled 20:32:05-20:32:34Z.*
+- **Turn-of-month leg is ON** (sessions 1-3 of December). QQQ is below its 200-day, so SWING_Q's RSI2 and IBS legs are off; QLD is held on the TOM leg. MRNA also has its IBS leg on.
+- **`sleeves.py decide` on sleeve money $2,191.41:** QLD target **$832.74**, each SWING_M pick **$62.46**.
+- **Sold (left the December list):** LITE 0.14333 @ 586.29 (+$5.56), VIAV 2.590196 @ 32.83 (+$6.55), MRVL 0.537502 @ 154.91 (+$4.79), ILMN 0.368508 @ 210.56 (+$2.02).
+- **Trimmed (first-session resize, held value more than 25% over target):** QLD 3.280878 sh @ 76.155 (held $1,082 vs $833), MU 0.02774 @ 738.19, DELL 0.063618 @ 353.30, WDC 0.056873 @ 334.71, VLO 0.049323 @ 348.64, MPC 0.046236 @ 379.30. MRNA was 24.2% over, under the 25% line, so it was kept as is.
+- **Bought (new December picks, TOM leg):** PANW $62.46 @ 399.30, AMD $62.46 @ 467.25, TGT $62.46 @ 171.34, CRWD $62.46 @ 233.14.
+- Realized on today's sleeve sells and trims: **+$32.97**. Trade approvals are off; every buy was tradable and fractional.
+- **Held after the window:** QLD 10.947736 sh (about $833); SWING_M MRNA, MU, DELL, PANW, WDC, AMD, VLO, MPC, TGT, CRWD at about $62-78 each.
 
-  | Name | Shares | Agent cost | Your sale | P/L |
-  |---|---|---|---|---|
-  | ILMN | 0.039407 | 200.22 | 198.225 | −$0.08 |
-  | MRNA | 0.237278 | 216.16 | 201.73 | −$3.42 |
-  | VLO | 0.050018 | 342.87 | 336.28 | −$0.33 |
-  | MPC | 0.045934 | 373.36 | 367.14 | −$0.29 |
+## 2. BBW (NVDL, 20%)
+- One trade today: entry on the 15:00Z candle, filled 14.97 (10:17 ET). It peaked at a 15.285 close, then exited on the 10-candle losing rule (17:45Z candle close 14.905, under entry). Filled 14.9245 at 13:02 ET: **−0.30%, −$1.61** with fees. Flat since; no signal through the 20:00Z candle.
+- Monthly review (10:31 ET): NVDL **KEEP**. **NVDU and NVDA are still proposed and waiting for your decision** (proposed since 2026-11-02; both share NVDL's underlying).
 
-  Total realized: **−$4.12** (broker).
-- **QLD is flat.** QQQ is below its 200-day average.
-- **The 15:31 ET run decides** on $26.98 of sleeve money: about $10 for QLD and $0.77 per SWING_M name. Orders under $1 are skipped.
-- **The month's picks:** MRNA, LITE, MU, DELL, WDC, ILMN, VLO, MPC, MRVL, VIAV.
+## 3. LEVX (10%, live)
+- Morning: nothing held overnight.
+- DAY leg (TQQQ): entered at the 10:00 check, out at 10:30. Flat round trip (51.745 in and out; slippage −13.5 bp in, −38.7 bp out against the mid). Off at every check since.
+- NIGHT decision at 15:46 ET: QQQ and SOXX are both under their 200-day averages, so **no night position is expected**. *The 15:46 run confirms it.*
 
-## 2. BBW sleeve (NVDL, 20%)
-- Flat all day. Every 15-minute candle through 20:00Z returned `none`. There were no trades and no late exits.
+## 4. Legacy book and options
+- Legacy run-off: closed since 2026-10-14. No agentic options are open. Your TQQQ, MUU and NFLX calls are yours alone.
 
-## 3. LEVX sleeve (10%, live)
-- **Sleeve:** $2.56.
-- **Last night:** no position.
-- **DAY leg (TQQQ):** out at every check. TQQQ fell from 47.52 at the open to about 41.8.
-- **Tonight:** QQQ and SOXX are both below their 200-day averages, so both night targets are expected to be 0. The 15:46 ET run confirms this.
-- No action was late or skipped. A null target on the catch-up slots without bars changed nothing, because nothing was held.
+## 5. Growth paper book (marked 20:02Z)
+- Value **$184.89** on $196.46 cost (**−5.9%**): NET −8.1%, CRWD −14.1%, LLY +0.3%, ANET +9.0%. One slot empty. December notional fixed today.
+- **November scorecard:** paper −7.6% vs QQQ −4.7%; since 10-05, −14.9% vs QQQ −13.0% and QLD −26.5%. It has trailed QQQ in both months, so going live is **not recommended**.
+- CRWD is now also a December SWING_M pick. The Monday research decides whether to swap it.
 
-## 4. Your own options (the agent never closes them)
-- MU 2027-01-15 ×4 (avg $3.3625) and MU 2026-12-18 ×3 (avg $3.14, including today's $2.50 add). They cost $2,287 and are marked at **$953**.
-- You have set no price levels for these contracts.
+## 6. Money and drawdown
+- Total **$3,682.32**. Your positions (options) **$1,494.00**. **Sleeve money $2,188.32**, down from $2,753 yesterday because your option buys moved cash into your own positions. Base $2,078.90; reserve $109.42; deployable $183.44.
+- Sleeves: **+2.39% today** and month to date. **−6.60% since 2026-09-30**, against QQQ's −9.48% since its 739.71 close that day.
+- Drawdown **−8.61%** from the high-water mark (2026-10-09). **$272.65** more sleeve loss to the −20% notice, **$392.38** to the −25% halt.
 
-## 5. Legacy book, options book, growth paper
-- **Legacy book:** closed out on 10-14.
-- **Options:** no agentic options are open.
-- **Growth paper** (marked at 15:01 ET): $155.64 on $197.34 cost (**−21.13%**).
-  - PLTR is −23.4% and NET is −24.0%, both near the −25% exit. The exit is checked on Monday.
-
-## 6. Account and drawdown
-- **Total value $979.98:** cash $26.98, options $953 (all yours), equity $0. This is below Robinhood's $2,000 margin-account minimum.
-- **Sleeve money $26.98:** base $25.63, reserve $1.35, deployable $25.63.
-- **Drawdown** (real sleeve money, `capital.py`): index 0.9073 against a high-water mark of 1.0220 (2026-10-09), **−11.22%**. No action. **$2.67** more of sleeve loss reaches the −20% notice, and **$4.19** reaches the −25% halt.
-- **Sleeves vs QQQ:**
-
-  | Period | Sleeves | QQQ |
-  |---|---|---|
-  | Today | +0.13% | −4.86% |
-  | Week (from the 11-13 close) | −0.16% | −9.74% (679.89 → 613.68) |
-  | Month to date | −0.74% | −11.12% (690.49 → 613.68) |
-  | Since 2026-09-30 | −9.27% | −17.04% (739.71 → 613.68) |
-
-  The sleeves held about $81 of stock at most this week, so these returns are mostly cash sitting still while QQQ fell. They are not evidence of an edge.
-
-## 7. Friday review (week of 2026-11-16), from the broker
-- **Sleeve trades:**
-  - 11-16: bought MRNA $51.29.
-  - 11-17: bought VLO and MPC ($51.25 each) at 15:31 ET, then sold both at 15:46 ET when the IBS leg turned off on fresher prices (+$0.29).
-  - 11-18: sold ILMN (−$2.45), and re-bought VLO and MPC at $17.15 each.
-  - 11-19: bought ILMN $7.89.
-  - 11-20: you sold all four in the app (−$4.12).
-- **Sleeve equity realized for the week:** about **−$6.28**.
-- **Broker total for the week:** −$308.28. That includes your MU 1220C ×5 close on 11-17 (about −$302), which is your trade, not the sleeves'.
-- **Execution fidelity:**
-  - The decision window ran every day, Mon–Thu, at 20:31Z and 20:46Z, and every target was executed as `decide()` printed it. Friday's window has not run yet.
-  - There were 32 market-hours scheduler runs each day Mon–Thu and 28 so far on Friday. No BBW slot was missed, and there were no late BBW or LEVX exits.
-  - No LEVX DAY position was carried overnight.
-- **Best execution:** on 11-17 the 15:46 re-decide unwound VLO and MPC within the window, exactly as the rule says.
-- **Worst execution:** none by the agent. The binding constraint is capital: your option buys and today's sales leave the sleeves about $27 to trade with.
-
-## 8. Next session (Monday 11-23)
-- **09:31 ET:** sell any LEVX night position (none is expected).
-- **Monday duties:** the weekly check, the BBW weekly search, growth paper research, and the −25% exit check on PLTR and NET.
-- **TOM** comes on at the last trading day of November (11-30).
-- **Proposals still waiting for you:** the BBW candidates NVDU and NVDA (from 11-02).
+## 7. Next session (Wednesday 2026-12-02)
+- Turn-of-month leg stays on (sessions 2-3 of December); it turns off after Thursday's close unless an RSI2 or IBS leg is on.
+- Your TQQQ and MUU calls expire Friday 2026-12-04.
+- Next half day: 2026-12-24.

@@ -1,99 +1,248 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-11-20T14:47:00Z",
+  "updated_utc": "2026-12-02T16:50:00Z",
   "positions": [
     {
-      "symbol": "MU",
-      "sleeve": "options",
-      "track": "user_own",
-      "option_type": "call",
-      "side": "call",
-      "chain_id": "71a32c37-9be0-4247-882c-59ac1facabf0",
-      "entry_date": "2026-11-18",
-      "placed_agent": "user",
+      "symbol": "VLO",
+      "sleeve": "swing_m",
+      "signal_symbol": "VLO",
+      "entry_date": "2026-11-23",
+      "entry_price": 330.795,
+      "shares": 0.179126,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
       "stop": null,
       "target": null,
-      "contract": "MU 2027-01-15 1200C",
-      "strike": 1200.0,
-      "expiration_date": "2027-01-15",
-      "option_id": "7c7d2335-a60b-4609-b7f6-97f40ed2bfa8",
-      "contracts": 4,
-      "entry_premium": 3.3625,
-      "cost_basis_usd": 1345.0,
-      "max_loss": 1345.0,
-      "order_id": "6afdfad7-caa5-4c6e-a9ab-9cead99a5219",
-      "filled_utc": "2026-11-18T19:22:00Z",
-      "lots": [
+      "order_id": "6b04a2be-4258-40bb-a0a3-571f192a4628",
+      "filled_utc": "2026-11-23T20:31:58Z",
+      "cost_usd": 59.25,
+      "trims": [
         {
-          "qty": 3,
-          "price": 3.4,
-          "cost_usd": 1020.0,
-          "filled_utc": "2026-11-18T19:22:00Z"
-        },
-        {
-          "qty": 1,
-          "price": 3.25,
-          "cost_usd": 325.0,
-          "filled_utc": "2026-11-18T20:36:05Z",
-          "order_id": "6afe0c35-bc37-414d-ad65-312eec124f82"
+          "date": "2026-12-01",
+          "shares": 0.049323,
+          "price": 348.6416,
+          "proceeds_usd": 17.2,
+          "realized_pnl_usd": 0.88,
+          "order_id": "6b0f2ed2-f582-4042-94e2-283bfc150599",
+          "filled_utc": "2026-12-01T20:32:18Z",
+          "why": "first-session resize: held value more than 25% over the 62.46 target"
         }
+      ]
+    },
+    {
+      "symbol": "MPC",
+      "sleeve": "swing_m",
+      "signal_symbol": "MPC",
+      "entry_date": "2026-11-23",
+      "entry_price": 358.34,
+      "shares": 0.164653,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
       ],
-      "_note": "Ryan's own in-app buy (placed_agent user), detected 2026-11-18T19:31Z. Agent detects, records, notifies once, NEVER closes. Counts as user value in capital.py. Lot 2 (1 @ 3.25, order 6afe0c35, 20:36:05Z) recorded 2026-11-18T21:19Z; earlier runs saw x4 at the broker but left this row at 3.",
-      "_current_state": {
-        "utc": "2026-11-18T19:31Z",
-        "mark": 3.375,
-        "bid": 3.25,
-        "ask": 3.5,
-        "delta": 0.045,
-        "pnl_usd": -7.5
-      },
-      "entry_premium_blended": 3.3625
+      "stop": null,
+      "target": null,
+      "order_id": "6b04a2bf-a098-4ac4-bafb-e163d1e2d913",
+      "filled_utc": "2026-11-23T20:31:59Z",
+      "cost_usd": 59.0,
+      "trims": [
+        {
+          "date": "2026-12-01",
+          "shares": 0.046236,
+          "price": 379.3,
+          "proceeds_usd": 17.54,
+          "realized_pnl_usd": 0.97,
+          "order_id": "6b0f2ed4-12b5-4736-adc1-2f5df8e80331",
+          "filled_utc": "2026-12-01T20:32:20Z",
+          "why": "first-session resize: held value more than 25% over the 62.46 target"
+        }
+      ]
+    },
+    {
+      "symbol": "QLD",
+      "sleeve": "swing_q",
+      "signal_symbol": "QQQ",
+      "entry_date": "2026-11-30",
+      "entry_price": 73.53,
+      "shares": 10.947736,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd38-1157-46ec-b66b-cfc5f99b5fed",
+      "filled_utc": "2026-11-30T20:31:53Z",
+      "cost_usd": 804.99,
+      "trims": [
+        {
+          "date": "2026-12-01",
+          "shares": 3.280878,
+          "price": 76.155,
+          "proceeds_usd": 249.86,
+          "realized_pnl_usd": 8.61,
+          "order_id": "6b0f2ecc-db30-4025-b744-eeb544656526",
+          "filled_utc": "2026-12-01T20:32:12Z",
+          "why": "first-session resize: held value more than 25% over the 832.74 target"
+        }
+      ]
     },
     {
       "symbol": "MU",
-      "sleeve": "options",
-      "track": "user_own",
-      "option_type": "call",
-      "side": "call",
-      "chain_id": "71a32c37-9be0-4247-882c-59ac1facabf0",
-      "entry_date": "2026-11-18",
-      "placed_agent": "user",
+      "sleeve": "swing_m",
+      "signal_symbol": "MU",
+      "entry_date": "2026-11-30",
+      "entry_price": 697.69,
+      "shares": 0.084731,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
       "stop": null,
       "target": null,
-      "contract": "MU 2026-12-18 1000C",
-      "strike": 1000.0,
-      "expiration_date": "2026-12-18",
-      "option_id": "8c11bf36-7176-4f18-8b43-1a7c5b466d7d",
-      "contracts": 3,
-      "entry_premium": 3.14,
-      "cost_basis_usd": 942.0,
-      "max_loss": 942.0,
-      "order_id": "6afdfaea-1a4c-4d3e-a7cb-09a875d6824f",
-      "filled_utc": "2026-11-18T19:22:19Z",
-      "lots": [
+      "order_id": "6b0ddd3e-b096-422e-9144-7fe354bb5877",
+      "filled_utc": "2026-11-30T20:31:59Z",
+      "cost_usd": 59.12,
+      "trims": [
         {
-          "qty": 2,
-          "price": 3.46,
-          "cost_usd": 692.0,
-          "filled_utc": "2026-11-18T19:22:19Z"
-        },
-        {
-          "qty": 1,
-          "price": 2.5,
-          "cost_usd": 250.0,
-          "filled_utc": "2026-11-20",
-          "note": "Ryan in-app add detected 2026-11-20T14:47Z (broker intraday_quantity 1 @ 2.50; avg 3.14 = 942/3)"
+          "date": "2026-12-01",
+          "shares": 0.02774,
+          "price": 738.185,
+          "proceeds_usd": 20.48,
+          "realized_pnl_usd": 1.12,
+          "order_id": "6b0f2ecd-6c8a-458e-8f50-8572233946f5",
+          "filled_utc": "2026-12-01T20:32:14Z",
+          "why": "first-session resize: held value more than 25% over the 62.46 target"
         }
+      ]
+    },
+    {
+      "symbol": "DELL",
+      "sleeve": "swing_m",
+      "signal_symbol": "DELL",
+      "entry_date": "2026-11-30",
+      "entry_price": 326.336,
+      "shares": 0.176839,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
       ],
-      "_note": "Ryan's own in-app buy (placed_agent user; an earlier 3.45 limit for the same contract was cancelled), detected 2026-11-18T19:31Z. Agent detects, records, notifies once, NEVER closes. Counts as user value in capital.py.",
-      "_current_state": {
-        "utc": "2026-11-18T19:31Z",
-        "mark": 3.575,
-        "bid": 3.35,
-        "ask": 3.8,
-        "delta": 0.06,
-        "pnl_usd": 23.0
-      }
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd40-9161-4771-b3e3-6f52cf5a34d4",
+      "filled_utc": "2026-11-30T20:32:00Z",
+      "cost_usd": 57.71,
+      "trims": [
+        {
+          "date": "2026-12-01",
+          "shares": 0.063618,
+          "price": 353.295,
+          "proceeds_usd": 22.48,
+          "realized_pnl_usd": 1.72,
+          "order_id": "6b0f2ecf-d237-4bc3-8c86-6074fe8d06ab",
+          "filled_utc": "2026-12-01T20:32:15Z",
+          "why": "first-session resize: held value more than 25% over the 62.46 target"
+        }
+      ]
+    },
+    {
+      "symbol": "WDC",
+      "sleeve": "swing_m",
+      "signal_symbol": "WDC",
+      "entry_date": "2026-11-30",
+      "entry_price": 321.8273,
+      "shares": 0.186953,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd41-c9a0-433a-ae7a-577cadbdebc2",
+      "filled_utc": "2026-11-30T20:32:02Z",
+      "cost_usd": 60.17,
+      "trims": [
+        {
+          "date": "2026-12-01",
+          "shares": 0.056873,
+          "price": 334.705,
+          "proceeds_usd": 19.04,
+          "realized_pnl_usd": 0.73,
+          "order_id": "6b0f2ed1-de51-4958-8d1e-046e0207b5b2",
+          "filled_utc": "2026-12-01T20:32:17Z",
+          "why": "first-session resize: held value more than 25% over the 62.46 target"
+        }
+      ]
+    },
+    {
+      "symbol": "PANW",
+      "sleeve": "swing_m",
+      "signal_symbol": "PANW",
+      "entry_date": "2026-12-01",
+      "entry_price": 399.295,
+      "shares": 0.156425,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0f2edc-8ac3-4d46-b2ee-1f55bcb9ebb7",
+      "filled_utc": "2026-12-01T20:32:29Z",
+      "cost_usd": 62.46
+    },
+    {
+      "symbol": "AMD",
+      "sleeve": "swing_m",
+      "signal_symbol": "AMD",
+      "entry_date": "2026-12-01",
+      "entry_price": 467.245,
+      "shares": 0.133677,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0f2ede-1ebe-4c86-bd9e-4b880b3efaf2",
+      "filled_utc": "2026-12-01T20:32:30Z",
+      "cost_usd": 62.46
+    },
+    {
+      "symbol": "TGT",
+      "sleeve": "swing_m",
+      "signal_symbol": "TGT",
+      "entry_date": "2026-12-01",
+      "entry_price": 171.34,
+      "shares": 0.364538,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0f2edf-da7e-42fc-91bc-5320124bd1ed",
+      "filled_utc": "2026-12-01T20:32:32Z",
+      "cost_usd": 62.46
+    },
+    {
+      "symbol": "CRWD",
+      "sleeve": "swing_m",
+      "signal_symbol": "CRWD",
+      "entry_date": "2026-12-01",
+      "entry_price": 233.14,
+      "shares": 0.267907,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0f2ee1-5167-4c65-a02d-370ae9d28e07",
+      "filled_utc": "2026-12-01T20:32:33Z",
+      "cost_usd": 62.46
     }
   ],
   "_resolved_flags": [
@@ -2306,6 +2455,501 @@
       "legs_turned_off": [
         "none: sold by Ryan in-app (placed_agent user, market order) at the open, outside the decision window; not a sleeve exit"
       ]
+    },
+    {
+      "symbol": "MU",
+      "sleeve": "options",
+      "track": "user_own",
+      "option_type": "call",
+      "side": "call",
+      "chain_id": "71a32c37-9be0-4247-882c-59ac1facabf0",
+      "entry_date": "2026-11-18",
+      "placed_agent": "user",
+      "stop": null,
+      "target": null,
+      "contract": "MU 2027-01-15 1200C",
+      "strike": 1200.0,
+      "expiration_date": "2027-01-15",
+      "option_id": "7c7d2335-a60b-4609-b7f6-97f40ed2bfa8",
+      "contracts": 4,
+      "entry_premium": 3.3625,
+      "cost_basis_usd": 1345.0,
+      "max_loss": 1345.0,
+      "order_id": "6afdfad7-caa5-4c6e-a9ab-9cead99a5219",
+      "filled_utc": "2026-11-18T19:22:00Z",
+      "lots": [
+        {
+          "qty": 3,
+          "price": 3.4,
+          "cost_usd": 1020.0,
+          "filled_utc": "2026-11-18T19:22:00Z"
+        },
+        {
+          "qty": 1,
+          "price": 3.25,
+          "cost_usd": 325.0,
+          "filled_utc": "2026-11-18T20:36:05Z",
+          "order_id": "6afe0c35-bc37-414d-ad65-312eec124f82"
+        }
+      ],
+      "_note": "Ryan's own in-app buy (placed_agent user), detected 2026-11-18T19:31Z. Agent detects, records, notifies once, NEVER closes. Counts as user value in capital.py. Lot 2 (1 @ 3.25, order 6afe0c35, 20:36:05Z) recorded 2026-11-18T21:19Z; earlier runs saw x4 at the broker but left this row at 3.",
+      "entry_premium_blended": 3.3625,
+      "exit_date": "2026-11-23",
+      "exit_utc": "2026-11-23T16:45:14Z",
+      "exit_price": 3.35,
+      "proceeds_usd": 1340.0,
+      "order_id_exit": "6b046d99-fa4f-4554-8311-493b7d86ccbf",
+      "realized_pnl": -5.0,
+      "exit_placed_agent": "user",
+      "_exit_note": "Ryan sold it himself in-app (placed_agent user, limit). Detected 2026-11-23T16:47Z; the agent placed nothing. P/L before fees."
+    },
+    {
+      "symbol": "MU",
+      "sleeve": "options",
+      "track": "user_own",
+      "option_type": "call",
+      "side": "call",
+      "chain_id": "71a32c37-9be0-4247-882c-59ac1facabf0",
+      "entry_date": "2026-11-18",
+      "placed_agent": "user",
+      "stop": null,
+      "target": null,
+      "contract": "MU 2026-12-18 1000C",
+      "strike": 1000.0,
+      "expiration_date": "2026-12-18",
+      "option_id": "8c11bf36-7176-4f18-8b43-1a7c5b466d7d",
+      "contracts": 3,
+      "entry_premium": 3.14,
+      "cost_basis_usd": 942.0,
+      "max_loss": 942.0,
+      "order_id": "6afdfaea-1a4c-4d3e-a7cb-09a875d6824f",
+      "filled_utc": "2026-11-18T19:22:19Z",
+      "lots": [
+        {
+          "qty": 2,
+          "price": 3.46,
+          "cost_usd": 692.0,
+          "filled_utc": "2026-11-18T19:22:19Z"
+        },
+        {
+          "qty": 1,
+          "price": 2.5,
+          "cost_usd": 250.0,
+          "filled_utc": "2026-11-20",
+          "note": "Ryan in-app add detected 2026-11-20T14:47Z (broker intraday_quantity 1 @ 2.50; avg 3.14 = 942/3)"
+        }
+      ],
+      "_note": "Ryan's own in-app buy (placed_agent user; an earlier 3.45 limit for the same contract was cancelled), detected 2026-11-18T19:31Z. Agent detects, records, notifies once, NEVER closes. Counts as user value in capital.py.",
+      "exit_date": "2026-11-23",
+      "exit_utc": "2026-11-23T16:44:42Z",
+      "exit_price": 3.95,
+      "proceeds_usd": 1185.0,
+      "order_id_exit": "6b046d7a-4b49-4b9b-896f-10da74c0c6d4",
+      "realized_pnl": 243.0,
+      "exit_placed_agent": "user",
+      "_exit_note": "Ryan sold it himself in-app (placed_agent user, limit). Detected 2026-11-23T16:47Z; the agent placed nothing. P/L before fees."
+    },
+    {
+      "symbol": "QQQ",
+      "sleeve": "options",
+      "track": "user_own",
+      "option_type": "put",
+      "side": "put",
+      "chain_id": "a95fe906-11f0-4699-bfc2-520dd706e98d",
+      "entry_date": "2026-11-23",
+      "placed_agent": "user",
+      "stop": null,
+      "target": null,
+      "contract": "QQQ 2026-11-24 650P",
+      "strike": 650.0,
+      "expiration_date": "2026-11-24",
+      "option_id": "c3b809d4-0184-41c8-aec4-9d6c16bfb12a",
+      "contracts": 1,
+      "entry_premium": 5.04,
+      "cost_basis_usd": 504.0,
+      "max_loss": 504.0,
+      "order_id": "6b04a388-9f89-47f9-b476-7607ed6756d1",
+      "filled_utc": "2026-11-23T20:35:20Z",
+      "lots": [
+        {
+          "qty": 1,
+          "price": 5.04,
+          "cost_usd": 504.0,
+          "filled_utc": "2026-11-23T20:35:20Z"
+        }
+      ],
+      "exit_date": "2026-11-23",
+      "exit_premium": 5.84,
+      "proceeds_usd": 584.0,
+      "realized_pnl_usd": 80.0,
+      "exit_order_id": "6b04a8dd-2b7f-4e0c-ad16-4c1e34f6b5e4",
+      "exit_filled_utc": "2026-11-23T20:58:33Z",
+      "closed_by": "user",
+      "_close_note": "Ryan sold it himself in-app at 5.84 (limit), 23 min after buying at 5.04: +$80.00 / +15.9%. Detected by the 21:01Z post-bell run."
+    },
+    {
+      "symbol": "SOXL",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "22bee30a-72e6-4c91-92b7-0b2a91434f51",
+      "option_type": "call",
+      "strike": 32.0,
+      "expiration_date": "2026-11-27",
+      "contracts": 5,
+      "entry_date": "2026-11-24",
+      "entry_premium_blended": 1.726,
+      "total_cost_basis_usd": 863.0,
+      "max_loss": 863.0,
+      "lots": [
+        {
+          "qty": 2,
+          "price": 2.89,
+          "cost_usd": 578.0,
+          "filled_utc": "2026-11-24T20:55:08Z",
+          "order_id": "6b05f9ab-1dd0-4077-a8e9-a770b2163b5a"
+        },
+        {
+          "qty": 3,
+          "price": 0.95,
+          "cost_usd": 285.0,
+          "filled_utc": "2026-11-25T17:55:49.066Z",
+          "order_id": "6b072124-ea37-4ec8-aee2-ccac5ec6fec2"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false), long call. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py (sleeve money = total - its mark). sellout_datetime 2026-11-27T17:45Z (Fri half day after Thanksgiving; market shut Thu 11-26).",
+      "exit_date": "2026-11-27",
+      "exit_premium": 2.95,
+      "proceeds_usd": 1475.0,
+      "realized_pnl_usd": 612.0,
+      "exit_order_id": "6b09aaf8-d200-4887-a91b-ce1c1c596d02",
+      "exit_filled_utc": "2026-11-27T16:09:03Z",
+      "closed_by": "user",
+      "_close_note": "Ryan sold all 5 himself in-app (limit 2.95 gfd, placed_agent user, agent_initiated false) on expiry day: $1,475 proceeds vs $863 basis = +$612.00 / +70.9%. Detected by the 16:16Z run. Proceeds settle 2026-11-30 and join sleeve money (cash) under capital.py."
+    },
+    {
+      "symbol": "SOXL",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "664e7757-c0ff-4a87-908f-4e22f13d1db7",
+      "option_type": "put",
+      "strike": 40.0,
+      "expiration_date": "2026-12-04",
+      "contracts": 1,
+      "entry_date": "2026-11-30",
+      "entry_premium_blended": 3.22,
+      "total_cost_basis_usd": 322.0,
+      "max_loss": 322.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 3.22,
+          "cost_usd": 322.0,
+          "filled_utc": "2026-11-30T18:48:50.036Z",
+          "order_id": "6b0dc511-9ed4-4ed3-9feb-3b7991442377"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false): limit 3.25 gfd placed 18:48:49Z, filled 3.22. Long put, 4 DTE. He placed his own sell-to-close limit 3.50 gfd at 19:01:10Z (order 6b0dc7f6, open). Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py; its $322 cost cut sleeve money from ~2724 to 2402. Opposite exposure to LEVX's SOXL night leg if that leg is on tonight.",
+      "exit_date": "2026-11-30",
+      "exit_premium": 3.5,
+      "proceeds_usd": 350.0,
+      "realized_pnl_usd": 28.0,
+      "exit_order_id": "6b0dc7f6-ff44-4eaf-86a9-fa157c51255e",
+      "exit_filled_utc": "2026-11-30T20:11:33Z",
+      "closed_by": "user",
+      "_close_note": "Ryan's own sell-to-close limit 3.50 gfd (placed_agent user, agent_initiated false) filled 20:11:33Z: $350 proceeds vs $322 basis = +$28.00 / +8.7%. Detected by the 20:16Z run. Proceeds (cash +$349.95 after fees) join sleeve money under capital.py."
+    },
+    {
+      "symbol": "NVDL",
+      "sleeve": "bbw",
+      "strategy": "bbw_nvdl",
+      "entry_date": "2026-12-01",
+      "entry_price": 14.97,
+      "shares": 34.900467,
+      "placed_agent": "agentic",
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ee50d-e2e5-4e6b-b895-ffcd898b24fb",
+      "filled_utc": "2026-12-01T15:17:33Z",
+      "cost_usd": 522.46,
+      "signal_candle": "2026-12-01T15:00:00+00:00",
+      "exit_date": "2026-12-01",
+      "exit_price": 14.9245,
+      "proceeds_usd": 520.85,
+      "realized_pnl_usd": -1.61,
+      "exit_order_id": "6b0f0bbd-687b-41d9-8cba-dfe998e9e813",
+      "exit_filled_utc": "2026-12-01T18:02:38Z",
+      "closed_by": "agentic",
+      "exit_why": "bbw loss_time: 11 candles held, 17:45Z candle close 14.905 below entry 14.97 (10-candle limit when losing)"
+    },
+    {
+      "symbol": "ILMN",
+      "sleeve": "swing_m",
+      "signal_symbol": "ILMN",
+      "entry_date": "2026-11-23",
+      "entry_price": 205.07,
+      "shares": 0.368508,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b04a2bc-09af-4a93-b95a-34fa94d3d4e2",
+      "filled_utc": "2026-11-23T20:31:56Z",
+      "cost_usd": 75.57,
+      "exit_date": "2026-12-01",
+      "exit_price": 210.555,
+      "proceeds_usd": 77.59,
+      "realized_pnl_usd": 2.02,
+      "exit_order_id": "6b0f2eca-18b9-430d-8c70-c7bef2fa3542",
+      "exit_filled_utc": "2026-12-01T20:32:11Z",
+      "closed_by": "agentic",
+      "legs_off": [
+        "TOM"
+      ],
+      "exit_why": "December roll: no longer in this month's SWING_M picks (sleeves.py decide, 2026-12-01 decision window)"
+    },
+    {
+      "symbol": "LITE",
+      "sleeve": "swing_m",
+      "signal_symbol": "LITE",
+      "entry_date": "2026-11-30",
+      "entry_price": 547.4778,
+      "shares": 0.14333,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd3c-5f0b-441e-8632-11460bda0571",
+      "filled_utc": "2026-11-30T20:31:57Z",
+      "cost_usd": 78.47,
+      "exit_date": "2026-12-01",
+      "exit_price": 586.2855,
+      "proceeds_usd": 84.03,
+      "realized_pnl_usd": 5.56,
+      "exit_order_id": "6b0f2ec5-ce60-40f4-9628-c3d7c232d5cd",
+      "exit_filled_utc": "2026-12-01T20:32:05Z",
+      "closed_by": "agentic",
+      "legs_off": [
+        "TOM"
+      ],
+      "exit_why": "December roll: no longer in this month's SWING_M picks (sleeves.py decide, 2026-12-01 decision window)"
+    },
+    {
+      "symbol": "MRVL",
+      "sleeve": "swing_m",
+      "signal_symbol": "MRVL",
+      "entry_date": "2026-11-30",
+      "entry_price": 145.99,
+      "shares": 0.537502,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd43-fd76-4ee6-8c4f-32872311baa8",
+      "filled_utc": "2026-11-30T20:32:03Z",
+      "cost_usd": 78.47,
+      "exit_date": "2026-12-01",
+      "exit_price": 154.91,
+      "proceeds_usd": 83.26,
+      "realized_pnl_usd": 4.79,
+      "exit_order_id": "6b0f2ec9-605e-4ef6-8500-bbf49a4d30de",
+      "exit_filled_utc": "2026-12-01T20:32:09Z",
+      "closed_by": "agentic",
+      "legs_off": [
+        "TOM"
+      ],
+      "exit_why": "December roll: no longer in this month's SWING_M picks (sleeves.py decide, 2026-12-01 decision window)"
+    },
+    {
+      "symbol": "VIAV",
+      "sleeve": "swing_m",
+      "signal_symbol": "VIAV",
+      "entry_date": "2026-11-30",
+      "entry_price": 30.295,
+      "shares": 2.590196,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd44-784d-43fb-81f9-b6575af92fa8",
+      "filled_utc": "2026-11-30T20:32:05Z",
+      "cost_usd": 78.47,
+      "exit_date": "2026-12-01",
+      "exit_price": 32.83,
+      "proceeds_usd": 85.04,
+      "realized_pnl_usd": 6.57,
+      "exit_order_id": "6b0f2ec7-d50c-40de-9bc6-5b0e4172a6c4",
+      "exit_filled_utc": "2026-12-01T20:32:07Z",
+      "closed_by": "agentic",
+      "legs_off": [
+        "TOM"
+      ],
+      "exit_why": "December roll: no longer in this month's SWING_M picks (sleeves.py decide, 2026-12-01 decision window)"
+    },
+    {
+      "symbol": "NFLX",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "1116500d-cc80-4fb1-b67f-c074194e7ddc",
+      "option_type": "call",
+      "strike": 60.0,
+      "expiration_date": "2027-06-17",
+      "contracts": 1,
+      "entry_date": "2026-11-25",
+      "entry_premium_blended": 7.25,
+      "total_cost_basis_usd": 725.0,
+      "max_loss": 725.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 7.25,
+          "cost_usd": 725.0,
+          "filled_utc": "2026-11-25T14:30:00.593Z",
+          "order_id": "6b0641de-e9a0-44e7-9a92-949d650425a1"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false): limit 7.30 gfd placed 02:03Z, filled at the open 7.25. Long call, 204 DTE. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py.",
+      "exit_date": "2026-12-02",
+      "exit_price": 7.82,
+      "proceeds_usd": 782.0,
+      "realized_pnl_usd": 57.0,
+      "exit_order_id": "6b10497e-0c51-4cea-9bcb-8051cf2e1df0",
+      "exit_filled_utc": "2026-12-02T16:38:22.719Z",
+      "closed_by": "user",
+      "exit_why": "Ryan closed it himself in-app (limit sell-to-close, placed_agent user, agent_initiated false)."
+    },
+    {
+      "symbol": "MRNA",
+      "sleeve": "swing_m",
+      "signal_symbol": "MRNA",
+      "entry_date": "2026-11-30",
+      "entry_price": 242.08,
+      "shares": 0.324149,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "TOM"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b0ddd3b-777d-4da1-9491-8c3c545de119",
+      "filled_utc": "2026-11-30T20:31:55Z",
+      "cost_usd": 78.47,
+      "exit_date": "2026-12-02",
+      "exit_price": 255.1859,
+      "proceeds_usd": 82.72,
+      "realized_pnl_usd": 4.25,
+      "exit_order_id": "6b104940-881e-407b-bace-a56fed4e0b90",
+      "exit_filled_utc": "2026-12-02T16:37:20.231Z",
+      "closed_by": "user",
+      "legs_off": [],
+      "exit_why": "Ryan sold this agentic SWING_M position himself in-app (market sell, placed_agent user, agent_initiated false). Not a sleeve exit: the TOM leg was still on. Detected by the 16:46Z run."
+    },
+    {
+      "symbol": "TQQQ",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "6dfb423e-4690-44c4-ba0b-4fa1c8d4992b",
+      "option_type": "call",
+      "strike": 54.0,
+      "expiration_date": "2026-12-04",
+      "contracts": 3,
+      "entry_date": "2026-12-01",
+      "entry_premium_blended": 0.883333,
+      "total_cost_basis_usd": 265.0,
+      "max_loss": 265.0,
+      "lots": [
+        {
+          "qty": 2,
+          "price": 1.09,
+          "cost_usd": 218.0,
+          "filled_utc": "2026-12-01T19:24:53.623Z",
+          "order_id": "6b0f1efa-0be3-40c9-9867-897726b9ae60"
+        },
+        {
+          "qty": 1,
+          "price": 0.47,
+          "cost_usd": 47.0,
+          "filled_utc": "2026-12-02T15:33:34.646Z",
+          "order_id": "6b103a4d-9465-40c4-ac69-2728d2ccfcb7"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false): TQQQ 2026-12-04 54C x2, limit 1.09 filled 19:24:53Z ($218). 3 DTE. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py. LEVX also trades TQQQ shares; the two are kept separate.",
+      "exit_date": "2026-12-02",
+      "exit_price": 0.43,
+      "proceeds_usd": 129.0,
+      "realized_pnl_usd": -136.0,
+      "exit_order_id": "6b104970-66eb-4355-810e-624a0d470138",
+      "exit_filled_utc": "2026-12-02T16:38:10.343Z",
+      "closed_by": "user",
+      "exit_why": "Ryan closed it himself in-app (limit sell-to-close, placed_agent user, agent_initiated false)."
+    },
+    {
+      "symbol": "MUU",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "46c29895-4a4c-4cef-bfea-9aa7c0e97393",
+      "option_type": "call",
+      "strike": 14.0,
+      "expiration_date": "2026-12-04",
+      "contracts": 8,
+      "entry_date": "2026-12-01",
+      "entry_premium_blended": 0.6775,
+      "total_cost_basis_usd": 542.0,
+      "max_loss": 542.0,
+      "lots": [
+        {
+          "qty": 2,
+          "price": 0.67,
+          "cost_usd": 134.0,
+          "filled_utc": "2026-12-01T19:24:11.615Z",
+          "order_id": "6b0f1edb-96d5-41f8-a21d-af4c46c303dc"
+        },
+        {
+          "qty": 4,
+          "price": 0.7,
+          "cost_usd": 280.0,
+          "filled_utc": "2026-12-01T19:34:38.852Z",
+          "order_id": "6b0f214e-5a7a-4125-981d-da4de55c698b"
+        },
+        {
+          "qty": 2,
+          "price": 0.64,
+          "cost_usd": 128.0,
+          "filled_utc": "2026-12-02T15:33:16.760Z",
+          "order_id": "6b103a3c-59e7-4cec-8694-8c24ba6d60a8"
+        }
+      ],
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buys (placed_agent user, agent_initiated false): MUU 2026-12-04 14C. Lot 1: x2, limit 0.70 filled 0.67 at 19:24:11Z ($134). Lot 2: x4, after limits 0.65 (19:27Z) and 0.70 (19:34:07Z) were cancelled, limit 0.75 filled 0.70 at 19:34:38Z ($280). Broker: 6 @ avg 0.69 ($414). 3 DTE. Per v16/v20: detect, record, notify once, NEVER close. Counts as user value in capital.py.",
+      "exit_date": "2026-12-02",
+      "exit_price": 0.55,
+      "proceeds_usd": 440.0,
+      "realized_pnl_usd": -102.0,
+      "exit_order_id": "6b104961-f11b-4dda-b509-e8bf457f8b1e",
+      "exit_filled_utc": "2026-12-02T16:46:09.257Z",
+      "closed_by": "user",
+      "exit_why": "Ryan closed it himself in-app (limit sell-to-close, placed_agent user, agent_initiated false)."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -2391,28 +3035,28 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9073418091659022,
+      "index": 0.9349055797007638,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -11.22,
+      "drawdown_pct": -8.52,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-11-20T21:02:00Z",
-        "sleeve_pnl": 26.36,
-        "realized": 26.36,
-        "unrealized": 0.0,
-        "sleeve_money": 26.98,
-        "total_value": 1152.98,
-        "user_value": 1126.0
+        "utc": "2026-12-02T19:04:00Z",
+        "sleeve_pnl": 102.86,
+        "realized": 62.03,
+        "unrealized": 40.83,
+        "sleeve_money": 3368.71,
+        "total_value": 3368.71,
+        "user_value": 0.0
       },
       "marks": {
-        "day": "2026-11-20",
-        "day_start_index": 0.9061739115102888,
-        "month": "2026-11",
-        "month_start_index": 0.914139
+        "day": "2026-12-02",
+        "day_start_index": 0.9351104493701815,
+        "month": "2026-12",
+        "month_start_index": 0.9122003811394641
       },
       "lifts": []
     }

@@ -21,7 +21,7 @@
 > tools added: get_indexes, get_index_quotes, get_earnings_results. Replace `<DATE>` in
 > line 1 with the paste date.
 
-A separate routine from the Options autopilot, on purpose:
+A separate routine from the Trading Autopilot (named "Option Autopilot" before 2026-12-01), on purpose:
 1. **Different account, different authority.** The autopilot trades the Agentic account. This routine
    only reads the joint account and recommends; it never places an order.
 2. **One owner for the alert log.** Robinhood's fired-alert log has one read/unread state. If two

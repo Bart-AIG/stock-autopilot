@@ -82,7 +82,7 @@ seem like they are close to this?"* He chose: quality = FUNDAMENTAL (not grade.p
 A/A+ can't be under the 200-day by construction), account = JOINT (advisory), and the
 routine manages Robinhood alerts itself.
 
-Separate routine on purpose: different job from the Options autopilot, and it writes
+Separate routine on purpose: different job from the Trading Autopilot, and it writes
 Robinhood alerts, which no other routine does except by reading them.
 
 Schedule: once a day, Mon–Fri, **19:25 UTC** (2:25 pm CT, inside the regular session so the
