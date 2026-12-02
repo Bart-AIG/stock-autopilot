@@ -1,0 +1,221 @@
+{
+ "updated_utc": "2026-12-02T19:21Z",
+ "state": {
+  "set": "2026-11-21",
+  "stage": 0,
+  "history": [],
+  "notified": {},
+  "session": "2026-12-02",
+  "final": false
+ },
+ "status": {
+  "session": "2026-12-02",
+  "final": false,
+  "stage": 0,
+  "limit": 0,
+  "max_limit": 60000,
+  "not_before": "2026-12-21",
+  "cooling": false,
+  "market": {
+   "QQQ": {
+    "date": "2026-12-02",
+    "close": 668.33,
+    "sma50": 701.45,
+    "sma200": 684.65,
+    "sma200_20ago": 680.14,
+    "high252": 759.66,
+    "low": 608.45,
+    "low_date": "2026-11-20",
+    "since_low": 7
+   },
+   "SPY": {
+    "date": "2026-12-02",
+    "close": 740.41,
+    "sma50": 755.28,
+    "sma200": 734.18,
+    "sma200_20ago": 729.47,
+    "high252": 779.09,
+    "low": 689.81,
+    "low_date": "2026-11-20",
+    "since_low": 7
+   }
+  },
+  "vix": 18.44,
+  "vix_spike_high": 40.03,
+  "stages": [
+   {
+    "n": 1,
+    "limit": 10000,
+    "spend": 23200,
+    "buys": {
+     "NVDA": 6000,
+     "META": 6000,
+     "QQQI": 6000,
+     "SOXX": 2000,
+     "MU": 2000,
+     "RBRK": 1200
+    },
+    "dip_text": "QQQ at or under $590 or SPY at or under $675, the VIX has spiked above 36, and a close in the top half of the day's range",
+    "dip_date": null,
+    "confirm_text": "QQQ closes above $648 or SPY above $716, with the VIX closing under 26",
+    "confirm_parts": [
+     {
+      "text": "QQQ $668.33 vs $648 or SPY $740.41 vs $716",
+      "ok": true
+     },
+     {
+      "text": "VIX close 18.44 under 26",
+      "ok": true
+     }
+    ],
+    "confirm_ok": true,
+    "note": null
+   },
+   {
+    "n": 2,
+    "limit": 25000,
+    "spend": 15000,
+    "buys": {
+     "NVDA": 2500,
+     "META": 2500,
+     "QQQI": 5000,
+     "SPCX": 3000,
+     "COHR": 2000
+    },
+    "dip_text": "QQQ at or under $556 or SPY at or under $630, the VIX has spiked above 36, and a close in the top half of the day's range",
+    "dip_date": null,
+    "confirm_text": "QQQ or SPY closes above its 200-day average, with the VIX closing under 22",
+    "confirm_parts": [
+     {
+      "text": "QQQ $668.33 vs its 200-day $684.65 or SPY $740.41 vs its 200-day $734.18",
+      "ok": true
+     },
+     {
+      "text": "VIX close 18.44 under 22",
+      "ok": true
+     }
+    ],
+    "confirm_ok": true,
+    "note": null
+   },
+   {
+    "n": 3,
+    "limit": 40000,
+    "spend": 15000,
+    "buys": {
+     "QQQI": 5000,
+     "SPCX": 2500,
+     "SOXX": 2000,
+     "MU": 2000,
+     "BE": 1500,
+     "NBIS": 1500,
+     "RBRK": 500
+    },
+    "dip_text": null,
+    "dip_date": null,
+    "confirm_text": "QQQ and SPY both close above their 50-day averages, the VIX closes under 20, and QQQ has gone 10 sessions without a new closing low",
+    "confirm_parts": [
+     {
+      "text": "QQQ $668.33 vs its 50-day $701.45",
+      "ok": false
+     },
+     {
+      "text": "SPY $740.41 vs its 50-day $755.28",
+      "ok": false
+     },
+     {
+      "text": "VIX close 18.44 under 20",
+      "ok": true
+     },
+     {
+      "text": "QQQ 7 sessions without a new closing low (needs 10)",
+      "ok": false
+     }
+    ],
+    "confirm_ok": false,
+    "note": null
+   },
+   {
+    "n": 4,
+    "limit": 60000,
+    "spend": 20000,
+    "buys": {
+     "NVDA": 2420,
+     "META": 2420,
+     "QQQI": 3980,
+     "SPCX": 1450,
+     "SOXX": 1960,
+     "MU": 1960,
+     "COHR": 1970,
+     "RBRK": 1420,
+     "BE": 1480,
+     "NBIS": 1480
+    },
+    "dip_text": null,
+    "dip_date": null,
+    "confirm_text": "QQQ and SPY both close within 3% of their 1-year closing highs (about QQQ $737 / SPY $756), the VIX closes under 18, and QQQ's 200-day average is rising",
+    "confirm_parts": [
+     {
+      "text": "QQQ $668.33 vs $736.87 (3% under its high $759.66)",
+      "ok": false
+     },
+     {
+      "text": "SPY $740.41 vs $755.72 (3% under its high $779.09)",
+      "ok": false
+     },
+     {
+      "text": "VIX close 18.44 under 18",
+      "ok": false
+     },
+     {
+      "text": "QQQ 200-day rising ($680.14 20 sessions ago, $684.65 now)",
+      "ok": true
+     }
+    ],
+    "confirm_ok": false,
+    "note": "These add up to $20,540. Trim the last few buys by about $540 so margin stays at $60,000."
+   }
+  ],
+  "next": 1,
+  "delever_watch": [
+   {
+    "key": "below_50d",
+    "text": "QQQ closes below its 50-day average: cut margin to $40,000 within 2 sessions, selling QQQI and the speculative names first",
+    "from_stage": 4,
+    "active": false,
+    "firing": true
+   },
+   {
+    "key": "below_200d",
+    "text": "QQQ closes below its 200-day average: cut margin to $25,000",
+    "from_stage": 3,
+    "active": false,
+    "firing": true
+   },
+   {
+    "key": "new_selloff",
+    "text": "QQQ closes 10% or more under its 1-year closing high, or the VIX closes above 30: cut margin to $10,000",
+    "from_stage": 3,
+    "active": false,
+    "firing": true
+   }
+  ],
+  "trims": [
+   {
+    "sym": "MPWR",
+    "usd": 1905,
+    "after": "2026-11-23",
+    "text": "Trim MPWR by about $1,905 (cash, no margin)",
+    "due": true
+   },
+   {
+    "sym": "ANT",
+    "usd": 5110,
+    "after": "2026-12-21",
+    "text": "Trim ANT by about $5,110 (cash, no margin). Before 12/21 a sale at a loss is washed.",
+    "due": false
+   }
+  ],
+  "history": []
+ }
+}
