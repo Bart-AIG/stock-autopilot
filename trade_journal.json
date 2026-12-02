@@ -11189,6 +11189,15 @@
       "tape": "QQQ 668.49, SOXX 142.51, TQQQ 52.8028, SOXL 43.4301, NVDL 14.09, QLD 75.64, MRNA 253.51.",
       "why_flat": "BBW NVDL: 20:15Z candle closed 14.125; the prior (20:00Z) candle closed 14.16 below its upper band, so the band cannot cross above the close (bbw.py line 172 needs up[i-1] <= C[i-1]); no signal, flat (evaluated from the bars, decide not run). LEVX live: DAY check 15:30, TQQQ in=false (ref 53.13), targets 0, nothing held; NIGHT at 15:46.",
       "duties": "Daily report section 1 amended. Next: LEVX NIGHT 15:46 ET; TOM stays on through Thursday 12-03."
+    },
+    {
+      "run_utc": "2026-12-02T20:46:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-02",
+      "headline": "15:46 ET LEVX NIGHT + late decision-window re-check. No orders: LEVX night targets 0 (QQQ 668.33 < 200d 684.65; SOXX 142.43 < 161.63); swing re-decide unchanged (QLD + 10 SWING_M all hold on TOM, all held); BBW 20:30Z candle no signal.",
+      "reconciliation": "Broker 20:46Z = ledger: QLD 10.947736 + 10 swing_m (incl MRNA 0.37892), no TQQQ/SOXL/NVDL, no options; only order since 20:30Z is the filled MRNA buy. total 3371.21, UBP 1881.83. Drawdown (before any order): index 0.935566 vs hwm 1.022029 = -8.46%, action none; U 43.21, R 62.03; today +0.05%, MTD +2.56%, since start -6.44%.",
+      "why_flat": "LEVX: decide --tv 3371.21 night phase, both funds usd 0, nothing held. Swing: sleeves decide --tv 3371.21, all 11 hold_through_close true (MRNA IBS+TOM, others TOM), QLD target 1281.06, SWING_M 96.08 each; all held, not month's first session, no resize. BBW NVDL: 20:30Z candle close 14.165, upper band 14.307; prior 14.125 vs 14.327, no cross (evaluated from bars, decide not run).",
+      "duties": "Daily report already on master; NIGHT outcome matches its stated expectation, not rewritten. Next: post-bell run handles BBW's 20:45Z candle; TOM on through Thu 12-03."
     }
   ]
 }
