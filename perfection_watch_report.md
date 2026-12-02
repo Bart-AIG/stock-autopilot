@@ -1,4 +1,4 @@
-# Perfection watch: 5:49 am CT Wed Dec 2
+# Perfection watch: 6:43 am CT Wed Dec 2
 
 22 names priced for perfection or beyond, 38 stretched, out of 218 graded. Prices live. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
 
