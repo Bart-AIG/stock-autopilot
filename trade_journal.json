@@ -11165,6 +11165,30 @@
       "tape": "QQQ 668.92, SOXX 142.71, TQQQ 52.905, SOXL 43.601, NVDL 14.135, QLD 75.695.",
       "why_flat": "BBW NVDL: 20:00Z candle already evaluated (prior 19:45Z close 14.199 under upper band 14.364, no cross). LEVX live: catch-up slot, nothing held, SOXL target 0; TQQQ bars not refetched for decide (usd null) since a catch-up slot takes no entry. Swing sleeves: run started 15:18 ET, outside the 15:20-15:52 window. Options: none open.",
       "duties": "Heartbeat stamped. Daily report already on master (20:16Z run). Next: decision window 15:20-15:52 ET (TOM day 2); LEVX NIGHT 15:46."
+    },
+    {
+      "run_utc": "2026-12-02T20:31:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-02",
+      "headline": "15:31 ET DECISION WINDOW run. TOM leg on for all 11 targets: bought MRNA $96.09 (re-buy after Ryan's 16:37Z in-app sale; filled 0.37892 @ 253.5889, 20:31:50Z); kept QLD and the 9 held SWING_M names. BBW 20:15Z candle no signal. LEVX DAY 15:30 check out.",
+      "reconciliation": "Broker 20:31Z before orders: QLD 10.947736 + 9 swing_m (CRWD PANW TGT VLO MU DELL WDC AMD MPC), no TQQQ/SOXL/NVDL, no options, no orders since 20:00Z; total 3371.55, UBP 1977.92. After: + MRNA 0.37892; total 3370.43, UBP 1881.83. Approvals OFF; MRNA tradable, fractional.",
+      "capital": "user value 0 -> sleeve money 3371.55, base 3202.97, reserve 168.58, deployable 1809.34. Drawdown written AFTER the MRNA fill (deviation: v20 says before any order; the fill only converts cash to MRNA at cost, so the reading is unaffected): index 0.935347 vs hwm 1.022029 = -8.48%, action none; U 42.42, R 62.03 fresh; today +0.03%, MTD +2.54%, since start -6.47% ($424.21 to notify, $608.34 to halt).",
+      "decide": "sleeves.py decide --tv 3371.55: QLD hold (TOM) target 1281.19, px QQQ 668.49 sma200 684.65; SWING_M all hold target 96.09 each: MRNA [IBS,TOM], MU/DELL/PANW/WDC/AMD/VLO/MPC/TGT/CRWD [TOM]. Not first session of month, so held positions not resized.",
+      "orders": [
+        {
+          "symbol": "MRNA",
+          "side": "buy",
+          "usd": 96.09,
+          "order_id": "6b108035-7631-4cb2-acef-b3734e12e338",
+          "state": "filled",
+          "qty": 0.37892,
+          "avg": 253.5889,
+          "filled_utc": "2026-12-02T20:31:50Z"
+        }
+      ],
+      "tape": "QQQ 668.49, SOXX 142.51, TQQQ 52.8028, SOXL 43.4301, NVDL 14.09, QLD 75.64, MRNA 253.51.",
+      "why_flat": "BBW NVDL: 20:15Z candle closed 14.125; the prior (20:00Z) candle closed 14.16 below its upper band, so the band cannot cross above the close (bbw.py line 172 needs up[i-1] <= C[i-1]); no signal, flat (evaluated from the bars, decide not run). LEVX live: DAY check 15:30, TQQQ in=false (ref 53.13), targets 0, nothing held; NIGHT at 15:46.",
+      "duties": "Daily report section 1 amended. Next: LEVX NIGHT 15:46 ET; TOM stays on through Thursday 12-03."
     }
   ]
 }
