@@ -1,4 +1,4 @@
-# Joint leveraged-ETF signal: 11:03 am CT Wed Dec 2
+# Joint leveraged-ETF signal: 11:55 am CT Wed Dec 2
 
 Reading during the session (live prices stand in for today's close). Session 2026-12-02. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
 Advisory only. Ryan places every joint trade himself.
@@ -7,9 +7,9 @@ Advisory only. Ryan places every joint trade himself.
 
 | Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
 |---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 738.47 | 734.17 | +0.6% | OFF since 2026-11-19 | 748.85 | 719.48 | 32% | 52% |
-| QQQ (TQQQ) | 665.19 | 684.64 | -2.8% | OFF since 2026-11-05 | 698.33 | 670.94 | 48% | 34% |
-| SOXX (SOXL) | 141.13 | 161.63 | -12.7% | OFF since 2026-11-02 | 164.86 | 158.39 | 100% | 17% |
+| SPY (UPRO) | 740.69 | 734.18 | +0.9% | OFF since 2026-11-19 | 748.86 | 719.49 | 32% | 52% |
+| QQQ (TQQQ) | 668.54 | 684.65 | -2.4% | OFF since 2026-11-05 | 698.35 | 670.96 | 48% | 34% |
+| SOXX (SOXL) | 142.72 | 161.63 | -11.7% | OFF since 2026-11-02 | 164.87 | 158.40 | 99% | 17% |
 
 ## On the last completed close
 
@@ -21,8 +21,8 @@ Advisory only. Ryan places every joint trade himself.
 
 ## What the rule says
 
-- **UPRO** (core): hold no UPRO; turns ON above 748.85
-- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 698.33
-- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 164.86
+- **UPRO** (core): hold no UPRO; turns ON above 748.86
+- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 698.35
+- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 164.87
 
 The signal is the close: a live price past a line is a heads-up, decided at about 2:45 pm CT or on the close. Size = share of that fund's part of the sleeve held in the 3x fund, the rest in cash. Never fund it with margin.
