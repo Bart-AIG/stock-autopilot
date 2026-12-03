@@ -11225,6 +11225,16 @@
       "reconciliation": "Broker 14:47Z = ledger: QLD 10.947736 + 10 swing_m, no TQQQ/SOXL/NVDL, no options, no orders today. total 3381.15, UBP 1881.83, user value 0; sleeve money 3381.15, base 3212.09, deployable 1712.77. Drawdown (before any order): index 0.938339 vs hwm 1.022029 = -8.19%, action none; U 53.19, R 62.03; today +0.52%, MTD +2.87%, since start -6.17%.",
       "why_flat": "LEVX: decide --tv 3381.15 morning phase, targets 0, nothing held; stale_inputs still true (levx_inputs for_session 2026-12-02; Ryan already notified at 09:32 ET). BBW NVDL: 14:30Z candle close 13.42, decide -> none (no signal). Swing: outside the decision window, TOM on through today.",
       "duties": "Heartbeat already stamped. bbw_state last_candle -> 14:30Z."
+    },
+    {
+      "run_utc": "2026-12-03T15:01:13Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "10:01 ET run: LEVX first DAY check (inputs still stale, sell-only, nothing held) + BBW 14:45Z candle. No orders. Dispatched the stale LEVX inputs build by hand.",
+      "reconciliation": "Broker 15:02Z = ledger: QLD 10.947736 + 10 swing_m, no TQQQ/SOXL/NVDL, no options, no orders today. total 3386.80, UBP 1881.83, user value 0; sleeve money 3386.80, base 3217.46, deployable 1712.49. Drawdown (before any order): index 0.940020 vs hwm 1.022029 = -8.02%, action none; U 59.25, R 62.03; today +0.70%, MTD +3.05%, since start -6.00%; $440.98 to the -20% notice, $625.10 to the halt. (A first reading at 15:02:30Z used U 58.84 by a typing slip and was superseded 60s later by this correct one; net effect on the index 0.0001.)",
+      "tape": "QQQ 667.57 (+0.20%), SOXX 143.82 (+1.88%), TQQQ 52.5667, SOXL 44.4801, NVDL 13.4335 (-4.1%).",
+      "why_flat": "LEVX: decide --tv 3386.80 day phase, stale_inputs true (levx_inputs for_session 2026-12-02), targets 0, nothing held. BBW NVDL: 14:45Z candle close 13.485, decide -> none (no signal). Swing: outside the decision window; sleeves_state decision_session 2026-12-03 (fresh). Re-decided at 15:04Z after the dispatched build landed (levx_inputs for_session 2026-12-03, stale_inputs false): 10:00 check, TQQQ not in (ref 52.27), targets 0. No order.",
+      "duties": "bbw_state last_candle -> 14:45Z. Root cause of the stale LEVX inputs: levx-build.yml runs only on GitHub `schedule:` (12:45/13:45/16:15Z), and no scheduled run has fired today; CLAUDE.md records GitHub cron running hours late in this repo. Dispatched levx-build.yml (workflow_dispatch on master, run started 15:03Z) so tonight's NIGHT decision has inputs; proposed a workflow_run trigger after the on-time Sleeves state build in a separate PR for Ryan."
     }
   ]
 }
