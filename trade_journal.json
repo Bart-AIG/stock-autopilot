@@ -11361,6 +11361,32 @@
       "drawdown": "capital.py before any order: U 82.64, R 62.03; index 0.946511, -7.39% from HWM, action none; today +1.40%, MTD +3.76%; $464.43 to notice, $648.57 to halt.",
       "why_flat": "BBW NVDL: last_candle 17:00Z already decided (none) by the 17:16Z run, no newer closed candle. LEVX: catch-up slot, nothing held. Swing: outside window. Options: none.",
       "duties": "Heartbeat already stamped. drawdown_real written."
+    },
+    {
+      "run_utc": "2026-12-03T17:31:00Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "12:31 ET DAY check: LEVX TQQQ DAY leg entered on the 12:00-12:30 ET bar (close 53.97 above its threshold). BUY $324.11 filled 5.99593 @ 54.055. BBW 17:15Z candle no signal.",
+      "reconciliation": "ZERO DRIFT vs broker 17:31Z: QLD 10.947736 + 10 swing_m, 0 options, 0 orders today before this run. TV $3,411.70, UBP $1,881.83, user value $0, sleeve money $3,411.70, base $3,241.11, deployable $1,711.24.",
+      "drawdown": "capital.py before any order: U 83.72, R 62.03; index 0.946811, -7.36% from HWM, action none; today +1.43%, MTD +3.79%; $465.51 to notice, $649.65 to halt.",
+      "orders": [
+        {
+          "sleeve": "levx",
+          "leg": "day",
+          "symbol": "TQQQ",
+          "side": "buy",
+          "usd": 324.11,
+          "shares": 5.99593,
+          "avg": 54.055,
+          "mid_in": 53.985,
+          "slip_in_bp": 12.97,
+          "order_id": "6b11a78b-2bf3-4a9c-a111-9fc1ebb54de8",
+          "filled_utc": "2026-12-03T17:31:55Z"
+        }
+      ],
+      "levx_decide": "mode live, phase day, sleeve_usd 324.11; TQQQ frac 1.0 usd 324.11 fresh_entry at 12:30 (ref 52.27); SOXL 0 (day leg TQQQ only). Approvals OFF, TQQQ tradable/fractional.",
+      "why_flat": "BBW NVDL 17:15Z candle: no signal, nothing held. Swing: outside window. Options: none.",
+      "duties": "Heartbeat already stamped. drawdown_real written. levx_state, holdings (sleeve levx row), bbw last_candle updated."
     }
   ]
 }
