@@ -1,19 +1,17 @@
-# Daily report: trading day 2026-12-02 (Wednesday, session 2 of December)
+# Daily report: trading day 2026-12-03 (Thursday, session 3 of December)
 
-*Written by the 15:16 ET run (20:16Z, prompt v21). Section 1 and the money figures amended by the 15:31 ET decision-window run (20:31Z), broker figures at about 20:33Z.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. The 15:20-15:52 ET decision-window run amends section 1 with the sleeve orders, and the 15:46 ET run confirms the LEVX night decision.*
 
-**Today in one line:** a quiet down day after three up days. QQQ **−0.19%** at 668.75 (prior close 670.01), still under its 200-day average (about 684.65). SOXX **−1.54%** at 142.63, under its 200-day (about 161.63). NVDL **−5.2%** at 14.12.
+**Today in one line:** a strong semis day. QQQ **+0.88%** at 672.15 (prior close 666.26), still under its 200-day average (about 684.97). SOXX **+4.11%** at 146.96, under its 200-day (about 161.76). NVDL **−3.07%** at 13.58.
 
-**Agent orders today:** one. The decision window bought back **MRNA $96.09** (0.37892 sh @ 253.59, 20:31:50Z). BBW and LEVX were flat all day.
+**Agent orders today:** two, both LEVX's TQQQ DAY leg: **bought $324.11** (5.99593 sh @ 54.055, 17:31:55Z) and **sold all** at 54.075 (18:04:01Z), **+$0.12**. BBW was flat all day. No swing-sleeve order yet (the window opens 15:20 ET).
 
-**Your own trades today (agentic account):** you added 1 TQQQ 12-04 54C and 2 MUU 12-04 14C at about 15:33Z. At about 16:37Z you then closed every option: NFLX 2027-06-17 60C ×1 @ 7.82 (**+$57**), TQQQ 12-04 54C ×3 @ 0.43 (**−$136**), MUU 12-04 14C ×8 @ 0.55 (**−$102**). Net **−$181** on the options. You also sold the sleeves' **MRNA** position (0.324149 sh @ 255.19, **+$4.25**); the ledger records it as closed by you. You now hold nothing of your own in this account, so **all $3,372 is sleeve money**.
+**Your own trades today (agentic account):** none. You hold nothing of your own here, so **all $3,406.69 is sleeve money**.
 
 ## 1. Sleeves (SWING_Q 40% / SWING_M 30%)
-*Decision window: run started 15:31 ET (20:31Z); `sleeves.py decide --tv 3371.55`.*
-- **Turn-of-month leg is ON** (session 2 of December) for every target, so everything is held through the close. QQQ 668.49 is under its 200-day (684.65), so SWING_Q's RSI2 and IBS legs are off; QLD is held on TOM.
-- **Bought MRNA $96.09** (3% of the $3,203 base): 0.37892 sh @ 253.5889, filled 20:31:50Z, order 6b108035. MRNA is still a December pick with its IBS and TOM legs on, and the sleeve no longer held it after your 16:37Z sale.
-- **Kept** QLD 10.947736 sh (about $828 against a $1,281 target) and CRWD, PANW, TGT, VLO, MU, DELL, WDC, AMD, MPC (about $55-68 each against $96 targets). Not the first session of the month, so held positions are not resized.
-- Trade approvals are off; no order is pending.
+*Decision window not yet run when this was written; the window run amends this section.*
+- **Turn-of-month leg is ON** today (session 3 of December) for every target, so everything is expected to be held through the close. QQQ is under its 200-day, so SWING_Q's RSI2 and IBS legs are off; QLD is held on TOM.
+- Held at 20:16Z: QLD 10.947736 sh (about $837, +4.0% on cost) and CRWD, PANW, TGT, VLO, MRNA, MU, DELL, WDC, AMD, MPC. Unrealized **+$78.42** across the book (PANW +15.8%, CRWD +16.4%, DELL +16.4%, MU +9.5%; MRNA −4.0%).
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through 20:00Z. Flat all day.
@@ -21,20 +19,20 @@
 
 ## 3. LEVX (10%, live)
 - Morning: nothing held overnight.
-- DAY leg (TQQQ): off at every check from 10:00 to 15:00 (the trigger reference was yesterday's close of 53.13; TQQQ is at 52.87).
-- NIGHT decision at 15:46 ET: QQQ (668.75 vs 684.65) and SOXX (142.63 vs 161.63) are both under their 200-day averages, so **no night position is expected**. *The 15:46 run confirms it.*
+- DAY leg (TQQQ): in at the 12:30 check (bought 17:31:55Z @ 54.055, $324.11), out at the 13:00 check (sold 18:04:01Z @ 54.075), **+0.04%, +$0.12**. Entry slippage 13 bp against the mid, exit 0 bp. Off at every other check through 15:00 (the trigger reference is yesterday's close, 52.27).
+- NIGHT decision at 15:46 ET: QQQ (672.15 vs about 684.97) and SOXX (146.96 vs about 161.76) are both under their 200-day averages, so **no night position is expected**. *The 15:46 run confirms it.*
 
 ## 4. Legacy book and options
-- Legacy run-off: closed since 2026-10-14. No agentic options are open, and since about 16:37Z you hold no options here either.
+- Legacy run-off: closed since 2026-10-14. No options are open in this account, agentic or yours.
 
-## 5. Growth paper book (marked 20:03Z)
-- Value **$185.34** on $196.46 cost (**−5.7%**): NET −9.7%, CRWD −13.1%, LLY +2.3%, ANET +9.6%. One slot empty.
+## 5. Growth paper book (marked 20:01Z)
+- Value **$203.61** on $196.46 cost (**+3.64%**): NET +4.8%, CRWD +0.1%, LLY +0.7%, ANET +11.4%. One slot empty.
 
 ## 6. Money and drawdown
-- Total **$3,370.43** (20:33Z). Your positions **$0**. **Sleeve money $3,370.43**. Base $3,201.91; reserve $168.52; deployable **$1,713.31** after the MRNA buy.
-- Sleeves: **+0.03% today**, **+2.54% month to date**, **−6.47% since 2026-09-30** (QQQ 668.49, −9.63% from its 739.71 close that day).
-- Drawdown **−8.48%** from the high-water mark (2026-10-09). **$424.21** more sleeve loss to the −20% notice, **$608.34** to the −25% halt.
+- Total **$3,406.69** (20:16Z). Your positions **$0**. **Sleeve money $3,406.69**. Base $3,236.36; reserve $170.33; deployable **$1,711.62**.
+- Sleeves: **+1.27% today**, **+3.64% month to date**, **−5.46% since 2026-09-30** (QQQ 672.15, −9.13% from its 739.71 close that day).
+- Drawdown **−7.50%** from the high-water mark (2026-10-09). **$460.35** more sleeve loss to the −20% notice, **$644.50** to the −25% halt.
 
-## 7. Next session (Thursday 2026-12-03)
-- Turn-of-month leg stays on through Thursday (session 3 of December) and is off from Friday. Unless an RSI2 or IBS leg is on, Friday's window sells QLD and most SWING_M names.
+## 7. Next session (Friday 2026-12-04)
+- Turn-of-month leg is **off from Friday** (session 4 of December). Unless an RSI2 or IBS leg is on at Friday's window, the window sells QLD and most SWING_M names. Friday's review is taken by the run that writes Friday's daily report.
 - Next half day: 2026-12-24.
