@@ -11235,6 +11235,16 @@
       "tape": "QQQ 667.57 (+0.20%), SOXX 143.82 (+1.88%), TQQQ 52.5667, SOXL 44.4801, NVDL 13.4335 (-4.1%).",
       "why_flat": "LEVX: decide --tv 3386.80 day phase, stale_inputs true (levx_inputs for_session 2026-12-02), targets 0, nothing held. BBW NVDL: 14:45Z candle close 13.485, decide -> none (no signal). Swing: outside the decision window; sleeves_state decision_session 2026-12-03 (fresh). Re-decided at 15:04Z after the dispatched build landed (levx_inputs for_session 2026-12-03, stale_inputs false): 10:00 check, TQQQ not in (ref 52.27), targets 0. No order.",
       "duties": "bbw_state last_candle -> 14:45Z. Root cause of the stale LEVX inputs: levx-build.yml runs only on GitHub `schedule:` (12:45/13:45/16:15Z), and no scheduled run has fired today; CLAUDE.md records GitHub cron running hours late in this repo. Dispatched levx-build.yml (workflow_dispatch on master, run started 15:03Z) so tonight's NIGHT decision has inputs; proposed a workflow_run trigger after the on-time Sleeves state build in a separate PR for Ryan."
+    },
+    {
+      "run_utc": "2026-12-03T15:16:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "10:16 ET run: LEVX catch-up slot (nothing held) + BBW 15:00Z candle. No orders.",
+      "reconciliation": "Broker 15:16Z = ledger: QLD 10.947736 + 10 swing_m, no TQQQ/SOXL/NVDL, no options, no orders today. total 3388.54, UBP 1881.83, user value 0; sleeve money 3388.54, base 3219.11, deployable 1712.40. Drawdown (before any order): index 0.940856 vs hwm 1.022029 = -7.94%, action none; U 62.26, R 62.03; today +0.79%, MTD +3.14%, since start -5.91%; $443.83 to the -20% notice, $627.87 to the halt.",
+      "tape": "QQQ 668.24 (+0.30%), SOXX 144.27 (+2.20%), TQQQ 52.73, SOXL 44.91, NVDL 13.35 (-4.7%).",
+      "why_flat": "LEVX: decide --tv 3388.54 day phase, inputs fresh (for_session 2026-12-03), TQQQ not in (ref 52.27, last check 10:00), targets 0, nothing held. BBW NVDL: 15:00Z candle close 13.2123, decide -> none (no signal; also below the close 10 candles back, 14.2733). Decide was fed 15-min closes from 12-01 onward, which is enough candles for warmup. Swing: outside the decision window.",
+      "duties": "Heartbeat already stamped. bbw_state last_candle -> 15:00Z."
     }
   ]
 }
