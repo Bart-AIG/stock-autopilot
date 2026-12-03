@@ -11398,6 +11398,33 @@
       "drawdown": "U 86.75, R 62.03; index 0.947652, -7.28% from HWM, action none; today +1.52%, MTD +3.89%; $468.53 to notice, $652.67 to halt.",
       "why_flat": "LEVX: TQQQ in since 12:30 check, usd 324.40, within band, no trade; SOXL 0 (night only). BBW: no signal, flat. Swing: outside 15:20-15:52 window. Options: none held.",
       "duties": "Heartbeat already stamped. drawdown_real written; bbw last_candle 17:30Z."
+    },
+    {
+      "run_utc": "2026-12-03T18:03:00Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "13:01 ET DAY check: LEVX TQQQ DAY leg exited on the 12:30-13:00 ET bar (close 54.0224 below its hold line). SELL 5.99593 filled @ 54.075 (+0.04%, +$0.12). BBW 17:45Z candle no signal.",
+      "reconciliation": "ZERO DRIFT vs broker 18:03Z: QLD 10.947736 + 10 swing_m + TQQQ 5.99593 (levx day), 0 options, only order today before this run = 17:31Z TQQQ buy. TV $3,414.23, UBP $1,557.72, user value $0, sleeve money $3,414.23, base $3,243.52, deployable $1,387.01.",
+      "tape": "QQQ 673.97 (+1.16%), SOXX 147.23 (+4.30%), TQQQ 54.07, NVDL 13.89.",
+      "drawdown": "capital.py before any order: U 86.60, R 62.03; index 0.94761, -7.28% from HWM, action none; today +1.51%, MTD +3.88%; $468.34 to notice, $652.46 to halt.",
+      "orders": [
+        {
+          "sleeve": "levx",
+          "leg": "day",
+          "symbol": "TQQQ",
+          "side": "sell",
+          "shares": 5.99593,
+          "avg": 54.075,
+          "mid_out": 54.075,
+          "slip_out_bp": 0.0,
+          "order_id": "6b11af11-377e-4b1c-8a77-8ba002b70f34",
+          "filled_utc": "2026-12-03T18:04:01Z",
+          "late": false
+        }
+      ],
+      "levx_decide": "mode live, phase day, sleeve_usd 324.35; TQQQ in false, log 12:30 buy 53.97 / 13:00 sell 54.0224; SOXL 0.",
+      "why_flat": "BBW NVDL 17:45Z candle: no signal, nothing held. Swing: outside window. Options: none.",
+      "duties": "Heartbeat already stamped. drawdown_real written; levx trade_log + holdings levx row removed; bbw last_candle 17:45Z."
     }
   ]
 }
