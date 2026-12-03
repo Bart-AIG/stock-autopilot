@@ -11254,6 +11254,16 @@
       "reconciliation": "Broker 15:20Z = ledger: QLD 10.947736 + 10 swing_m, no TQQQ/SOXL/NVDL, no options, no orders today. total 3393.81, UBP 1881.83, user value 0; sleeve money 3393.81, base 3224.12, deployable 1712.14. Drawdown: index 0.941839 vs hwm 1.022029 = -7.85%, action none; U 65.80, R 62.03; today +0.90%, MTD +3.25%.",
       "why_flat": "LEVX: no new bar since the 10:00 check (next 10:30 ET), nothing held. BBW NVDL: no new candle since 15:00Z (already processed by 15:16Z run). Swing: outside the decision window.",
       "duties": "Heartbeat already stamped. No state files changed besides drawdown_real."
+    },
+    {
+      "run_utc": "2026-12-03T15:31:13Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "10:31 ET run: LEVX 10:30 DAY check (TQQQ not in) + BBW 15:15Z candle (no signal). No orders.",
+      "reconciliation": "Broker 15:31Z = ledger: QLD 10.947736 + 10 swing_m, no TQQQ/SOXL/NVDL, no options, no orders today. total 3396.35, UBP 1881.83, user value 0; sleeve money 3396.35, base 3226.53, deployable 1712.01. Drawdown (before any order): index 0.942655 vs hwm 1.022029 = -7.77%, action none; U 68.74, R 62.03; today +0.98%, MTD +3.34%, since start -5.73%; $450.48 to the -20% notice, $634.60 to the halt.",
+      "tape": "QQQ 669.58 (+0.50%), SOXX 145.04 (+2.75%), TQQQ 53.035, SOXL 45.62, NVDL 13.485 (-3.7%).",
+      "why_flat": "LEVX: decide --tv 3396.35 day phase, inputs fresh, 10:30 check TQQQ close 52.935 < max(open 51.63, ref 52.27) x 1.020673 = 53.35, not in; targets 0, nothing held. BBW NVDL: 15:15Z candle close 13.38, decide -> none (no signal; below the close 10 candles back, 14.16). Swing: outside the decision window.",
+      "duties": "Heartbeat already stamped. bbw_state last_candle -> 15:15Z. drawdown_real written."
     }
   ]
 }
