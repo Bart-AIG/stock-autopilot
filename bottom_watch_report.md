@@ -1,6 +1,7 @@
 Bottom watch: chance the low is in, QQQ 82%, SPY 90%
 
-**3:02 pm CT Thu Dec 3, intraday (provisional: the after-close run confirms it).**
+**3:20 pm CT Thu Dec 3, after the close.**
+What changed: Daily summary after the close.
 
 QQQ $672.16: 82% chance the low is in (78% at the last push). Low probably in.
   Rebounding: up 10.5% from the $608.45 low close of Nov 20 (8 sessions ago), best 10.5%. 11.5% under the Oct 6 high close of $759.66, session 41 of the selloff.
