@@ -26,6 +26,7 @@
 
 ## 4. Legacy book and options
 - Legacy run-off: closed since 2026-10-14. No options are open in this account, agentic or yours.
+- **Post-bell amendment (21:03Z):** you bought **ANT 2026-12-11 115P ×1 at 3.86 ($386)** in-app at 20:59Z. It is recorded as your position (placed_agent user); the agent will never close it. Its value is left out of sleeve money, which is now **$3,022.11** (total $3,422.11 less the put at $400). The post-bell drawdown reading is **−7.44%** from the high-water mark, no action ($410 of further sleeve loss to the −20% notice). BBW's last candle (15:45 ET) gave no signal; NVDL stays flat. Robinhood force-closes the put at 15:30 ET on 12-11 if still open.
 
 ## 5. Growth paper book (marked 20:01Z)
 - Value **$203.61** on $196.46 cost (**+3.64%**): NET +4.8%, CRWD +0.1%, LLY +0.7%, ANET +11.4%. One slot empty.
