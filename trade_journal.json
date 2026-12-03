@@ -11555,6 +11555,90 @@
       "reconciliation": "ZERO DRIFT vs broker: 11 sleeve equity positions (QLD 10.947736 + 10 SWING_M), no options, no orders since the 18:04Z TQQQ sell. Cash/UBP $1,881.95, total $3,408.08, sleeve money $3,408.08 (no user positions), deployable $1,711.55. Drawdown reading: index 0.945754, -7.46% from HWM, action none; U=+79.79, R=62.15.",
       "why_flat": "Swing: run started 15:18 ET, outside 15:20-15:52 window. BBW NVDL: newest candle (20:00Z) already evaluated, action none. LEVX: flat, no exit owed, no DAY check in a :16 slot.",
       "duties": "Heartbeat and daily report already done today by earlier runs; decision-window run follows."
+    },
+    {
+      "run_utc": "2026-12-03T20:31:00Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-03",
+      "headline": "15:31 ET decision window: 10 sleeve sells filled (QLD + 9 SWING_M, TOM off because 12-04 is not a TOM day), realized +$83.52; MRNA kept on IBS. No buys.",
+      "reconciliation": "ZERO DRIFT vs broker 20:31Z before orders: QLD 10.947736 + 10 SWING_M, 0 options, only orders today the 17:31Z/18:04Z TQQQ pair, no sibling orders since 20:00Z. TV $3,407.78, UBP $1,881.95, user value $0, sleeve money $3,407.78, deployable $1,711.56.",
+      "tape": "QQQ 672.32 (sma200 684.97, rsi2 82.6, ibs 0.739), SOXX 146.785, TQQQ 53.69, SOXL 47.155, NVDL 13.625.",
+      "drawdown": "U 79.90, R 62.15; index 0.945784, -7.46% from HWM, action none; today +1.32%, MTD +3.68%.",
+      "decide": "swing_q QLD hold=false legs []; swing_m MRNA hold=true legs [IBS] target 97.12; MU/DELL/PANW/WDC/AMD/VLO/MPC/TGT/CRWD hold=false legs [] (next_session_tom false).",
+      "orders": [
+        {
+          "symbol": "QLD",
+          "side": "sell",
+          "qty": 10.947736,
+          "avg": 76.465,
+          "id": "6b11d1bb-4efd-47f4-8490-aca9d8de514a"
+        },
+        {
+          "symbol": "MU",
+          "side": "sell",
+          "qty": 0.084731,
+          "avg": 761.09,
+          "id": "6b11d1bd-677b-4379-9225-cafc5bb5f429"
+        },
+        {
+          "symbol": "DELL",
+          "side": "sell",
+          "qty": 0.176839,
+          "avg": 378.6574,
+          "id": "6b11d1bf-7c86-4940-8c5b-17b3e3597fad"
+        },
+        {
+          "symbol": "PANW",
+          "side": "sell",
+          "qty": 0.156425,
+          "avg": 465.625,
+          "id": "6b11d1c1-83d3-4a7a-a5d8-0ce24bc64485"
+        },
+        {
+          "symbol": "WDC",
+          "side": "sell",
+          "qty": 0.186953,
+          "avg": 332.5797,
+          "id": "6b11d1c2-0eb9-495f-aafe-1852a70cd1bc"
+        },
+        {
+          "symbol": "AMD",
+          "side": "sell",
+          "qty": 0.133677,
+          "avg": 491.09,
+          "id": "6b11d1c4-94ab-44c1-88f2-a9e410116847"
+        },
+        {
+          "symbol": "VLO",
+          "side": "sell",
+          "qty": 0.179126,
+          "avg": 358.83,
+          "id": "6b11d1c5-4528-455f-9f18-8806d5d4db2f"
+        },
+        {
+          "symbol": "MPC",
+          "side": "sell",
+          "qty": 0.164653,
+          "avg": 378.7551,
+          "id": "6b11d1c7-3997-4273-a1c0-35bcceaae8e2"
+        },
+        {
+          "symbol": "TGT",
+          "side": "sell",
+          "qty": 0.364538,
+          "avg": 176.46,
+          "id": "6b11d1c8-9db9-4604-b88e-e60b38790ae3"
+        },
+        {
+          "symbol": "CRWD",
+          "side": "sell",
+          "qty": 0.267907,
+          "avg": 274.045,
+          "id": "6b11d1ca-aeab-4d15-95a0-c7f7004da606"
+        }
+      ],
+      "why_flat_other": "LEVX: 15:30 DAY check off (usd 0), nothing held. BBW NVDL: 20:15Z candle no signal, flat. Options: none.",
+      "duties": "drawdown_real written; holdings.json rows moved to _closed_positions; bbw last_candle 20:15Z; daily report sections 1/6/7 amended."
     }
   ]
 }
