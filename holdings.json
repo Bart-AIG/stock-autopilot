@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-04T20:33Z",
+  "updated_utc": "2026-12-04T20:47:00Z",
   "positions": [
     {
       "symbol": "TGT",
@@ -18,6 +18,56 @@
       "order_id": "6b132336-42e1-488a-881c-ec6f975bbd95",
       "filled_utc": "2026-12-04T20:31:50.962Z",
       "cost_usd": 108.56
+    },
+    {
+      "symbol": "QQQ",
+      "sleeve": "options",
+      "contract": "QQQ 2026-12-18 652P",
+      "contracts": 1,
+      "placed_agent": "user",
+      "entry_date": "2026-12-04",
+      "entry_premium": 14.64,
+      "entry_utc": "2026-12-04T20:32:08.816Z",
+      "total_cost_basis_usd": 1464.0,
+      "max_loss": 1464.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 14.64,
+          "cost_usd": 1464.0,
+          "order_id": "6b132348-b484-4097-b91f-b950e1e3b22e"
+        }
+      ],
+      "option_id": "1b38b912-7544-497f-b910-2c9ce73264e9",
+      "order_id": "6b132348-b484-4097-b91f-b950e1e3b22e",
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false). Recorded by the 20:46Z run. The agent never closes it; it counts in user value, so sleeve money is total_value minus its mark."
+    },
+    {
+      "symbol": "ANT",
+      "sleeve": "options",
+      "contract": "ANT 2026-12-18 122C",
+      "contracts": 1,
+      "placed_agent": "user",
+      "entry_date": "2026-12-04",
+      "entry_premium": 9.7,
+      "entry_utc": "2026-12-04T20:32:38.446Z",
+      "total_cost_basis_usd": 970.0,
+      "max_loss": 970.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 9.7,
+          "cost_usd": 970.0,
+          "order_id": "6b132366-5e9c-4cde-bf4d-7bc797e61eed"
+        }
+      ],
+      "option_id": "8941d95d-4a00-4e4e-b520-3e54d893d725",
+      "order_id": "6b132366-5e9c-4cde-bf4d-7bc797e61eed",
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own in-app buy (placed_agent user, agent_initiated false). Recorded by the 20:46Z run. The agent never closes it; it counts in user value, so sleeve money is total_value minus its mark."
     }
   ],
   "_resolved_flags": [
@@ -3296,7 +3346,7 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9468362537795718,
+      "index": 0.9468089111279717,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
       "drawdown_pct": -7.36,
@@ -3305,13 +3355,13 @@
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-04T20:32:30Z",
-        "sleeve_pnl": 147.08,
-        "realized": 145.69,
-        "unrealized": 1.39,
-        "sleeve_money": 3809.14,
-        "total_value": 3809.14,
-        "user_value": 0.0
+        "utc": "2026-12-04T20:46:45Z",
+        "sleeve_pnl": 146.97,
+        "realized": 147.03,
+        "unrealized": -0.06,
+        "sleeve_money": 1375.03,
+        "total_value": 3628.03,
+        "user_value": 2253.0
       },
       "marks": {
         "day": "2026-12-04",
