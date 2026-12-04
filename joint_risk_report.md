@@ -1,50 +1,53 @@
-RISK RED (7) - HYG broke 76.35 (76.28) on top of the QQQ/SPY trend breaks; QQQ hit 666 at the open and bounced
+RISK RED (8) - QQQ back under 666 (661.05) at the open; you added ~$33.6k of buys pre-market and margin is $9,250 again
 
-**Joint risk watch, 2026-12-03 14:45Z (9:45 ET).** Advisory only; nothing was placed. Any sale is for you to place in-app.
+**Joint risk watch, 2026-12-04 14:45Z (9:45 ET). Daily RED reminder.** Advisory only; nothing was placed. Any sale is for you to place in-app.
 
 ## What fired / what changed
-- **Tier ORANGE 5 -> RED 7.** HYG trades 76.275, under its 76.35 alert (+2). Yesterday it closed 76.33, also under the line. The credit line has now been under it at two readings in a row, not just touching it.
-- **QQQ alerts fired:** under the 20-day at 12:09Z (pre-market, 658.71), under 661 at 13:01Z (pre-market, 658.01), and under **666 at 14:35Z (665.90)**. QQQ now trades **667.74**, back above 666 and the 20-day (660.39), so neither scores. Reinvest tranche 1 (666) is touched, not confirmed: it needs a close below.
-- SPY 735.40 (-0.5%), 0.9% above its 729 alert. KRE -2.8% to 66.56, 2.0% above 65.25. VIX 19.47 (+1.2), 0 pts.
-- **Your account changed overnight:** MPWR, NFLX and ANT are gone and **margin fell from $28,939 to $6,351**. NVDA 10 and CDNS 20 are still held for sale (about $7.6k at current prices), so **margin goes to zero once they fill.**
+- **Score 7 -> 8, still RED.** QQQ trades **661.05**, under its 666 alert (+3 pts). It fired at 12:57Z pre-market (661.79) and has not reclaimed it. HYG is just back above its line (76.38 vs 76.35, 0 pts; it fired again at 14:20Z at 76.33), so credit is sitting on the edge, not through it.
+- **QQQ < 20-day** fired at 13:59Z (658.88); now 0.25% above it (659.40). **QQQ < 661** (your Step 2 trigger) fired at 12:09Z (660.99); QQQ is right at it.
+- SPY 734.22 (-0.7%), 0.7% above its 729 alert. VIX 19.75 (0 pts). Oil (USO) -2.0%.
+- Quality-watch alerts that fired (APP and NEM above their 200-day, IAG below) and META under its 200-day (624 at 12:00Z, now 644.91) are watch alerts, not scored.
 
-## Benchmarks (live, 14:42Z)
+## Your account since yesterday's close
+- **Sold overnight:** NVDA 10 @ 146.02, RBRK 113 @ 115.25, ANET 20 @ 195.50, META 17 @ 619.70, CDNS 20 @ 296.30, BUG 20 @ 55.63. That cleared the margin.
+- **Bought pre-market (14:13-14:17Z):** META 20 @ 632.81, ANT 40 @ 118.80, RBRK 50 @ 116.79, ANET 30 @ 194.99, CDNS 25 @ 304.79 (about $33.6k).
+- **Net: margin is back to $9,250** (cash -$9,249.94, account $57,159). The ladder says margin to zero first while QQQ is under 700.
+- **Wash sales:** META, RBRK, ANET and CDNS were sold and re-bought within hours. Any loss on last night's sales is washed (not lost: it moves into the new shares' cost). Selling today's new lots at a loss before Jan 4 washes again if you buy back. CDNS: sold at 296.30, re-bought at 304.79, now 289.47.
+
+## Benchmarks (live, 14:41Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| HYG < 76.35 | 76.35 | 76.28 | **broken (2 pts)** |
-| QQQ < 704.88 / < 733 | | 667.74 | broken (2 + 1) |
-| QQQ < 50-day / SPY < 50-day | 701.41 / 755.25 | 667.74 / 735.40 | broken (1 + 1) |
-| QQQ < 666 | 666 | 667.74 | 0.3% above (touched 665.90) |
-| QQQ < 20-day | 660.39 | 667.74 | 1.1% above |
-| IEF > 91.10 | 91.10 | 90.48 | off |
-| SPY < 729 / TIP < 102.85 / IEF < 88.95 / KRE < 65.25 | | 735.40 / 104.01 / 90.48 / 66.56 | 0.9% / 1.1% / 1.7% / 2.0% away |
-| VIX 22 / VIXY > 21.15 | | 19.47 / 18.54 | 0 pts |
+| QQQ < 666 | 666 | 661.05 | **broken (3 pts)** |
+| QQQ < 704.88 / < 733 | | 661.05 | broken (2 + 1) |
+| QQQ < 50-day / SPY < 50-day | 700.03 / 754.68 | 661.05 / 734.22 | broken (1 + 1) |
+| HYG < 76.35 | 76.35 | 76.38 | 0.04% above (on the line) |
+| QQQ < 20-day | 659.40 | 661.05 | 0.25% above |
+| IEF > 91.10 | 91.10 | 90.81 | 0.3% below |
+| SPY < 729 / TIP < 102.85 / IEF < 88.95 / KRE < 65.25 | | 734.22 / 104.25 / 90.81 / 67.28 | 0.7% / 1.4% / 2.1% / 3.1% away |
+| VIX 22 / VIXY > 21.15 | | 19.75 / 18.66 | 0 pts |
 
-**Crack watch: 0 RED.** LQD/IEF 20-day -0.16% (GREEN), HYG/IEF -0.32% (GREEN). 10-yr about 5.0% (CAUTION, estimated from IEF; IEF fell from 91.66 to 90.48 over 20 sessions). I found no pulled or weakly covered hyperscaler bond deal today. No equity/credit divergence. **Rally check: OK** (no rally; as of 12-01).
+**Crack watch: 0 RED.** LQD/IEF 20-day +0.05% live (-0.08% at the close), HYG/IEF +0.10% live (-0.15%): both GREEN. 10-yr about 5.0% (CAUTION, estimated from IEF; Treasuries up today). No pulled or weakly covered hyperscaler bond deal found today. No equity/credit divergence (QQQ 7.6% under its 25-day high). **Rally check: OK** (no rally; as of 12-02).
 
 ## The ladder
-**Stage 4 (QQQ < 700): margin to zero first.** About $6.4k remains, and your pending NVDA/CDNS sells cover it. **Tranche 1 (QQQ < 666, the 200-day/July-low zone)** traded at the open but QQQ is back above. Per the plan it counts on a close below 666 or a break that holds into the last hour. Even then, buy nothing until margin is zero. Its buys are QQQI first (~40%), then GOOGL / NOW / ADBE / AMZN / META, sized at 1/3 of the cash raised.
+**Stage 4 (QQQ < 700): margin to zero first.** $9,250 is back in use after this morning's buys. **Tranche 1 (QQQ < 666) is reached intraday, not confirmed:** it counts on a close below 666 or a break that holds into the last hour. Even then the plan buys nothing until margin is zero, and this morning's buys already went into META / RBRK / ANET / CDNS / ANT rather than QQQI first. The plan's tranche 1 order is QQQI (~40%), then GOOGL / NOW / ADBE / AMZN / META. Next reinvest level: tranche 2 at QQQ 633.
 
 ## Holdings health
-- **WEAK:** NOW (under 50/200-day, -51% off high, net margin 15% -> 7%); CDNS (under 50/200-day, -26% off high, sale pending); NVDA (under 50/200-day, -38% off high, sale pending)
-- **WATCH:** META (under 50-day, revenue growth slowing +33% -> +28% -> +26%); RBRK (under 50-day, growth slowing +46% -> +39% -> +38%); QQQ / QQQI (under 50/200-day)
-- OK: AMZN, ANET, HTEC, BUG
-- No holding reports earnings in the next 14 days.
+- **WEAK:** CDNS (under 50/200-day, -30% off 1-yr high; -5.5% today); NOW (under 50/200-day, -49% off high, net margin 15% -> 7%)
+- **WATCH:** META (under 50-day, revenue growth slowing +33% -> +28% -> +26%); QQQ / QQQI (under 50/200-day)
+- OK: AMZN, RBRK (growth slowing +46% -> +38%), ANET, ANT, HTEC
 
-## Sell list, for you to place in-app
-At RED the plan targets about 15% cash, roughly $8.5k beyond clearing the margin:
-1. **Let NVDA 10 and CDNS 20 fill** (already working, about $7.6k). This clears the margin. Both are WEAK.
-2. **NOW, half (25 sh, ~$2.1k).** Loss -6%. WEAK. Thesis **weakened**: a long AI-disruption de-rating, -4.6% today. **Wash-sale trap until 2027-01-01**: you bought NOW in the last 30 days, so a loss sale now is partly washed.
-3. **META, ~30% (5 sh, ~$3.2k).** Gain +7%, core trim (17% of the book). Thesis **intact**: Street still Buy-heavy; the capex debate is the risk. Wash-sale trap until 12-24, but this is a gain, so it does not apply.
-4. **RBRK, ~39% (44 sh, ~$4.9k).** About -2.5% overall, 20% of the book. Thesis **intact**: it beat on 11-30 (EPS 0.27 vs -0.01 est., revenue +38%) and is +8% today. Trimming into strength is the cleanest use of this one. Trap until 2027-01-01 on loss lots.
-5. **AMZN.** The plan's RED cap (12%) says trim about 66% (~$14.7k), but **AMZN overweight is your standing choice** (margin-ladder plan, 2026-11-21). This is your call, not a recommendation. Thesis **intact**. Wash-sale trap until 12-06.
+No holding reports inside 14 days (nearest: META and NOW about Jan 27, unverified).
 
-ANET, HTEC and BUG are OK and not on the list.
+## Sell list (for you to place in-app)
+Raise **$9,250 to clear margin** first. The RED cash target (15%) would be about $8.6k more.
+1. **CDNS: sell all 25 (~$7,240), -5% on today's lot.** WEAK, 11% of the book (over the 10% RED cap). Thesis weakened: no company news found, the stock keeps breaking down with the AI-software group. Wash sale: it re-buys a name you sold last night; a loss here is washed only if you buy CDNS again before Jan 4.
+2. **NOW: sell half, ~37 shares (~$3,300), -1%.** WEAK. Thesis weakened: net margin halved over 4 quarters while revenue still grows ~20%. Core name, so half, not all.
+3. **META: trim ~7 shares (~$4,900), +2%.** 19% of the book, over the 12% RED core cap. Thesis intact (revenue +26%). Bought this morning, so any gain is short-term.
+- **AMZN** reads 34% of the book against a 12% cap ($14.4k over). You chose on 2026-11-21 to hold AMZN at its current size, so it is not on the list; the number is here so you see it.
 
-## What would move the tier back down
-- HYG closes back above 76.35: -2, back to ORANGE 5.
-- QQQ reclaims 704.88 and its 50-day (701.41): -3.
-- SPY reclaims its 50-day (755.25): -1.
-- Below 666 on a close (+1) or IEF < 88.95 (+2) would push it higher.
+Items 1 and 2 together clear the margin.
 
-*Excluded from scoring: the MU price alerts left over from the closed agentic MU option (MU 753.75 is under their 1017 line). They are not risk benchmarks.*
+## What would move the tier down
+- QQQ closing back above 666 (-3) and its 50-day 700 (-1); SPY above its 50-day 754.68 (-1).
+- HYG staying above 76.35 keeps 2 points off.
+- ORANGE needs the score at 6 or less: a QQQ close above 666 alone gets there.
