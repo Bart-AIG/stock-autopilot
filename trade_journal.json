@@ -11659,6 +11659,16 @@
       "reconciliation": "Broker 21:02Z: MRNA 0.37892 (agentic, swing_m), ANT 12/11 115P x1 (user). No equity orders since 20:45Z. TV $3,422.11, cash/UBP $2,929.54, user value $400 (options_value), sleeve money $3,022.11, deployable $2,778.43.",
       "drawdown": "U -2.87 (MRNA 246.02 vs 253.59), R 145.69; index 0.945998, -7.44% from HWM, action none; today +1.34%, MTD +3.71%, since start -5.40%; $410.11 to notify, $573.36 to halt.",
       "actions": "NONE placed. holdings.json: ANT put appended as placed_agent user. bbw_state last_candle 20:45Z. Daily report amended with the ANT line."
+    },
+    {
+      "run_utc": "2026-12-04T14:31:11Z",
+      "run_type": "first_post_open_of_trading_day",
+      "trading_day_et": "2026-12-04",
+      "headline": "09:31 ET LEVX MORNING run: nothing held overnight, no sell. BBW no candle closed yet. Heartbeat stamped. No orders. Ryan closed his ANT 115P himself (+$24) and round-tripped a VIXW 19C (+$5); both recorded.",
+      "reconciliation": "Broker 14:31Z = ledger after recording Ryan's closes: MRNA 0.37892 (swing_m) only, no options, no equity orders today. total 3436.79, UBP 3342.97, user value 0; sleeve money 3436.79, base 3264.95, deployable 3171.13. Drawdown (before any order): index 0.946245 vs hwm 1.022029 = -7.42%, action none; U -2.08, R 145.69; $467.16 to the -20% notice, $652.76 to the halt.",
+      "tape": "QQQ 660.72 (-1.70%), SOXX 138.91 (-5.70%), TQQQ 50.86, SOXL 39.41, NVDL 11.61 (-15.6%), MRNA 248.09.",
+      "why_flat": "LEVX: decide --tv 3436.79 morning phase, stale_inputs true (levx_inputs for_session 2026-12-03), targets 0, nothing held. BBW NVDL: newest candle 2026-12-03T20:45Z already evaluated. Swing: outside the decision window.",
+      "duties": "Dispatched levx-build.yml on master (GitHub cron runs late; PR #4030 with the workflow_run fix awaits Ryan). Moved ANT 2026-12-11 115P to _closed_positions (Ryan, filled 4.10 14:30:01Z, order 6b12cb18) and added the VIXW 2026-12-09 19C round trip (1.55 -> 1.60)."
     }
   ]
 }
