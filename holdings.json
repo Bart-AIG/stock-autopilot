@@ -1,58 +1,23 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-04T18:47:30Z",
+  "updated_utc": "2026-12-04T20:33Z",
   "positions": [
     {
-      "symbol": "MRNA",
+      "symbol": "TGT",
       "sleeve": "swing_m",
-      "signal_symbol": "MRNA",
-      "entry_date": "2026-12-02",
-      "entry_price": 253.5889,
-      "shares": 0.37892,
+      "signal_symbol": "TGT",
+      "entry_date": "2026-12-04",
+      "entry_price": 177.315,
+      "shares": 0.612243,
       "placed_agent": "agentic",
       "legs_on": [
-        "IBS",
-        "TOM"
+        "IBS"
       ],
       "stop": null,
       "target": null,
-      "order_id": "6b108035-7631-4cb2-acef-b3734e12e338",
-      "filled_utc": "2026-12-02T20:31:50Z",
-      "cost_usd": 96.09
-    },
-    {
-      "symbol": "TQQQ",
-      "sleeve": "options",
-      "contract": "TQQQ 2026-12-18 49.5C",
-      "option_type": "call",
-      "strike": 49.5,
-      "expiration_date": "2026-12-18",
-      "contracts": 1,
-      "entry_date": "2026-12-04",
-      "entry_premium": 3.55,
-      "entry_premium_blended": 3.55,
-      "total_cost_basis_usd": 355.0,
-      "max_loss": 355.0,
-      "lots": [
-        {
-          "qty": 1,
-          "price": 3.55,
-          "cost_usd": 355.0,
-          "filled_utc": "2026-12-04T16:11:23.381Z",
-          "order_id": "6b12e62b-816f-4169-80ee-26e1cfb84b6d",
-          "note": "1 of 2 closed by Ryan 18:38Z"
-        }
-      ],
-      "option_id": "913c16c4-85c0-41ab-a946-bf9718179f35",
-      "placed_agent": "user",
-      "stop": null,
-      "target": null,
-      "_note": "Ryan's own long call, bought in-app 2026-12-04T16:11:23Z (limit 3.55, placed_agent user, agent_initiated false). Detected by the 16:16Z run. The agent detects, records and notifies once and NEVER closes it. Counts as user value in capital.py.",
-      "_current_state": {
-        "last_checked_utc": "2026-12-04T18:47Z",
-        "pending_sell": "Ryan's limit sell 1 @ 3.60 GFD, order 6b1308bc-8861-424a-80bb-ec18ca7d5dcd, confirmed, unfilled",
-        "options_value_usd": 343
-      }
+      "order_id": "6b132336-42e1-488a-881c-ec6f975bbd95",
+      "filled_utc": "2026-12-04T20:31:50.962Z",
+      "cost_usd": 108.56
     }
   ],
   "_resolved_flags": [
@@ -3212,6 +3177,40 @@
       "pnl_usd": -15.0,
       "closed_by": "user",
       "_note": "Partial close by Ryan in-app: 1 of 2 contracts (limit 3.30, filled 3.40). Recorded by the 18:47Z run."
+    },
+    {
+      "symbol": "MRNA",
+      "sleeve": "swing_m",
+      "signal_symbol": "MRNA",
+      "entry_date": "2026-12-02",
+      "entry_price": 253.5889,
+      "shares": 0.37892,
+      "placed_agent": "agentic",
+      "order_id": "6b108035-7631-4cb2-acef-b3734e12e338",
+      "exit_utc": "2026-12-04T20:31:47.468Z",
+      "exit_price": 257.125,
+      "exit_order_id": "6b132333-9968-4097-85a4-da1e4aded60e",
+      "pnl_usd": 1.34,
+      "legs_off": [
+        "IBS",
+        "TOM"
+      ],
+      "closed_by": "agentic",
+      "_note": "15:31 ET decision window: IBS 0.86 > 0.8 turned the IBS leg off; TOM off since 12-03. Sold all."
+    },
+    {
+      "symbol": "TQQQ",
+      "sleeve": "options",
+      "contract": "TQQQ 2026-12-18 49.5C",
+      "contracts": 1,
+      "placed_agent": "user",
+      "entry_premium": 3.55,
+      "exit_premium": 3.15,
+      "exit_utc": "2026-12-04T20:24:45.022Z",
+      "order_id": "6b132152-809e-4f5b-a08e-7a4f8a26a56a",
+      "pnl_usd": -40.0,
+      "closed_by": "user",
+      "_note": "Ryan closed his last contract in-app (limit 3.15, filled 3.15) after cancelling his 3.60 limit. Recorded by the 20:32Z run. Both contracts: -$55."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3297,22 +3296,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9467278760914056,
+      "index": 0.9468362537795718,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.37,
+      "drawdown_pct": -7.36,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-04T20:20:00Z",
-        "sleeve_pnl": 146.68,
+        "utc": "2026-12-04T20:32:30Z",
+        "sleeve_pnl": 147.08,
         "realized": 145.69,
-        "unrealized": 0.99,
-        "sleeve_money": 3494.18,
-        "total_value": 3817.18,
-        "user_value": 323.0
+        "unrealized": 1.39,
+        "sleeve_money": 3809.14,
+        "total_value": 3809.14,
+        "user_value": 0.0
       },
       "marks": {
         "day": "2026-12-04",
