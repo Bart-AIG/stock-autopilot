@@ -27,33 +27,35 @@
       "option_type": "call",
       "strike": 39.0,
       "expiration_date": "2026-12-11",
-      "contracts": 4,
+      "contracts": 2,
       "entry_date": "2026-12-04",
       "entry_premium": 3.78,
       "entry_premium_blended": 3.74,
-      "total_cost_basis_usd": 1496.0,
-      "max_loss": 1496.0,
+      "total_cost_basis_usd": 748.0,
+      "max_loss": 748.0,
       "lots": [
         {
-          "qty": 2,
+          "qty": 1,
           "price": 3.78,
-          "cost_usd": 756.0,
+          "cost_usd": 378.0,
           "filled_utc": "2026-12-04T15:44:00.248Z",
-          "order_id": "6b12dfbf-17a0-4179-86a7-7f5c26ae3c80"
+          "order_id": "6b12dfbf-17a0-4179-86a7-7f5c26ae3c80",
+          "note": "halved: avg-cost close of 2 at 16:57Z"
         },
         {
-          "qty": 2,
+          "qty": 1,
           "price": 3.7,
-          "cost_usd": 740.0,
+          "cost_usd": 370.0,
           "filled_utc": "2026-12-04T16:14:45.154Z",
-          "order_id": "6b12e6f4-cb39-45cb-aecb-c4aa99989741"
+          "order_id": "6b12e6f4-cb39-45cb-aecb-c4aa99989741",
+          "note": "halved: avg-cost close of 2 at 16:57Z"
         }
       ],
       "option_id": "2129cb67-78ef-40e6-b29c-c84ca1fdd54e",
       "placed_agent": "user",
       "stop": null,
       "target": null,
-      "_note": "Ryan's own long call, bought in-app 2026-12-04T15:44:00Z (limit 3.95, filled 3.78; placed_agent user, agent_initiated false) on a day SOXL was -20%. Detected by the 15:47Z run. Per v16 the agent detects, records and notifies once and NEVER closes it. Counts as user value in capital.py (sleeve money excludes it). Ryan added 2 more in-app 2026-12-04T16:14:45Z @ 3.70 (order 6b12e6f4, placed_agent user); broker avg 3.74 x4.",
+      "_note": "Ryan's own long call, bought in-app 2026-12-04T15:44:00Z (limit 3.95, filled 3.78; placed_agent user, agent_initiated false) on a day SOXL was -20%. Detected by the 15:47Z run. Per v16 the agent detects, records and notifies once and NEVER closes it. Counts as user value in capital.py (sleeve money excludes it). Ryan added 2 more in-app 2026-12-04T16:14:45Z @ 3.70 (order 6b12e6f4, placed_agent user); broker avg 3.74 x4. Ryan SOLD 2 in-app 2026-12-04T16:57:05Z @ 5.00 (order 6b12f0d6, placed_agent user, +$1,000 proceeds, about +$252 on the 3.74 broker avg); x2 left, broker avg 3.74.",
       "_current_state": {
         "utc": "2026-12-04T16:16:47Z",
         "mark": 3.65,
@@ -3222,6 +3224,19 @@
       "exit_filled_utc": "2026-12-04T14:17:06.886Z",
       "closed_by": "user",
       "_note": "Ryan's own overnight-session round trip (bought 02:26Z, sold 14:17Z, both in-app, placed_agent user). Opened and closed between runs; recorded from get_option_orders by the 09:31 ET run."
+    },
+    {
+      "symbol": "SOXL",
+      "sleeve": "options",
+      "contract": "SOXL 2026-12-11 39C",
+      "contracts": 2,
+      "placed_agent": "user",
+      "entry_premium": 3.74,
+      "exit_premium": 5.0,
+      "exit_utc": "2026-12-04T16:57:05Z",
+      "order_id": "6b12f0d6-fc9e-4919-854d-e41f0de5809c",
+      "pnl_usd": 252.0,
+      "_note": "Partial close by Ryan in-app; 2 of 4 contracts. P/L on broker average cost. Recorded by the 17:01Z run."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3307,22 +3322,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9463587028983907,
+      "index": 0.9465888951478493,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.4,
+      "drawdown_pct": -7.38,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-04T16:46:35Z",
-        "sleeve_pnl": 146.16,
+        "utc": "2026-12-04T17:01:42Z",
+        "sleeve_pnl": 146.46,
         "realized": 145.69,
-        "unrealized": 0.47,
-        "sleeve_money": 1233.35,
-        "total_value": 3695.35,
-        "user_value": 2462.0
+        "unrealized": 0.77,
+        "sleeve_money": 2233.64,
+        "total_value": 3973.64,
+        "user_value": 1740.0
       },
       "marks": {
         "day": "2026-12-04",
