@@ -1,6 +1,6 @@
-# QUALITY @ 200-DAY: 18 name(s) (2 new)
+# QUALITY @ 200-DAY: 16 name(s) (3 new)
 
-As of 2026-12-03T20:40Z. Joint account, advisory only. Quality = business score >= 7/8 (growth, margins, ROE, free cash flow); band = -8% to +5% vs the 200-day SMA. Rank = grade, then Comp (0-100 blend of growth, margins and ROE, capped so one outlier can't dominate), then distance to the line. Value = valuation grade vs the stock's own 10-year multiples (positive = undervalued by that much). Disruption = is the business being disrupted or doing the disrupting. Within a grade, names not under threat rank first, then cheaper names. The first table re-ranks the same names by pre-breakout chart setup (Q # = their business-quality rank).
+As of 2026-12-04T20:33Z. Joint account, advisory only. Quality = business score >= 7/8 (growth, margins, ROE, free cash flow); band = -8% to +5% vs the 200-day SMA. Rank = grade, then Comp (0-100 blend of growth, margins and ROE, capped so one outlier can't dominate), then distance to the line. Value = valuation grade vs the stock's own 10-year multiples (positive = undervalued by that much). Disruption = is the business being disrupted or doing the disrupting. Within a grade, names not under threat rank first, then cheaper names. The first table re-ranks the same names by pre-breakout chart setup (Q # = their business-quality rank).
 
 ## Ranked by pre-breakout setup (most coiled first)
 
@@ -8,49 +8,45 @@ Names that passed the business grade, re-ranked by how pulled back their chart i
 
 | # | Ticker | Pre-breakout | Traits | Pattern | Grade | Value | Zone | Q # |
 |---|---|---|---|---|---|---|---|---|
-| 1 | KEYS | 43 PULLING BACK | pattern forming, RSI divergence, >= 8% off 60-day high | double bottom, near trigger (+2.4% to 313.49) | A | RICH -19% (MED) | below | 15 |
-| 2 | ADI | 43 PULLING BACK | RSI divergence, below 20-day, >= 8% off 60-day high | no pattern | A | EXPENSIVE -28% (MED) | below | 16 |
-| 3 | MU | 29 MIXED | RSI divergence, >= 8% off 60-day high | no pattern | A+ | EXPENSIVE -50% (LOW) | at the line | 2 |
-| 4 | AFRM | 29 MIXED | below 20-day, >= 8% off 60-day high | no pattern | A+ | N/A | below | 3 |
-| 5 | CDNS | 29 MIXED | below 20-day, >= 8% off 60-day high | no pattern | A | FAIR -2% (HIGH) | below | 10 |
-| 6 | APP | 29 MIXED | >= 8% off 60-day high, volume drying up | no pattern | A | DEEP VALUE +49% (LOW) | at the line | 11 |
-| 7 | AEM | 29 MIXED | RSI divergence, >= 8% off 60-day high | no pattern | A | RICH -23% (MED) | below | 14 |
-| 8 | ISRG | 29 MIXED | below 20-day, >= 8% off 60-day high | no pattern | A | DEEP VALUE +55% (MED) | at the line | 18 |
-| 9 | META | 14 EXTENDED | >= 8% off 60-day high, volume drying up, already broke out (-1) | double bottom, broke out | A+ | FAIR -5% (MED) | at the line | 1 |
-| 10 | AVGO | 14 EXTENDED | >= 8% off 60-day high | no pattern | A+ | EXPENSIVE -50% (MED) | below | 6 |
-| 11 | TSM | 14 EXTENDED | >= 8% off 60-day high | no pattern | A+ | EXPENSIVE -32% (MED) | below | 7 |
-| 12 | NEM | 14 EXTENDED | >= 8% off 60-day high | no pattern | A | EXPENSIVE -30% (LOW) | at the line | 12 |
-| 13 | WPM | 14 EXTENDED | >= 8% off 60-day high | no pattern | A | RICH -19% (MED) | approaching | 13 |
-| 14 | WES | 0 EXTENDED | >= 8% off 60-day high, already broke out (-1) | double bottom, broke out | A+ | RICH -10% (HIGH) | below | 5 |
-| 15 | PAC | 0 EXTENDED | volume drying up, already broke out (-1) | double bottom, broke out (older) | A | DEEP VALUE +48% (HIGH) | at the line | 8 |
-| 16 | AM | 0 EXTENDED | — | no pattern | A | EXPENSIVE -33% (MED) | at the line | 17 |
-| 17 | IAG | — | — | — | A+ | EXPENSIVE -38% (LOW) | at the line | 4 |
-| 18 | MSFT | — | — | — | A | FAIR -5% (MED) | approaching | 9 |
+| 1 | MSFT | 57 PULLING BACK | fresh 60-day low, RSI(14) < 40, below 20-day, >= 8% off 60-day high | no pattern | A | FAIR -3% (MED) | at the line | 8 |
+| 2 | WES | 43 PULLING BACK | pattern forming, below 20-day, >= 8% off 60-day high | double bottom, near trigger (+1.2% to 42.54) | A+ | FAIR -8% (HIGH) | below | 2 |
+| 3 | MU | 43 PULLING BACK | RSI divergence, below 20-day, >= 8% off 60-day high | no pattern | A+ | EXPENSIVE -50% (LOW) | below | 4 |
+| 4 | ADI | 43 PULLING BACK | RSI divergence, below 20-day, >= 8% off 60-day high | no pattern | A | EXPENSIVE -27% (MED) | below | 13 |
+| 5 | AFRM | 29 MIXED | below 20-day, >= 8% off 60-day high | no pattern | A+ | N/A | below | 5 |
+| 6 | APP | 29 MIXED | >= 8% off 60-day high, volume drying up | no pattern | A | DEEP VALUE +51% (LOW) | below | 9 |
+| 7 | AEM | 29 MIXED | RSI divergence, >= 8% off 60-day high | no pattern | A | RICH -22% (MED) | at the line | 12 |
+| 8 | ISRG | 29 MIXED | below 20-day, >= 8% off 60-day high | no pattern | A | DEEP VALUE +51% (MED) | at the line | 16 |
+| 9 | META | 14 EXTENDED | >= 8% off 60-day high, volume drying up, already broke out (-1) | double bottom, broke out (older) | A+ | FAIR -5% (MED) | at the line | 1 |
+| 10 | IAG | 14 EXTENDED | >= 8% off 60-day high | no pattern | A+ | EXPENSIVE -39% (LOW) | approaching | 6 |
+| 11 | NEM | 14 EXTENDED | >= 8% off 60-day high | no pattern | A | EXPENSIVE -29% (LOW) | approaching | 10 |
+| 12 | MPWR | 14 EXTENDED | >= 8% off 60-day high | no pattern | A | EXPENSIVE -28% (LOW) | at the line | 11 |
+| 13 | PAC | 0 EXTENDED | volume drying up, already broke out (-1) | double bottom, broke out (older) | A | DEEP VALUE +50% (HIGH) | at the line | 7 |
+| 14 | AM | 0 EXTENDED | — | no pattern | A | EXPENSIVE -31% (MED) | below | 14 |
+| 15 | B | — | — | — | A+ | FAIR -1% (MED) | below | 3 |
+| 16 | CSCO | — | — | — | A | EXPENSIVE -40% (MED) | approaching | 15 |
 
 ## Ranked by business quality (decides the alert slots)
 
 | # | Ticker | Grade | Q | Value | Fair | Analysts | Fwd P/E | Earnings | Disruption | Comp | Sector | Zone | Price | 200-day | Dist | 200d slope | Alert | Why |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | META | A+ | 8/8 | FAIR -5% (MED) | 595.17 | +36% | 18.7 | Jan 27 pm? (55d) | DISRUPTOR (quant INNOVATING) [research: disruptor] | 75 | Communication Services | at the line | 630.0206 | 627.34 | +0.4% | FALLING | touch | rev growth 26%, net margin 32%, op margin 33%, gross margin 81%, ROE 32%, FCF positive, value: its multiples disagree with each other, disruption: revenue +20%/yr over 3 yrs; analysts see revenue +28% next year; research 2026-10-22: AI glasses are a new device category Meta dominates (~76% of 2025 smart-glasses shipments per IDC); the core ad business is growing (+26%), and the open question is the return on its capex. |
-| 2 | MU | A+ | 8/8 | EXPENSIVE -50% (LOW) | 372.66 | +101% | 4.2 | **Dec 17 pm (14d)** | DISRUPTOR [research: innovating] | 100 | Technology | at the line | 763.335 | 782.06 | -2.4% | rising | reclaim | rev growth 379%, net margin 64%, op margin 75%, gross margin 81%, ROE 88%, FCF positive, value: PEAK-CYCLE margins (82% vs 49% normal): earnings multiples ignored, value: far from its own history: the market has re-rated it, find out why, value: analysts disagree, disruption: revenue +37%/yr over 5 yrs; analysts see revenue +108% next year; research 2026-10-12: HBM/server memory for AI lifted Micron to ~23% of DRAM revenue (TrendForce Q2 2026), near SK hynix; the gain is from the AI shift, not a new market it created. |
-| 3 | AFRM | A+ | 8/8 | N/A | — | — | 30.7 | Feb 4 pm? (63d) | DISRUPTOR [research: innovating] | 81 | Financial Services | below | 64.0 | 66.68 | -4.0% | rising | reclaim | rev growth 35%, net margin 45%, op margin 20%, gross margin 68%, ROE 45%, FCF positive, value: not enough history for this industry's multiples, disruption: revenue +35%/yr over 3 yrs; analysts see revenue +42% next year; research 2026-10-14: BNPL keeps taking share of card spend (Amazon renewal, JPMorgan merchant tie-up); not obsolescence, but Klarna competition is real (Walmart switched to Klarna) and funding debt is rising. |
-| 4 | IAG (new) | A+ | 8/8 | EXPENSIVE -38% (LOW) | 10.87 | +32% | 8.2 | Feb 16 pm? (75d) | STABLE [research: neutral] | 73 | Basic Materials | at the line | 18.065 | 18.01 | +0.3% | FALLING | touch | rev growth 21%, net margin 33%, op margin 49%, gross margin 52%, ROE 32%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (63% vs 31% normal): earnings multiples ignored, value: analysts disagree, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-06: Gold producer: revenue follows the gold price; Cote Gold ramp (conveyor and second cone crusher fixed, near full capacity in June) and FY guide 720-820koz on track. No technology obsolescence angle. |
-| 5 | WES | A+ | 8/8 | RICH -10% (HIGH) | 38.27 | +17% | 11.0 | Feb 17 pm? (76d) | STABLE [research: neutral] | 74 | Energy | below | 42.405 | 44.16 | -4.0% | FALLING | reclaim | rev growth 25%, net margin 28%, op margin 37%, gross margin 73%, ROE 34%, FCF positive, consistency unverified, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-05: Permian midstream, 2026 EBITDA guide raised to $2.75-2.95B (Brazos Delaware deal, produced-water growth). Volume follows oil and gas activity; no disruption visible. |
-| 6 | AVGO | A+ | 8/8 | EXPENSIVE -50% (MED) | 169.91 | +54% | 18.1 | **Dec 9 pm (6d)** | DISRUPTOR [research: disruptor] | 94 | Technology | below | 342.61 | 367.24 | -6.7% | FALLING | reclaim | rev growth 86%, net margin 43%, op margin 49%, gross margin 69%, ROE 44%, FCF positive, value: analysts disagree, disruption: revenue +22%/yr over 5 yrs; analysts see revenue +66% next year; research 2026-10-05: Custom AI XPUs (Google TPU, Meta, OpenAI, Anthropic) are a new market: Q3 AI semi revenue $16.7B, +221% YoY, FY26 AI target ~$58B. |
-| 7 | TSM | A+ | 8/8 | EXPENSIVE -32% (MED) | 254.12 | +50% | 16.6 | Jan 14 pm? (42d) | DISRUPTOR [research: innovating] | 93 | Technology | below | 376.13 | 403.48 | -6.8% | rising | reclaim | rev growth 51%, net margin 50%, op margin 58%, gross margin 66%, ROE 42%, FCF positive, consistency unverified, value: analysts disagree, disruption: revenue +23%/yr over 5 yrs; analysts see revenue +44% next year; research 2026-10-16: Leading-edge foundry that makes most AI accelerators; extends current EUV through several nodes instead of buying High-NA early. No technology named that makes its business obsolete; the main risks are geopolitical and customer concentration, not disruption. |
-| 8 | PAC | A | 7/8 | DEEP VALUE +48% (HIGH) | 340.92 | +20% | — | Feb 22 pm? (81d) | DISRUPTOR [research: neutral] | 65 | Industrials | at the line | 230.15 | 231.49 | -0.6% | FALLING | reclaim | rev growth 22%, net margin 24%, op margin 43%, gross margin 55%, ROE 27%, FCF positive, consistency unverified, value: analysts agree, disruption: revenue +22%/yr over 5 yrs; analysts see revenue +30% next year; research 2026-10-21: Mexican airport operator (12 airports + Jamaica); September traffic -6.7% YoY on airline seat cuts and Hurricane Polo, Q2 network traffic -5.6%. A cyclical/demand dip, not a technology threat; terminal expansion and tariff increases planned. |
-| 9 | MSFT (new) | A | 7/8 | FAIR -5% (MED) | 444.15 | +34% | 23.6 | Jan 27 pm? (55d) | INNOVATING (quant STABLE) [research: innovating] | 78 | Technology | approaching | 467.62 | 446.55 | +4.7% | rising | touch | rev growth 19%, net margin 39%, op margin 47%, gross margin 68%, ROE 34%, FCF positive, value: its multiples disagree with each other, disruption: revenue +16%/yr over 3 yrs; research 2026-11-17: AI is a demand driver, not a substitute: Azure +43% in FY26 Q4 and past $100B/yr, M365 Copilot at 30M paid seats; the risk is value shifting from per-seat Copilot to consumption and rival agent tools (Salesforce Agentforce, ServiceNow), plus margin pressure from >$50B capex. |
-| 10 | CDNS | A | 7/8 | FAIR -2% (HIGH) | 300.36 | +37% | 31.2 | Feb 16 pm? (75d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 63 | Technology | below | 307.59 | 329.07 | -6.5% | rising | reclaim | rev growth 22%, net margin 21%, op margin 30%, gross margin 86%, ROE 23%, FCF positive, consistency unverified, disruption: revenue +14%/yr over 3 yrs; analysts see revenue +21% next year; research 2026-10-13: EDA leader gaining from AI chip design demand (Q2 revenue +24% to $1.58B, FY26 growth guide raised to 19%); AI-driven design tools extend the moat rather than replace it. No sign AI startups or in-house tools are taking share. |
-| 11 | APP | A | 7/8 | DEEP VALUE +49% (LOW) | 596.68 | +19% | 20.1 | Feb 10 pm? (69d) | DISRUPTOR [research: innovating] | 100 | Communication Services | at the line | 399.88 | 403.86 | -1.0% | FALLING | reclaim | rev growth 55%, net margin 66%, op margin 78%, gross margin 89%, ROE 210%, FCF positive, revenue fell YoY in a recent quarter, value: business changed (margin 82% vs 40% 10-yr median): its own history is a weak yardstick, value: its multiples disagree with each other, value: analysts agree, disruption: revenue +25%/yr over 3 yrs; analysts see revenue +52% next year; research 2026-11-06: Axon AI ad engine gains share in mobile game ads and is expanding into e-commerce advertisers (self-serve, Shopify integration; e-commerce est. ~38% of spend in Q3); Q3 2026 revenue +55%. Competes with Meta, Google, Unity Vector; no sign of losing share. |
-| 12 | NEM | A | 7/8 | EXPENSIVE -30% (LOW) | 80.1 | +23% | 10.2 | Feb 18 pm? (77d) | STABLE [research: neutral] | 72 | Basic Materials | at the line | 111.11 | 111.31 | -0.2% | FALLING | reclaim | rev growth 15%, net margin 37%, op margin 56%, gross margin 60%, ROE 27%, FCF positive, value: PEAK-CYCLE margins (64% vs 33% normal): earnings multiples ignored, value: analysts disagree, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-12: Largest gold producer; results follow the gold price, no technology shift threatens or expands its market. |
-| 13 | WPM | A | 7/8 | RICH -19% (MED) | 112.77 | +15% | 28.3 | Mar 11 pm? (98d) | STABLE [research: neutral] | 78 | Basic Materials | approaching | 137.165 | 132.24 | +3.7% | FALLING | touch | rev growth 62%, net margin 60%, op margin 72%, gross margin 75%, ROE 23%, consistency unverified, value: its multiples disagree with each other, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-20: Precious-metals streamer; record Q2 2026 revenue $929M on higher prices and the Antamina silver stream. Revenue follows gold/silver, no obsolescence threat. |
-| 14 | AEM | A | 7/8 | RICH -23% (MED) | 140.11 | +16% | 15.4 | Feb 12? (71d) | STABLE [research: neutral] | 74 | Basic Materials | below | 178.95 | 185.67 | -3.6% | FALLING | - | rev growth 17%, net margin 40%, op margin 59%, gross margin 63%, ROE 23%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (72% vs 46% normal): earnings multiples ignored, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-07: Senior gold miner; 2026 guide 3.3-3.5Moz at AISC $1,400-1,550 held, capex raised for Hope Bay; no technology substitute for mined gold, results track the gold price. |
-| 15 | KEYS | A | 7/8 | RICH -19% (MED) | 246.12 | +39% | 19.2 | Feb 22 pm? (81d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 60 | Technology | below | 306.085 | 323.74 | -5.5% | rising | reclaim | rev growth 37%, net margin 19%, op margin 20%, gross margin 65%, ROE 21%, FCF positive, value: analysts disagree, disruption: analysts see revenue +20% next year; R&D 18% of revenue; research 2026-10-23: AI data-center build-out made wireline test overtake wireless; FQ3 revenue +36%, orders +56%, FY26 growth raised to high-20s%; 6G/AI-RAN/NTN validation is an early new market. |
-| 16 | ADI | A | 7/8 | EXPENSIVE -28% (MED) | 255.75 | +27% | 20.4 | Feb 18? (77d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 75 | Technology | below | 364.845 | 378.78 | -3.7% | rising | - | rev growth 42%, net margin 33%, op margin 39%, gross margin 67%, ROE 15%, FCF positive, value: analysts disagree, disruption: revenue +16%/yr over 5 yrs; analysts see revenue +24% next year; research 2026-11-05: Analog/mixed-signal leader gaining from AI data-center power and the industrial upcycle (revenue +40% YoY last quarter); no technology is making its core analog business obsolete. |
-| 17 | AM | A | 7/8 | EXPENSIVE -33% (MED) | 14.47 | +13% | — | Feb 10 pm? (69d) | STABLE [research: neutral] | 72 | Energy | at the line | 21.385 | 21.71 | -1.5% | rising | reclaim | rev growth 12%, net margin 35%, op margin 55%, gross margin 61%, ROE 32%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (102% vs 47% normal): earnings multiples ignored, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-30: Gas gathering/water midstream tied to one customer (Antero Resources); no technology is making it obsolete, and it creates no new market. Q3 2026 EPS $0.28 vs $0.35 est, curtailments ~10 Bcf with 15-20 Bcf expected in Q4. |
-| 18 | ISRG | A | 7/8 | DEEP VALUE +55% (MED) | 644.18 | +19% | 33.8 | Jan 22? (50d) | AT RISK [research: innovating] | 62 | Healthcare | at the line | 417.83 | 425.4 | -1.8% | FALLING | - | **VALUE TRAP?**, rev growth 22%, net margin 29%, op margin 32%, gross margin 67%, ROE 18%, FCF positive, value: far from its own history: the market has re-rated it, find out why, value: analysts agree, disruption: revenue +17%/yr over 3 yrs; market fear: price 35% below what its own 10-yr multiples imply, with normal margins; research 2026-10-23: da Vinci 5 (force feedback, efficiency) drives a replacement cycle; 2026 procedure growth guided 13.5-15.5%; no technology making robotic surgery obsolete, rivals (Medtronic Hugo, J&J Ottava) still small. |
+| 1 | META | A+ | 8/8 | FAIR -5% (MED) | 596.04 | +35% | 18.2 | Jan 27 pm? (54d) | DISRUPTOR (quant INNOVATING) [research: disruptor] | 75 | Communication Services | at the line | 623.455 | 627.26 | -0.6% | FALLING | reclaim | rev growth 26%, net margin 32%, op margin 33%, gross margin 81%, ROE 32%, FCF positive, value: its multiples disagree with each other, disruption: revenue +20%/yr over 3 yrs; analysts see revenue +28% next year; research 2026-10-22: AI glasses are a new device category Meta dominates (~76% of 2025 smart-glasses shipments per IDC); the core ad business is growing (+26%), and the open question is the return on its capex. |
+| 2 | WES | A+ | 8/8 | FAIR -8% (HIGH) | 38.27 | +20% | 10.7 | Feb 17 pm? (75d) | STABLE [research: neutral] | 74 | Energy | below | 42.05 | 44.15 | -4.8% | FALLING | reclaim | rev growth 25%, net margin 28%, op margin 37%, gross margin 73%, ROE 34%, FCF positive, consistency unverified, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-05: Permian midstream, 2026 EBITDA guide raised to $2.75-2.95B (Brazos Delaware deal, produced-water growth). Volume follows oil and gas activity; no disruption visible. |
+| 3 | B (new) | A+ | 8/8 | FAIR -1% (MED) | 37.74 | +28% | 8.9 | Feb 4 am? (62d) | STABLE [research: neutral] | 69 | Industrials | below | 37.93 | 40.82 | -7.1% | FALLING | reclaim | rev growth 22%, net margin 28%, op margin 52%, gross margin 56%, ROE 25%, FCF positive, consistency unverified, value: its multiples disagree with each other, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-05: Gold miner; revenue follows gold (~$4,300/oz vs $4,500 company assumption). No technology obsolescence; North American IPO delayed to 2027. |
+| 4 | MU | A+ | 8/8 | EXPENSIVE -50% (LOW) | 354.45 | +112% | 4.4 | **Dec 17 pm (13d)** | DISRUPTOR [research: innovating] | 100 | Technology | below | 730.4978 | 783.76 | -6.8% | rising | reclaim | rev growth 379%, net margin 64%, op margin 75%, gross margin 81%, ROE 88%, FCF positive, value: PEAK-CYCLE margins (82% vs 49% normal): earnings multiples ignored, value: far from its own history: the market has re-rated it, find out why, value: analysts disagree, disruption: revenue +37%/yr over 5 yrs; analysts see revenue +108% next year; research 2026-10-12: HBM/server memory for AI lifted Micron to ~23% of DRAM revenue (TrendForce Q2 2026), near SK hynix; the gain is from the AI shift, not a new market it created. |
+| 5 | AFRM | A+ | 8/8 | N/A | — | — | 29.4 | Feb 4 pm? (62d) | DISRUPTOR [research: innovating] | 81 | Financial Services | below | 62.35 | 66.74 | -6.6% | rising | reclaim | rev growth 35%, net margin 45%, op margin 20%, gross margin 68%, ROE 45%, FCF positive, value: not enough history for this industry's multiples, disruption: revenue +35%/yr over 3 yrs; analysts see revenue +42% next year; research 2026-10-14: BNPL keeps taking share of card spend (Amazon renewal, JPMorgan merchant tie-up); not obsolescence, but Klarna competition is real (Walmart switched to Klarna) and funding debt is rising. |
+| 6 | IAG | A+ | 8/8 | EXPENSIVE -39% (LOW) | 11.09 | +26% | 8.3 | Feb 16 pm? (74d) | STABLE [research: neutral] | 73 | Basic Materials | approaching | 18.48 | 17.99 | +2.7% | FALLING | touch | rev growth 21%, net margin 33%, op margin 49%, gross margin 52%, ROE 32%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (63% vs 31% normal): earnings multiples ignored, value: analysts disagree, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-06: Gold producer: revenue follows the gold price; Cote Gold ramp (conveyor and second cone crusher fixed, near full capacity in June) and FY guide 720-820koz on track. No technology obsolescence angle. |
+| 7 | PAC | A | 7/8 | DEEP VALUE +50% (HIGH) | 346.59 | +19% | — | Feb 22 pm? (80d) | DISRUPTOR [research: neutral] | 65 | Industrials | at the line | 230.555 | 231.19 | -0.3% | FALLING | reclaim | rev growth 22%, net margin 24%, op margin 43%, gross margin 55%, ROE 27%, FCF positive, consistency unverified, value: analysts agree, disruption: revenue +22%/yr over 5 yrs; analysts see revenue +30% next year; research 2026-10-21: Mexican airport operator (12 airports + Jamaica); September traffic -6.7% YoY on airline seat cuts and Hurricane Polo, Q2 network traffic -5.6%. A cyclical/demand dip, not a technology threat; terminal expansion and tariff increases planned. |
+| 8 | MSFT | A | 7/8 | FAIR -3% (MED) | 444.18 | +38% | 23.3 | Jan 27 pm? (54d) | INNOVATING (quant STABLE) [research: innovating] | 78 | Technology | at the line | 446.75 | 446.88 | -0.0% | rising | reclaim | rev growth 19%, net margin 39%, op margin 47%, gross margin 68%, ROE 34%, FCF positive, value: its multiples disagree with each other, disruption: revenue +16%/yr over 3 yrs; research 2026-11-17: AI is a demand driver, not a substitute: Azure +43% in FY26 Q4 and past $100B/yr, M365 Copilot at 30M paid seats; the risk is value shifting from per-seat Copilot to consumption and rival agent tools (Salesforce Agentforce, ServiceNow), plus margin pressure from >$50B capex. |
+| 9 | APP | A | 7/8 | DEEP VALUE +51% (LOW) | 581.72 | +23% | 19.1 | Feb 10 pm? (68d) | DISRUPTOR [research: innovating] | 100 | Communication Services | below | 386.2532 | 403.84 | -4.4% | FALLING | reclaim | rev growth 55%, net margin 66%, op margin 78%, gross margin 89%, ROE 210%, FCF positive, revenue fell YoY in a recent quarter, value: business changed (margin 82% vs 40% 10-yr median): its own history is a weak yardstick, value: its multiples disagree with each other, value: far from its own history: the market has re-rated it, find out why, value: analysts agree, disruption: revenue +25%/yr over 3 yrs; analysts see revenue +52% next year; research 2026-11-06: Axon AI ad engine gains share in mobile game ads and is expanding into e-commerce advertisers (self-serve, Shopify integration; e-commerce est. ~38% of spend in Q3); Q3 2026 revenue +55%. Competes with Meta, Google, Unity Vector; no sign of losing share. |
+| 10 | NEM | A | 7/8 | EXPENSIVE -29% (LOW) | 80.1 | +25% | 10.5 | Feb 18 pm? (76d) | STABLE [research: neutral] | 72 | Basic Materials | approaching | 114.12 | 111.24 | +2.6% | FALLING | touch | rev growth 15%, net margin 37%, op margin 56%, gross margin 60%, ROE 27%, FCF positive, value: PEAK-CYCLE margins (64% vs 33% normal): earnings multiples ignored, value: analysts disagree, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-12: Largest gold producer; results follow the gold price, no technology shift threatens or expands its market. |
+| 11 | MPWR (new) | A | 7/8 | EXPENSIVE -28% (LOW) | 963.36 | +35% | 31.1 | Feb 4 pm? (62d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 67 | Technology | at the line | 1344.3775 | 1337.1 | +0.5% | rising | touch | rev growth 63%, net margin 24%, op margin 29%, gross margin 55%, ROE 24%, FCF positive, value: its multiples disagree with each other, value: analysts disagree, disruption: revenue +27%/yr over 5 yrs; analysts see revenue +56% next year; research 2026-10-12: Power-management chips riding the AI data-center buildout: Q2 revenue +47.6% YoY to a record $981M, Enterprise Data growth floor raised to 130% for 2026. |
+| 12 | AEM | A | 7/8 | RICH -22% (MED) | 140.27 | +17% | 15.7 | Feb 11 pm? (69d) | STABLE [research: neutral] | 74 | Basic Materials | at the line | 182.6504 | 185.46 | -1.5% | FALLING | reclaim | rev growth 17%, net margin 40%, op margin 59%, gross margin 63%, ROE 23%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (72% vs 46% normal): earnings multiples ignored, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-07: Senior gold miner; 2026 guide 3.3-3.5Moz at AISC $1,400-1,550 held, capex raised for Hope Bay; no technology substitute for mined gold, results track the gold price. |
+| 13 | ADI | A | 7/8 | EXPENSIVE -27% (MED) | 255.65 | +28% | 21.3 | Feb 17 am? (75d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 75 | Technology | below | 351.905 | 378.88 | -7.1% | rising | reclaim | rev growth 42%, net margin 33%, op margin 39%, gross margin 67%, ROE 15%, FCF positive, value: analysts disagree, disruption: revenue +16%/yr over 5 yrs; analysts see revenue +24% next year; research 2026-11-05: Analog/mixed-signal leader gaining from AI data-center power and the industrial upcycle (revenue +40% YoY last quarter); no technology is making its core analog business obsolete. |
+| 14 | AM | A | 7/8 | EXPENSIVE -31% (MED) | 14.47 | +17% | — | Feb 10 pm? (68d) | STABLE [research: neutral] | 72 | Energy | below | 21.025 | 21.71 | -3.1% | rising | reclaim | rev growth 12%, net margin 35%, op margin 55%, gross margin 61%, ROE 32%, FCF positive, consistency unverified, value: PEAK-CYCLE margins (102% vs 47% normal): earnings multiples ignored, disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-30: Gas gathering/water midstream tied to one customer (Antero Resources); no technology is making it obsolete, and it creates no new market. Q3 2026 EPS $0.28 vs $0.35 est, curtailments ~10 Bcf with 15-20 Bcf expected in Q4. |
+| 15 | CSCO (new) | A | 7/8 | EXPENSIVE -40% (MED) | 64.34 | +25% | 19.8 | Feb 10 pm (68d) | DISRUPTOR (quant INNOVATING) [research: innovating] | 59 | Technology | approaching | 108.43 | 103.4 | +4.9% | rising | touch | rev growth 24%, net margin 20%, op margin 25%, gross margin 65%, ROE 27%, FCF positive, value: analysts disagree, disruption: analysts see revenue +19% next year; R&D 15% of revenue; research 2026-10-30: AI networking shift is lifting it: FY2026 hyperscaler AI infrastructure orders $9.3B (~4.5x FY25), ~$4B AI revenue, guiding ~$7.5B in FY2027; FY26 revenue $63.3B +12%. |
+| 16 | ISRG | A | 7/8 | DEEP VALUE +51% (MED) | 643.97 | +16% | 33.7 | Jan 22? (49d) | AT RISK [research: innovating] | 62 | Healthcare | at the line | 419.845 | 424.99 | -1.2% | FALLING | - | **VALUE TRAP?**, rev growth 22%, net margin 29%, op margin 32%, gross margin 67%, ROE 18%, FCF positive, value: far from its own history: the market has re-rated it, find out why, value: analysts agree, disruption: revenue +17%/yr over 3 yrs; market fear: price 34% below what its own 10-yr multiples imply, with normal margins; research 2026-10-23: da Vinci 5 (force feedback, efficiency) drives a replacement cycle; 2026 procedure growth guided 13.5-15.5%; no technology making robotic surgery obsolete, rivals (Medtronic Hugo, J&J Ottava) still small. |
 
-Robinhood alerts: 6 created, 6 removed, 9 kept (touch = price drops through the 200-day; reclaim = price gets back above it). Max 15, at most 3 per industry group; '-' = qualifies but no slot.
+Robinhood alerts: 0 created, 0 removed, 15 kept (touch = price drops through the 200-day; reclaim = price gets back above it). Max 15, at most 3 per industry group; '-' = qualifies but no slot.
 
 A FALLING 200-day means the long-term trend itself is rolling over: a touch there is weaker evidence than a touch of a rising line. Every name still needs the news/thesis check before a buy; '—' in Value = not valued yet (next morning's report run values it). Fwd P/E = price over next year's consensus earnings (display only).
 
@@ -62,67 +58,60 @@ _Valuation grade: DEEP VALUE >= +25% below fair | UNDERVALUED +10 to +25% | FAIR
 
 _Disruption grade: is a changing trend or new technology making this business obsolete (AT RISK / BEING DISRUPTED), or is its innovation creating a new, untapped market (DISRUPTOR / INNOVATING)? The research note (dated, sourced) is the main judgment; the quant layer is an early warning. Quant layer: 10 years of revenue, gross margin and R&D plus analysts' next-year revenue (shrinking or fading revenue and eroding gross margin = threat; fast or accelerating growth, expanding margin and heavy R&D = innovator), plus MARKET FEAR when a stock with normal margins trades >= 40% below its own historical multiples. Cyclicals use 5-yr trends at LOW confidence; banks, insurers and REITs are judged on revenue only. A dated research note (competitors, emerging tech, new markets, with sources) moves the label one step. VALUE TRAP = cheap vs history but AT RISK or BEING DISRUPTED._
 
-## Fired since last run (2026-12-02T20:26Z)
+### Fired since last run (managed 200-day alerts)
 
-| Ticker | Alert | Time (UTC) | Price | What happened next |
-|---|---|---|---|---|
-| CSCO | reclaim (back above the 200-day) | 12-03 12:00 | 103.75 | Left the band (>5% above the line); alert removed |
-| AFRM | touch (dropped below the 200-day) | 12-03 12:00 | 65.23 | Now 4.0% under the line; swapped to a reclaim alert |
-| NEM | reclaim (back above the 200-day) | 12-03 12:00 | 111.64 | Slipped back to -0.2%; reclaim alert kept |
-| PAC | touch | 12-03 14:36 | 230.03 | Now -0.6%; swapped to a reclaim alert |
-| APP | touch | 12-03 15:01 | 403.67 | Now -1.0% (-5.3% today); swapped to a reclaim alert |
-| META | touch | 12-03 15:02 | 627.15 | Back to +0.4% above the line; touch alert kept (still enabled) |
+- META touch (price below 200-day) at $624.00, 12-04 12:00Z (pre-market). Now $623 on the line (-0.6%); alert swapped to reclaim.
+- IAG touch at $17.34, 12-04 12:42Z (pre-market). Recovered to $18.46 (+2.7% above); touch alert stays armed.
+- NEM reclaim at $111.94, 12-04 13:31Z. Now $114.07 (+2.5% above); alert swapped to touch.
+- APP reclaim at $404.32, 12-04 13:34Z, then gave it back: $386.38 now (-4.4% under); reclaim alert stays.
+- PAC reclaim at $231.26, 12-04 15:06Z. Now $230.56, back under by 0.3%; reclaim alert stays.
+- MSFT touch at $446.98, 12-04 20:23Z (-4.4% today). Sitting on the line at $446.69; alert swapped to reclaim.
 
-The 12:00Z prints are pre-market. WPM crossed back above its line without a log event (+3.7% today) and was swapped to a touch alert.
+### Left the list
 
-## Left the list
+- AVGO, TSM, KEYS: no longer in the scan after today's semis selloff (QQQ -2.9%); most likely now below the -8% band.
+- CDNS: no longer in the scan after a 5.1% drop to $290.70 (most likely below the -8% band). Joint holding; its price-target alert stays.
+- WPM: left the scan (no longer passes the screen today).
 
-- CSCO: out of band (more than 5% above its 200-day after the reclaim).
-- MPWR: out of band (+5.7% today to ~$1,450, now above the band). You sold the joint MPWR shares (8 sh, 12-02 and 12-03, +$939 total).
+### News check, new names
 
-AEM stays on the list (#14) but lost its alert slot: three gold names (IAG, NEM, WPM) now rank ahead of it and the cap is 3 per industry group.
+- **B** (Barrick) intact: Q3 (11-09) adj EPS 0.82 vs 0.85 est, revenue +22% y/y, full-year gold and copper guidance held; $0.175 dividend pays 12-15. Today +2.3% with gold. 12 buy / 4 hold / 1 sell, mean target $50.31. [Q3 results](https://www.morningstar.com/news/globe-newswire/9873161/barrick-reports-third-quarter-2026-results), [Webull](https://www.webull.com/news/15894064726131712)
+- **MPWR** intact: no company news found for today; -7.6% with the semis selloff, now 0.7% above a rising 200-day. Q3 revenue +63% y/y, Q4 guide above consensus; fwd P/E ~31 is the risk. Joint sold its last 4 shares 12-03 at a gain.
+- **CSCO** intact: nothing new since FQ1 (11-12): EPS 1.40 beat, FY27 guide raised; 21 buy / 9 hold, mean target $130.33. 4.9% above a rising 200-day. [Barchart](https://www.barchart.com/story/news/37056300/cisco-systems-earnings-preview-what-to-expect)
 
-## News check, new names
-
-- **MSFT** (A, #9, +4.7% above a rising 200-day, RSI14 ~32): **intact**. The 2026 slide (its worst quarter since 2008 in Q1) is AI-capex and Gemini-competition worry plus EU scrutiny of Azure, not a broken business: FQ1 FY27 (10-28) EPS 4.89 vs 4.72 est on revenue $92.3B (+19%). Next report 2027-01-27 (unverified). Sources: [Yahoo Finance](https://finance.yahoo.com/markets/stocks/articles/microsoft-just-had-worst-quarter-113000733.html), [Blockonomi](https://blockonomi.com/microsoft-shares-drop-as-aws-rivalry-and-eu-rules-put-azure-under-pressure/).
-- **IAG** (A+, #4, at a falling 200-day): **intact**. Q3 beat (EPS 0.42 vs 0.39), on track for 2026 production guidance; buyback runs to 12-11; royalty buy-back closes this month. Moves with gold. Sources: [Finviz, Q3 2026 results](https://finviz.com/news/417968/iamgold-reports-third-quarter-2026-results), [Nasdaq, Q3 call](https://nasdaq.com/articles/iamgold-q3-earnings-call-highlights).
-
-## Disruption research
-
-- **AAPL** (joint accumulation list): **neutral**. The AI-device threat (Meta's assistant and glasses, an OpenAI device in 2H26, Eddy Cue's "AI wearables could replace the iPhone in ~10 years") is a risk with no measured iPhone share loss yet; early AI gadgets flopped. Sources: [Morningstar/MarketWatch](https://www.morningstar.com/news/marketwatch/20261001168/mark-zuckerberg-is-coming-for-apples-empire), [MacRumors](https://www.macrumors.com/2025/05/07/eddy-cue-ai-replace-iphone-10-years).
-
-## Re-buy / dip watch
+Disruption research: no note due (every listed and joint name has one under 90 days old).
 
 ## Re-buy watch (names you sold or want to buy on a turn; buy signals)
 
 | Ticker | Stage | Was | Price | Sold at | Signals | Wash-sale clear |
 |---|---|---|---|---|---|---|
-| COHR | **EARLY** | EARLY | 271.555 | — | above 50-day (+10.1%), below 200-day (-8.5%), MACD above signal, 50-day falling, RSI14 59 | 2026-12-24 (open: buying now defers the loss) |
+| COHR | **EARLY** | EARLY | 246.21 | dip watch | above 50-day (+0.0%), below 200-day (-17.1%), MACD above signal, 50-day falling, RSI14 60 | 2026-12-24 (open: buying now defers the loss) |
 
 Ladder: WAIT → TURNING (daily MACD crossed above signal, still under the 50-day) → EARLY (back above the 50-day) → BUY (above the 50- and 200-day). A signal is a technical trigger only: it still needs the news/thesis check before a buy.
 
+COHR fell 8.8% today and sits just 0.1% above its falling 50-day: one more down day puts it back to TURNING/WAIT.
 
-COHR +4.2% today, still EARLY (no stage change). Wash-sale window open to 2026-12-24 (COHR sold at a loss 11-23).
-
-## Joint price targets (2026-12-03T20:40Z)
+## Joint price targets (2026-12-04T20:29Z)
 
 | Symbol | Price | 1. Fundamental | 2. Robinhood | 3. Analysts | **Final** | Upside | Agreement | Alert |
 |---|---|---|---|---|---|---|---|---|
-| NOW | $87.19 | — | $158.12 | $190.00 | **$174.06** | +99.6% | MED | set |
-| CDNS | $307.47 | $594.71 | $415.70 | — | **$505.21** | +64.3% | LOW | set |
-| NVDA | $149.50 | $223.07 | $239.63 | $200.00 | **$223.07** | +49.2% | MED | set |
-| AMZN | $258.54 | $443.66 | $327.94 | $350.00 | **$350.00** | +35.4% | MED | set |
-| META | $630.04 | $985.08 | $844.19 | $840.00 | **$844.19** | +34.0% | MED | set |
-| ANET | $203.01 | $257.96 | $249.25 | — | **$253.60** | +24.9% | HIGH | set |
-| RBRK | $119.59 | — | $124.46 | $120.00 | **$122.23** | +2.2% | MED | reached |
+| NOW | $84.60 | — | $157.40 | $190.00 | **$173.70** | +105.3% | MED | set |
+| CDNS | $290.70 | $594.78 | $415.70 | — | **$505.24** | +73.8% | LOW | set |
+| AMZN | $253.00 | $443.68 | $327.94 | $350.00 | **$350.00** | +38.3% | MED | set |
+| META | $623.11 | $984.86 | $844.19 | $840.00 | **$844.19** | +35.5% | MED | set |
+| AMD | $448.70 | $591.69 | $648.52 | $605.00 | **$605.00** | +34.8% | HIGH | set |
+| ANET | $193.74 | $257.96 | $249.25 | — | **$253.60** | +30.9% | HIGH | set |
+| RBRK | $121.11 | — | $124.46 | $120.00 | **$122.23** | +0.9% | MED | reached |
 
 _Final = median of the three methods (average of two; one alone is LOW). Fundamental = next fiscal year's consensus estimates x the stock's 5-year median multiples, by industry. Robinhood = mean analyst target in the app. Analysts = median of dated targets from named major-firm analysts in the last 120 days. Agreement = spread between methods (HIGH <= 15%, MED <= 35%). A target is an estimate, not a sell signal: AT/ABOVE TARGET means re-check the thesis, not sell._
 
-Target alerts removed for ANT, MPWR and NFLX: you sold all three (ANT 65 sh 12-03 +$840, MPWR 8 sh +$939, NFLX 75 sh +$104). No target moved more than 3%; none fired. RBRK (+17% today to ~$119.6) is 2% under its $122 target, which was already reached on 10-16, so no alert is re-armed until the target rises past ~$124.
+New: AMD (bought 5 sh today) gets a $605 target alert (fundamental $592, Robinhood $649, analysts $605: HIGH agreement). NVDA alert deleted (position sold 12-04). RBRK target $122.23 was already reached on 10-16 ($120.08); not re-armed (+1.8%, under the 3% rule).
 
 ## Wash-sale watch (joint account)
 
-39 name(s) locked, $37,080 of losses. Buying one before its date defers that loss into the new shares (an IRA buy loses it for good).
+**Date pushed out by a new loss sale:** ANT -> 2027-01-04, CDNS -> 2027-01-04, NVDA -> 2027-01-04
+
+39 name(s) locked, $37,553 of losses. Buying one before its date defers that loss into the new shares (an IRA buy loses it for good).
 
 | Safe to buy after | Name | Loss | Sales |
 |---|---|---|---|
@@ -141,14 +130,12 @@ Target alerts removed for ANT, MPWR and NFLX: you sold all three (ANT 65 sh 12-0
 | 2026-12-20 | AAOX | $3,339 | 3 |
 | 2026-12-20 | CBRS | $236 | 1 |
 | 2026-12-21 | BE | $522 | 1 |
-| 2026-12-21 | CDNS | $471 | 1 |
 | 2026-12-21 | COHX | $1,451 | 1 |
 | 2026-12-21 | META | $3,850 | 5 |
 | 2026-12-21 | NEBX | $103 | 1 |
 | 2026-12-21 | NOW | $639 | 2 |
 | 2026-12-21 | QQQI | $2,807 | 4 |
 | 2026-12-24 | COHR | $313 | 1 |
-| 2026-12-24 | NVDA | $68 | 1 |
 | 2026-12-24 | SOXX | $2 | 1 |
 | 2026-12-25 | CRDO | $1,159 | 2 |
 | 2026-12-25 | CRWD | $99 | 1 |
@@ -162,36 +149,31 @@ Target alerts removed for ANT, MPWR and NFLX: you sold all three (ANT 65 sh 12-0
 | 2026-12-26 | NVDL | $4,632 | 4 |
 | 2026-12-26 | RBRK | $738 | 1 |
 | 2026-12-26 | SOXL | $5,959 | 8 |
-| 2026-12-28 | ANT | $274 | 1 |
 | 2026-12-28 | KTOS | $6 | 1 |
 | 2027-01-01 | MRVL | $16 | 2 |
+| 2027-01-04 | ANT | $531 | 2 |
+| 2027-01-04 | CDNS | $678 | 2 |
+| 2027-01-04 | NVDA | $77 | 2 |
 
-**You bought inside the window (that part of the loss is deferred):** AAOX 3525 sh 2026-11-06, ANT 30 sh 2026-12-01, APLD 300 sh 2026-12-01, AUR 300 sh 2026-10-16, BE 80 sh 2026-11-30, CDNS 43 sh 2026-12-01, COHX 1612 sh 2026-12-01, GOOGL 30.2054 sh 2026-10-28, IREN 160 sh 2026-11-30, META 124 sh 2026-11-23, MRVL 36 sh 2026-12-01, MU 20 sh 2026-11-30, MUU 650 sh 2026-12-01, NBIS 91 sh 2026-11-30, NEBX 600 sh 2026-11-23, NOW 75 sh 2026-12-03, NVDA 40 sh 2026-11-25, NVDL 897 sh 2026-11-25, OKLO 230 sh 2026-10-26, RBRK 120 sh 2026-12-01, SOXL 711 sh 2026-11-25, SOXX 55 sh 2026-11-25, SPCX 210 sh 2026-11-30
+**You bought inside the window (that part of the loss is deferred):** AAOX 3525 sh 2026-11-06, ANT 70 sh 2026-12-04, APLD 300 sh 2026-12-01, AUR 300 sh 2026-10-16, BE 80 sh 2026-11-30, CDNS 68 sh 2026-12-04, COHX 1612 sh 2026-12-01, GOOGL 30.2054 sh 2026-10-28, IREN 160 sh 2026-11-30, META 144 sh 2026-12-04, MRVL 36 sh 2026-12-01, MU 20 sh 2026-11-30, MUU 650 sh 2026-12-01, NBIS 91 sh 2026-11-30, NEBX 600 sh 2026-11-23, NOW 75 sh 2026-12-03, NVDA 40 sh 2026-11-25, NVDL 897 sh 2026-11-25, OKLO 230 sh 2026-10-26, RBRK 170 sh 2026-12-04, SOXL 711 sh 2026-11-25, SOXX 55 sh 2026-11-25, SPCX 210 sh 2026-11-30
 
 Managed portfolios / sleeves bought locked names (only these shares' worth is washed): BE 0.1192 sh (...1778), BE 0.3153 sh (...1071, IRA), CDNS 0.0391 sh (...1778), CRDO 0.5235 sh (...1778), CRDO 0.2745 sh (...1071, IRA), CRWD 0.2679 sh (...7339), META 0.1151 sh (...1778), MRVL 0.2592 sh (...1778), MRVL 1.6193 sh (...7339), MU 0.1125 sh (...7339), NOW 0.3263 sh (...1778), NOW 0.4712 sh (...1071, IRA), NVDL 34.9005 sh (...7339), TQQQ 11.1262 sh (...7339), VST 0.3929 sh (...1778)
 
 Recurring buys keep washing small losses on: QQQ, QQQI
 
-**Sell trap:** these were bought in the last 30 days, so selling them at a loss before the date is washed: AMZN (2026-12-06), ANET (2027-01-01), BUG (2027-01-01), CDNS (2027-01-01), HTEC (2026-12-24), META (2026-12-24), NOW (2027-01-03), NVDA (2026-12-26), QQQ (2027-01-03), QQQI (2027-01-03), RBRK (2027-01-01)
+**Sell trap:** these were bought in the last 30 days, so selling them at a loss before the date is washed: AMD (2027-01-04), AMZN (2027-01-04), ANET (2027-01-04), CDNS (2027-01-04), HTEC (2026-12-24), META (2027-01-04), NOW (2027-01-03), QQQ (2027-01-04), QQQI (2027-01-04), RBRK (2027-01-04)
 
 **Your lots (broker tax lots, live price):**
-- AMZN 86.9167 sh (all short-term): 5 sh at a loss (-$58), +$1,221 on the rest; first lot turns long-term 2027-02-07.
-- ANET 20 sh (all short-term): all at a gain (+$404); 20 sh opened in the last 30 days, a loss sale before 2027-01-01 is washed; first lot turns long-term 2027-12-02.
-- CDNS 20 sh (all short-term): 20 sh at a loss (-$411), +$0 on the rest; 20 sh opened in the last 30 days, a loss sale before 2027-01-01 is washed; first lot turns long-term 2027-12-02.
-- META 17 sh (all short-term): 17 sh at a loss (-$3,104), +$0 on the rest; 17 sh opened in the last 30 days, a loss sale before 2026-12-24 is washed; first lot turns long-term 2027-11-24.
-- NOW 75 sh (all short-term): 50 sh at a loss (-$1,425), +$0 on the rest; 75 sh opened in the last 30 days, a loss sale before 2027-01-03 is washed; first lot turns long-term 2027-12-02.
-- NVDA 10 sh (all short-term): all at a gain (+$2); 10 sh opened in the last 30 days, a loss sale before 2026-12-26 is washed; first lot turns long-term 2027-11-26.
-- RBRK 113 sh (all short-term): 75 sh at a loss (-$588), +$643 on the rest; 113 sh opened in the last 30 days, a loss sale before 2027-01-01 is washed; first lot turns long-term 2027-11-26.
+- AMD 5 sh (all short-term); 5 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-12-05.
+- AMZN 91.9167 sh (all short-term): 30 sh at a loss (-$219), +$901 on the rest; 5 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-02-07.
+- ANET 30 sh (all short-term); 30 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-12-05.
+- CDNS 25 sh (all short-term); 25 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-12-05.
+- META 20 sh (all short-term); 20 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-12-05.
+- NOW 75 sh (all short-term): 75 sh at a loss (-$1,578), +$0 on the rest; 75 sh opened in the last 30 days, a loss sale before 2027-01-03 is washed; first lot turns long-term 2027-12-02.
+- RBRK 50 sh (all short-term); 50 sh opened in the last 30 days, a loss sale before 2027-01-04 is washed; first lot turns long-term 2027-12-05.
 
-_As of 2026-12-03. A reminder, not tax advice: the 1099 decides. Options on a locked stock can also trigger a wash sale and are not checked._
+_As of 2026-12-04. A reminder, not tax advice: the 1099 decides. Options on a locked stock can also trigger a wash sale and are not checked._
 
-**New since the last run:** you bought 25 NOW on 12-03 (NOW is locked to 2026-12-21 after the 11-20 loss sales), so that buy defers part of the NOW loss; the agentic LEVX sleeve bought TQQQ on 12-03 (locked to 12-25). No name was locked, cleared or extended.
+Today: CDNS was sold at a -$207 loss at 05:55Z and 25 sh were bought back at 14:17Z, so that loss is washed into the new lot. ANT: 40 sh bought 14:14Z and sold 15:06Z for -$257. META, RBRK and ANET were sold overnight at gains and re-bought; META and RBRK buys sit inside open lockouts from November losses.
 
-## Joint tracker
-
-Holdings ACTION: 0 review, 3 overweight (AMZN 33.7%, RBRK 20.2%, META 16.0% vs the 15% cap), 0 trim, 1 dust (QQQI), 3 hold-no-target (QQQ, BUG, HTEC), 4 hold. Changed since the last run: **META and RBRK moved HOLD -> OVERWEIGHT** (the account shrank after you sold ANT, MPWR and NFLX, and RBRK jumped 17% today); QQQ moved DUST -> HOLD (now just over $100). NOW is 1.4% above its review level ($85.98, the 60-day low less 1%). `joint_portfolio_tracker.xlsx` rebuilt. Advisory only: a REVIEW / TRIM / OVERWEIGHT line is a prompt to re-check the thesis, never an order.
-
-## Watchlists
-
-- Joint Holdings: removed ANT, MPWR, NFLX (sold).
-- Buy Zone - Quality at 200d: added IAG, MSFT; removed CSCO, AEM.
+**Joint tracker** (joint_portfolio_tracker.xlsx refreshed): 0 review, 2 overweight (AMZN, META), 0 trim. Changed since last run: RBRK OVERWEIGHT -> HOLD (position now 50 sh); AMD added (HOLD); NVDA and BUG dropped (sold).

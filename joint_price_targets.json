@@ -1,97 +1,97 @@
 {
   "_comment": "Joint price targets (set 2026-10-09, Ryan live turn). Three methods per joint holding: 1 fundamental (valuation.json fwd target, else history fair value at MED/HIGH), 2 Robinhood mean analyst target, 3 median of dated named-analyst targets (price_target_research.json). Final = median of three / average of two / one alone (LOW). One price_above alert per holding at the final target, managed by price_targets.plan_alerts(). ONLY alerts listed in managed_alerts may be created, moved or deleted by the routine; risk_watch.grade() skips them. reached = targets already hit (not re-armed until the target rises >3%). Advisory only: the agent never trades the joint account.",
-  "asof_utc": "2026-12-03T20:30Z",
+  "asof_utc": "2026-12-04T20:29Z",
   "rows": {
     "META": {
-      "price": 630.04,
+      "price": 623.105,
       "methods": {
-        "fundamental": 985.08,
+        "fundamental": 984.86,
         "robinhood": 844.19,
         "analysts": 840.0
       },
       "final": 844.19,
       "agreement": "MED",
-      "upside_pct": 34.0,
+      "upside_pct": 35.5,
       "status": "BELOW TARGET",
       "spread_pct": 17.2,
       "alert": "set"
     },
-    "NVDA": {
-      "price": 149.4976,
+    "AMD": {
+      "price": 448.7,
       "methods": {
-        "fundamental": 223.07,
-        "robinhood": 239.63,
-        "analysts": 200.0
+        "fundamental": 591.69,
+        "robinhood": 648.52,
+        "analysts": 605.0
       },
-      "final": 223.07,
-      "agreement": "MED",
-      "upside_pct": 49.2,
+      "final": 605.0,
+      "agreement": "HIGH",
+      "upside_pct": 34.8,
       "status": "BELOW TARGET",
-      "spread_pct": 17.8,
+      "spread_pct": 9.4,
       "alert": "set"
     },
     "AMZN": {
-      "price": 258.54,
+      "price": 253.0,
       "methods": {
-        "fundamental": 443.66,
+        "fundamental": 443.68,
         "robinhood": 327.94,
         "analysts": 350.0
       },
       "final": 350.0,
       "agreement": "MED",
-      "upside_pct": 35.4,
+      "upside_pct": 38.3,
       "status": "BELOW TARGET",
       "spread_pct": 33.1,
       "alert": "set"
     },
     "NOW": {
-      "price": 87.19,
+      "price": 84.6,
       "methods": {
-        "robinhood": 158.12,
+        "robinhood": 157.4,
         "analysts": 190.0
       },
-      "final": 174.06,
+      "final": 173.7,
       "agreement": "MED",
-      "upside_pct": 99.6,
+      "upside_pct": 105.3,
       "status": "BELOW TARGET",
-      "spread_pct": 18.3,
+      "spread_pct": 18.8,
       "alert": "set"
     },
     "RBRK": {
-      "price": 119.59,
+      "price": 121.11,
       "methods": {
         "robinhood": 124.46,
         "analysts": 120.0
       },
       "final": 122.23,
       "agreement": "MED",
-      "upside_pct": 2.2,
+      "upside_pct": 0.9,
       "status": "BELOW TARGET",
       "spread_pct": 3.6,
       "alert": "reached"
     },
     "CDNS": {
-      "price": 307.47,
+      "price": 290.7,
       "methods": {
-        "fundamental": 594.71,
+        "fundamental": 594.78,
         "robinhood": 415.7
       },
-      "final": 505.21,
+      "final": 505.24,
       "agreement": "LOW",
-      "upside_pct": 64.3,
+      "upside_pct": 73.8,
       "status": "BELOW TARGET",
       "spread_pct": 35.4,
       "alert": "set"
     },
     "ANET": {
-      "price": 203.01,
+      "price": 193.735,
       "methods": {
         "fundamental": 257.96,
         "robinhood": 249.25
       },
       "final": 253.6,
       "agreement": "HIGH",
-      "upside_pct": 24.9,
+      "upside_pct": 30.9,
       "status": "BELOW TARGET",
       "spread_pct": 3.4,
       "alert": "set"
@@ -109,11 +109,6 @@
       "created_utc": "2026-10-09T21:40Z",
       "updated_utc": "2026-11-24T20:31Z"
     },
-    "NVDA": {
-      "alert_id": "ec3ccf2a-2fe0-46c3-a2a7-fba2573de540",
-      "level": 223.07,
-      "created_utc": "2026-11-25T20:31Z"
-    },
     "ANET": {
       "alert_id": "45455e76-fbb9-43fa-9045-db10e181cdcd",
       "level": 253.6,
@@ -128,6 +123,11 @@
       "alert_id": "0d768cec-a665-47b6-9741-34282aa7134b",
       "level": 174.06,
       "created_utc": "2026-12-01T20:31Z"
+    },
+    "AMD": {
+      "alert_id": "5e7ac5c3-94b5-402f-acc6-c5798e8dd20c",
+      "level": 605.0,
+      "created_utc": "2026-12-04T20:29Z"
     }
   },
   "reached": {
