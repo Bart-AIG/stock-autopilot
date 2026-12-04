@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-03T21:03:00Z",
+  "updated_utc": "2026-12-04T14:35:00Z",
   "positions": [
     {
       "symbol": "MRNA",
@@ -19,33 +19,6 @@
       "order_id": "6b108035-7631-4cb2-acef-b3734e12e338",
       "filled_utc": "2026-12-02T20:31:50Z",
       "cost_usd": 96.09
-    },
-    {
-      "symbol": "ANT",
-      "sleeve": "options",
-      "contract": "ANT 2026-12-11 115P",
-      "option_type": "put",
-      "strike": 115.0,
-      "expiration_date": "2026-12-11",
-      "contracts": 1,
-      "entry_date": "2026-12-03",
-      "entry_premium": 3.86,
-      "total_cost_basis_usd": 386.0,
-      "max_loss": 386.0,
-      "lots": [
-        {
-          "qty": 1,
-          "price": 3.86,
-          "cost_usd": 386.0,
-          "filled_utc": "2026-12-03T20:59:02Z",
-          "order_id": "6b11d815-0ac5-44e2-aaea-409d035cfb50"
-        }
-      ],
-      "option_id": "bc090af1-2d6e-4a52-970a-62cc4326d357",
-      "placed_agent": "user",
-      "stop": null,
-      "target": null,
-      "_note": "Ryan's own long put, bought in-app 2026-12-03T20:59:02Z (limit 3.90, filled 3.86; placed_agent user, agent_initiated false). Detected by the 21:01Z post-bell run. Per v16 the agent records and notifies once and NEVER closes it. Its value is excluded from sleeve money (capital.py --user-value). Robinhood sellout 2026-12-11T20:30Z."
     }
   ],
   "_resolved_flags": [
@@ -3105,6 +3078,65 @@
         "TOM"
       ],
       "exit_why": "decision window 15:31 ET: sleeves.decide hold_through_close=false (TOM leg off: next session 2026-12-04 is not a TOM day; RSI2/IBS legs off)"
+    },
+    {
+      "symbol": "ANT",
+      "sleeve": "options",
+      "contract": "ANT 2026-12-11 115P",
+      "option_type": "put",
+      "strike": 115.0,
+      "expiration_date": "2026-12-11",
+      "contracts": 1,
+      "entry_date": "2026-12-03",
+      "entry_premium": 3.86,
+      "total_cost_basis_usd": 386.0,
+      "max_loss": 386.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 3.86,
+          "cost_usd": 386.0,
+          "filled_utc": "2026-12-03T20:59:02Z",
+          "order_id": "6b11d815-0ac5-44e2-aaea-409d035cfb50"
+        }
+      ],
+      "option_id": "bc090af1-2d6e-4a52-970a-62cc4326d357",
+      "placed_agent": "user",
+      "stop": null,
+      "target": null,
+      "_note": "Ryan's own long put, bought in-app 2026-12-03T20:59:02Z (limit 3.90, filled 3.86; placed_agent user, agent_initiated false). Detected by the 21:01Z post-bell run. Per v16 the agent records and notifies once and NEVER closes it. Its value is excluded from sleeve money (capital.py --user-value). Robinhood sellout 2026-12-11T20:30Z.",
+      "exit_date": "2026-12-04",
+      "exit_price": 4.1,
+      "proceeds_usd": 410.0,
+      "realized_pnl_usd": 24.0,
+      "exit_order_id": "6b12cb18-beb4-478e-9979-620f0fc24b05",
+      "exit_filled_utc": "2026-12-04T14:30:01.291Z",
+      "closed_by": "user",
+      "exit_why": "Ryan sold it himself in-app (limit 3.90, filled 4.10, placed_agent user). Detected by the 09:31 ET run; broker shows no open options."
+    },
+    {
+      "symbol": "VIXW",
+      "sleeve": "options",
+      "contract": "VIXW 2026-12-09 19C",
+      "option_type": "call",
+      "strike": 19.0,
+      "expiration_date": "2026-12-09",
+      "contracts": 1,
+      "option_id": "ff9985e0-43a9-48d9-9912-5af06cb0eeb2",
+      "placed_agent": "user",
+      "entry_date": "2026-12-04",
+      "entry_premium": 1.55,
+      "total_cost_basis_usd": 155.0,
+      "order_id": "6b1224d8-368a-4c88-ac1c-f192a4a52592",
+      "filled_utc": "2026-12-04T02:26:32.683Z",
+      "exit_date": "2026-12-04",
+      "exit_price": 1.6,
+      "proceeds_usd": 160.0,
+      "realized_pnl_usd": 5.0,
+      "exit_order_id": "6b12caff-8fd4-400e-8cba-3ccc09f524f0",
+      "exit_filled_utc": "2026-12-04T14:17:06.886Z",
+      "closed_by": "user",
+      "_note": "Ryan's own overnight-session round trip (bought 02:26Z, sold 14:17Z, both in-app, placed_agent user). Opened and closed between runs; recorded from get_option_orders by the 09:31 ET run."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3190,26 +3222,26 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.945997746197306,
+      "index": 0.9462450364082831,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.44,
+      "drawdown_pct": -7.42,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-03T21:02:30Z",
-        "sleeve_pnl": 142.82,
+        "utc": "2026-12-04T14:32:00Z",
+        "sleeve_pnl": 143.61,
         "realized": 145.69,
-        "unrealized": -2.87,
-        "sleeve_money": 3022.11,
-        "total_value": 3422.11,
-        "user_value": 400.0
+        "unrealized": -2.08,
+        "sleeve_money": 3436.79,
+        "total_value": 3436.79,
+        "user_value": 0.0
       },
       "marks": {
-        "day": "2026-12-03",
-        "day_start_index": 0.9334763745837344,
+        "day": "2026-12-04",
+        "day_start_index": 0.945997746197306,
         "month": "2026-12",
         "month_start_index": 0.9122003811394641
       },
