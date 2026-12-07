@@ -99,6 +99,8 @@ to 2017, so it can be, after hours.
   2026-12-07, of which $1,140 was Ryan's own MU calls). The joint account has no options approval
   and the individual account holds nothing. A $500 max loss is 14% of the account: one or two plays
   at a time, and every option bought shrinks the sleeves' money (CLAUDE.md, SLEEVE MONEY).
+- **Open interest is about two sessions old.** Alpaca dated it 2026-12-03 on 2026-12-07 (AAPL
+  2027-01-08 350C: 381 there, 1,310 at Robinhood). The OI >= 100 test runs on that count.
 - **The quotes are indicative, not the exchanges' own.** Alpaca's free feed is derived from the
   exchange quotes and may differ from what Robinhood shows. Re-quote in Robinhood before placing.
 - **Hold to expiry, European payoff.** Early assignment and dividends are ignored.
