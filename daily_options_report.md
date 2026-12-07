@@ -1,10 +1,10 @@
 # Daily report: trading day 2026-12-07 (Monday, session 5 of December)
 
-*Written by the 15:16 ET run (20:18Z, prompt v21), broker figures at about 20:16Z. The 15:20-15:52 ET decision-window run amends this with the sleeve orders.*
+*Written by the 15:16 ET run (20:18Z, prompt v21), broker figures at about 20:16Z. Amended by the 15:31 ET decision-window run (20:31Z) with the sleeve orders.*
 
 **Today in one line:** another risk-off day. QQQ **−1.66%** at 643.52 (prior close 654.41), still under its 200-day average (about 685). SOXX **−4.10%** at 131.96. NVDL **−12.1%** at 10.18. TQQQ −5.1% at 46.87, SOXL −12.5% at 33.43.
 
-**Agent orders today (through 15:16 ET):** none. BBW flat, LEVX flat. The swing sleeves decide in the 15:20-15:52 ET window.
+**Agent orders today:** SWING_M bought **VLO $52.35** (0.149295 sh at 350.65) and **CRWD $52.35** (0.214175 sh at 244.43) at 20:31Z, both on the IBS leg (IBS 0.19 and 0.04, above their 200-day). BBW flat, LEVX flat.
 
 **Your own trades today (agentic account):**
 - **QQQ 12-18 652P ×1 sold at 16.22** at 13:18Z (pre-market), bought Friday at 14.64: about **+$158**.
@@ -13,7 +13,7 @@
 
 ## 1. Sleeves (SWING_Q 40% / SWING_M 30%)
 - **SWING_Q:** flat. QQQ is under its 200-day, so neither the RSI2 nor the IBS leg can turn on. The turn-of-month leg is off until 12-31.
-- **SWING_M:** holds **TGT** 0.612243 sh (avg 177.32, now 176.80, −$0.32) on its IBS leg, bought Friday. It exits on IBS > 0.8 or after 5 sessions (by 12-11). Today's window decides the rest.
+- **SWING_M:** holds **TGT** 0.612243 sh (avg 177.32, now 176.87) on its IBS leg (IBS 0.09 today, kept), bought Friday; it exits on IBS > 0.8 or after 5 sessions (by 12-11). **Bought VLO and CRWD** ($52.35 each, IBS leg) in the 15:31 ET window. The other 7 picks were off: MU, DELL, WDC and AMD under their 200-day; MRNA, PANW and MPC above it with no leg on.
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through 20:00Z. Nothing held.
