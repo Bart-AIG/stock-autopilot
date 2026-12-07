@@ -127,6 +127,30 @@ def test_variance_inputs():
     assert osc.variance_inputs(rets[:100]) is None
 
 
+def test_parse_alpaca_and_parity_spot():
+    import option_scout_run as run
+    from datetime import date
+    snaps = {"ABC270115C00100000": {"latestQuote": {"bp": 6.0, "ap": 6.2}, "greeks": {"delta": 0.55}},
+             "ABC270115P00100000": {"latestQuote": {"bp": 4.9, "ap": 5.1}, "greeks": {"delta": -0.45}},
+             "ABC270115C00105000": {"latestQuote": {"bp": 3.9, "ap": 4.1}},
+             "ABC270115P00105000": {"latestQuote": {"bp": 7.9, "ap": 8.1}},
+             "bad": {}}
+    contracts = [{"symbol": "ABC270115C00100000", "open_interest": "1200"},
+                 {"symbol": "ABC270115P00100000", "open_interest": None}]
+    ch = run.parse_alpaca(snaps, contracts)
+    assert set(ch) == {"2027-01-15"}
+    c, p = ch["2027-01-15"]["calls"], ch["2027-01-15"]["puts"]
+    assert c[100.0]["oi"] == 1200 and p[100.0]["oi"] == 0 and c[105.0]["oi"] == 0
+    assert c[100.0]["bid"] == 6.0 and p[105.0]["ask"] == 8.1 and c[100.0]["delta"] == 0.55
+    today = date(2026, 12, 7)
+    t = (date(2027, 1, 15) - today).days / 365
+    s = run.parity_spot(ch, today, 101.0, r=0.0)
+    # strikes 100 and 105: 6.1 - 5.0 + 100 = 101.1 and 4.0 - 8.0 + 105 = 101.0 -> median of two = the upper
+    assert abs(s - 101.1) < 1e-9
+    assert run.parity_spot(ch, date(2027, 1, 12), 101.0) is None      # under 7 days: not used
+    assert abs(run.parity_spot(ch, today, 101.0, r=0.04) - (1.1 + 100 * math.exp(-0.04 * t))) < 1e-9
+
+
 if __name__ == "__main__":
     n = 0
     for name, fn in list(globals().items()):

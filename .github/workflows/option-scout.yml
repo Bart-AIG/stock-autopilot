@@ -1,7 +1,7 @@
 name: Option scout
 
 # A broad daily search for option plays our own model rates highly (option_scout_run.py,
-# docs/option-scout.md). Advisory only: FMP prices and Cboe's free delayed option quotes in,
+# docs/option-scout.md). Advisory only: FMP prices and Alpaca's free option quotes in,
 # option_scout_report.md, option_scout.json and option_scout_log.json out, plus one phone push a
 # day. No broker connection and no trading. It runs here, not as a Claude routine, so it never
 # draws on the usage allowance the trading routine needs.
@@ -53,6 +53,8 @@ jobs:
         id: run
         env:
           FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+          ALPACA_KEY_ID: ${{ secrets.ALPACA_KEY_ID }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
         run: |
           if [ "${{ github.event_name }}" = "push" ]; then
             python option_scout_run.py --only SPY,QQQ,AAPL,NVDA,TSLA,AMD,JPM,XOM,COST,PLTR

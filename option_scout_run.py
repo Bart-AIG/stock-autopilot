@@ -6,15 +6,18 @@ Runs on a GitHub runner (.github/workflows/option-scout.yml), so it never draws 
 usage allowance the trading routine needs.
   - Universe: every US stock FMP lists above the market-cap floor, plus liquid ETFs (about 500
     names). Not the names Ryan usually asks about: the whole list, every day.
-  - Option chains: Cboe's free delayed quotes (15 minutes), the full chain with bid, ask, open
-    interest and greeks. Prices: FMP daily closes and past earnings dates.
+  - Option chains: Alpaca's free options data (the "indicative" feed of a free Alpaca account;
+    keys in the ALPACA_KEY_ID / ALPACA_SECRET_KEY repo secrets) for bid, ask and greeks, and
+    Alpaca's contract list for open interest. Cboe's free feed refuses GitHub's runners
+    (measured 2026-12-07), so it is not used. Prices: FMP daily closes and past earnings dates.
   - Each name: our forecast distribution at every expiry 14 to 70 days out, every single leg and
     vertical priced against it (option_scout.py), keep the survivors, best one per name.
   - Writes option_scout_report.md (the card) and option_scout.json (state), appends the day's top
     plays to option_scout_log.json and scores every logged play whose expiry has passed. That log
     is the forward test: it is how we find out whether the model's edge is real.
 
-  python3 option_scout_run.py              normal run (needs FMP_API_KEY); one scan per trading day
+  python3 option_scout_run.py              normal run (needs FMP_API_KEY and the Alpaca keys); one
+                                           scan per trading day
   python3 option_scout_run.py --force      scan now even if today is done or it is too early
   python3 option_scout_run.py --only AAPL,SPY --dry   test a few names, write nothing
 """
@@ -26,6 +29,7 @@ import math
 import os
 import re
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -40,7 +44,11 @@ from sleeves import HOLIDAYS
 
 HERE = Path(__file__).resolve().parent
 FMP = "https://financialmodelingprep.com/stable"
-CBOE = "https://cdn.cboe.com/api/global/delayed_quotes/options/{}.json"
+ALPACA_SNAPS = "https://data.alpaca.markets/v1beta1/options/snapshots/{}"
+ALPACA_CONTRACTS = "https://paper-api.alpaca.markets/v2/options/contracts"
+ALPACA_GAP = 0.35                 # seconds between Alpaca calls: about 170 a minute (free plan: 200)
+STRIKE_BAND = 0.5                 # strikes within 50% of the last close
+RISK_FREE = 0.04                  # only used to read the spot from put-call parity
 ET = ZoneInfo("America/New_York")
 MODEL = HERE / "option_scout_model.json"
 STATE = HERE / "option_scout.json"
@@ -51,7 +59,6 @@ CONFIG = HERE / "option_scout_config.json"
 ETFS = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "XLU", "XLI", "XLP", "XLY", "SMH",
         "XBI", "GLD", "SLV", "TLT", "EEM", "KRE", "XOP", "GDX", "ARKK", "HYG", "FXI", "EWZ", "USO"]
 SCAN_AFTER_ET = (10, 30)          # first scan of the day at or after 10:30 ET (spreads settled)
-UA = {"User-Agent": "Mozilla/5.0 (compatible; option-scout/1.0)", "Accept": "application/json"}
 
 
 def defaults() -> dict:
@@ -133,28 +140,110 @@ def next_earnings(key: str, today: date) -> dict[str, str]:
 OCC = re.compile(r"^(?P<root>[A-Z.]+?)(?P<yy>\d{2})(?P<mm>\d{2})(?P<dd>\d{2})(?P<cp>[CP])(?P<k>\d{8})$")
 
 
-def parse_cboe(js: dict) -> tuple[float | None, dict[str, dict]]:
-    """Cboe delayed-quote JSON -> (spot, {expiry: {"calls": {K: quote}, "puts": {K: quote}}})."""
-    d = (js or {}).get("data") or {}
-    spot = d.get("current_price") or d.get("close") or d.get("prev_day_close")
+def parse_alpaca(snaps: dict, contracts: list[dict]) -> dict[str, dict]:
+    """Alpaca option snapshots + contract list -> {expiry: {"calls": {K: quote}, "puts": {K: quote}}}.
+    Open interest comes from the contract list; a contract missing from it gets 0 and fails the
+    liquidity test."""
+    oi = {}
+    for c in contracts or []:
+        if isinstance(c, dict) and c.get("symbol"):
+            try:
+                oi[c["symbol"]] = int(float(c.get("open_interest") or 0))
+            except (TypeError, ValueError):
+                oi[c["symbol"]] = 0
     out: dict[str, dict] = {}
-    for o in d.get("options") or []:
-        m = OCC.match(str(o.get("option", "")).replace(" ", ""))
-        if not m:
+    for occ, sn in (snaps or {}).items():
+        m = OCC.match(str(occ))
+        if not m or not isinstance(sn, dict):
             continue
+        qt = sn.get("latestQuote") or {}
+        g = sn.get("greeks") or {}
         exp = f"20{m['yy']}-{m['mm']}-{m['dd']}"
         k = int(m["k"]) / 1000.0
-        q = {"bid": float(o.get("bid") or 0), "ask": float(o.get("ask") or 0),
-             "oi": int(o.get("open_interest") or 0), "delta": o.get("delta"), "iv": o.get("iv"),
-             "volume": int(o.get("volume") or 0)}
+        q = {"bid": float(qt.get("bp") or 0), "ask": float(qt.get("ap") or 0), "oi": oi.get(occ, 0),
+             "delta": g.get("delta"), "iv": sn.get("impliedVolatility"), "t": qt.get("t")}
         side = "calls" if m["cp"] == "C" else "puts"
         out.setdefault(exp, {"calls": {}, "puts": {}})[side][k] = q
-    return (float(spot) if spot else None), out
+    return out
 
 
-def cboe_chain(sym: str):
-    js = http_json(CBOE.format(urllib.parse.quote(("_" + sym) if sym in ("SPX", "NDX", "RUT", "VIX") else sym)), UA)
-    return parse_cboe(js) if js else (None, {})
+def _mid(q: dict) -> float:
+    return (q["bid"] + q["ask"]) / 2
+
+
+def parity_spot(chain: dict, today: date, ref: float, r: float = RISK_FREE) -> float | None:
+    """The stock price the option quotes themselves imply: put-call parity (C - P + K e^-rT) on the
+    three strikes nearest the last close, on the nearest expiry at least 7 days out, median taken.
+    It carries the quotes' own timestamp, so a delayed chain is never priced against a newer stock
+    price. Dividends before that expiry are ignored (a few tenths of a percent at most)."""
+    for exp in sorted(chain):
+        dte = (date.fromisoformat(exp) - today).days
+        if dte < 7:
+            continue
+        c, p = chain[exp]["calls"], chain[exp]["puts"]
+        ks = [k for k in c if k in p and c[k]["bid"] > 0 and c[k]["ask"] >= c[k]["bid"]
+              and p[k]["bid"] > 0 and p[k]["ask"] >= p[k]["bid"]]
+        ks = sorted(ks, key=lambda k: abs(k - ref))[:3]
+        if len(ks) < 2:
+            continue
+        t = dte / 365.0
+        vals = sorted(_mid(c[k]) - _mid(p[k]) + k * math.exp(-r * t) for k in ks)
+        return vals[len(vals) // 2]
+    return None
+
+
+_alp_lock = threading.Lock()
+_alp_last = [0.0]
+
+
+def alpaca_headers() -> dict | None:
+    k, sec = os.environ.get("ALPACA_KEY_ID", ""), os.environ.get("ALPACA_SECRET_KEY", "")
+    if not (k and sec):
+        return None
+    return {"APCA-API-KEY-ID": k, "APCA-API-SECRET-KEY": sec, "Accept": "application/json"}
+
+
+def alpaca_pages(url: str, params: dict, field: str, headers: dict, max_pages: int = 25):
+    """Every page of an Alpaca list, spaced to stay under the free plan's rate limit. None when the
+    first page fails (refused or unreachable)."""
+    parts, token = [], None
+    for _ in range(max_pages):
+        with _alp_lock:
+            wait = _alp_last[0] + ALPACA_GAP - time.time()
+            if wait > 0:
+                time.sleep(wait)
+            _alp_last[0] = time.time()
+        q = {**params, **({"page_token": token} if token else {})}
+        js = http_json(url + "?" + urllib.parse.urlencode(q), headers)
+        if js is None:
+            return parts or None
+        parts.append(js.get(field) or ({} if field == "snapshots" else []))
+        token = js.get("next_page_token")
+        if not token:
+            break
+    return parts
+
+
+def alpaca_chain(sym: str, today: date, ref: float, headers: dict):
+    """(status, chain) for the expiries in the scout's window and strikes within STRIKE_BAND of the
+    last close."""
+    lo, hi = today + timedelta(days=osc.MIN_DTE), today + timedelta(days=osc.MAX_DTE)
+    band = {"strike_price_gte": f"{ref * (1 - STRIKE_BAND):.2f}", "strike_price_lte": f"{ref * (1 + STRIKE_BAND):.2f}"}
+    snaps = alpaca_pages(ALPACA_SNAPS.format(urllib.parse.quote(sym)),
+                         {"feed": "indicative", "limit": 1000, "expiration_date_gte": lo.isoformat(),
+                          "expiration_date_lte": hi.isoformat(), **band}, "snapshots", headers)
+    if snaps is None:
+        return "chain refused or unreachable", {}
+    merged = {k: v for part in snaps for k, v in part.items()}
+    if not merged:
+        return "no chain", {}
+    cons = alpaca_pages(ALPACA_CONTRACTS, {"underlying_symbols": sym, "status": "active", "limit": 10000,
+                                           "expiration_date_gte": lo.isoformat(),
+                                           "expiration_date_lte": hi.isoformat(), **band},
+                        "option_contracts", headers)
+    if cons is None:
+        return "no open interest", {}
+    return "ok", parse_alpaca(merged, [c for part in cons for c in part])
 
 
 # ------------------------------------------------------------------ per name
@@ -186,10 +275,19 @@ def own_ratios(ds: list[str], px: list[float], earn_dates: list[str]) -> tuple[s
     return skip, ratios
 
 
-def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict[str, str]) -> dict:
-    spot, chain = cboe_chain(sym)
-    if not chain or not spot:
-        return {"sym": sym, "status": "no chain"}
+def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict[str, str],
+              headers: dict) -> dict:
+    ds, px = closes(sym, key, today)
+    if len(px) < 300:
+        return {"sym": sym, "status": "short history"}
+    status, chain = alpaca_chain(sym, today, px[-1], headers)
+    if status != "ok":
+        return {"sym": sym, "status": status}
+    spot = parity_spot(chain, today, px[-1])
+    if not spot:
+        return {"sym": sym, "status": "no two-sided quotes near the money"}
+    if abs(spot / px[-1] - 1) > 0.25:
+        return {"sym": sym, "status": "spot mismatch"}
     exps = []
     for e in chain:
         ed = date.fromisoformat(e)
@@ -198,9 +296,6 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
             exps.append((e, ed, dte))
     if not exps:
         return {"sym": sym, "status": "no expiry in window"}
-    ds, px = closes(sym, key, today)
-    if len(px) < 300:
-        return {"sym": sym, "status": "short history"}
     earn = [] if sym in ETFS else past_earnings(sym, key, today)
     skip, ratios = own_ratios(ds, px, earn)
     vi = osc.variance_inputs(osc.log_returns(px), skip)
@@ -218,7 +313,7 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
                                   model, jumps, cfg["max_risk"], cfg["min_pop"], state)
     for p in plays:
         p["next_earnings"] = nd
-    return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": spot, "setup": state,
+    return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": round(spot, 2), "setup": state,
             "sigma_ann": round(osc.daily_sigma(vi, 21, model) * math.sqrt(osc.TRADING_DAYS), 4)}
 
 
@@ -288,8 +383,13 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
     L = [f"# Option scout {asof[:10]}: {len(top)} play{'s' if len(top) != 1 else ''} from {st['scanned']} names"
          if top else f"# Option scout {asof[:10]}: no play cleared the bar ({st['scanned']} names scanned)", ""]
     L.append(f"Scanned {st['scanned']} names ({st['with_chain']} with a liquid chain), "
-             f"{st['passed']} plays passed every test. Quotes are Cboe's, 15 minutes delayed, at "
-             f"{asof[11:16]}Z. Max loss per play capped at {money(cfg['max_risk'])}.")
+             f"{st['passed']} plays passed every test. Quotes are Alpaca's free indicative feed (derived from "
+             f"the exchanges' quotes, not the exchanges' own), read at {asof[11:16]}Z. Max loss per play "
+             f"capped at {money(cfg['max_risk'])}.")
+    if st["with_chain"] == 0:
+        L.append("")
+        L.append("**No option quotes came back from Alpaca**, so nothing was scanned: "
+                 + ", ".join(f"{k} {v}" for k, v in sorted(st.get("status_counts", {}).items())) + ".")
     L.append("")
     if top:
         L += ["| # | Why | Play | Price | Our chance of profit | Market's | Expected profit (worst case) | Max loss | Breakeven |",
@@ -366,15 +466,20 @@ def main() -> int:
     if not due(now, state, a.force or bool(a.only)):
         print("not due")
         return 0
+    headers = alpaca_headers()
+    if not headers:
+        print("::error::ALPACA_KEY_ID / ALPACA_SECRET_KEY missing: no option quotes, nothing scanned")
+        return 1
     today = now.astimezone(ET).date()
     syms = [s.strip().upper() for s in a.only.split(",") if s.strip()] or universe(key, cfg)
     nxt = next_earnings(key, today)
     t0 = time.time()
     with ThreadPoolExecutor(max_workers=6) as ex:
-        res = list(ex.map(lambda s: scan_name(s, key, today, model, cfg, nxt), syms))
+        res = list(ex.map(lambda s: scan_name(s, key, today, model, cfg, nxt, headers), syms))
     plays = [p for r in res if r.get("status") == "ok" for p in r["plays"]]
     top = osc.best_per_symbol(plays, top=cfg["top"])
-    st = {"scanned": len(syms), "with_chain": sum(1 for r in res if r.get("status") not in ("no chain",)),
+    no_chain = ("no chain", "chain refused or unreachable", "no open interest", "short history")
+    st = {"scanned": len(syms), "with_chain": sum(1 for r in res if r.get("status") not in no_chain),
           "passed": len(plays), "seconds": round(time.time() - t0),
           "status_counts": {k: sum(1 for r in res if r.get("status") == k) for k in {r.get("status") for r in res}}}
     asof = now.strftime("%Y-%m-%dT%H:%MZ")

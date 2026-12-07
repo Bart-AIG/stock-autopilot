@@ -20,7 +20,8 @@ listed play, scored at expiry). Settings: `option_scout_config.json` (optional; 
 |---|---|---|
 | Trigger | After every Stock Report run on master (cron-job.org, hourly 9:00 am to 2:00 pm Central). Scans once per trading day, on the first trigger at or after 10:30 ET. | `.github/workflows/option-scout.yml` |
 | Universe | Every US stock FMP lists above $10B of market cap (top 550 by size) plus 26 liquid ETFs. Not a watch list. | `option_scout_run.universe()` |
-| Chains | Cboe's free delayed quotes (15 minutes): every contract with bid, ask, open interest and greeks. | `cboe_chain()` |
+| Chains | Alpaca's free options data (a free Alpaca account's "indicative" feed): bid, ask and greeks for every contract 14 to 70 days out within 50% of the price, and open interest from Alpaca's contract list. Keys in the `ALPACA_KEY_ID` / `ALPACA_SECRET_KEY` repo secrets. Cboe's free feed was the first choice and refuses GitHub's runners (measured 2026-12-07). | `alpaca_chain()` |
+| Spot | Read from the chain itself by put-call parity, so the stock price and the option quotes share a timestamp. | `parity_spot()` |
 | Prices | FMP daily closes (3 years) and past earnings dates; the FMP earnings calendar for the next report. | `closes()`, `past_earnings()` |
 | Model | Our distribution of the price at every expiry 14 to 70 days out; every single leg and vertical priced against it. | `option_scout.score_expiry()` |
 | Card | Best play per name, top 10, pushed to the phone once a day. | `option_scout_report.md` |
@@ -80,7 +81,8 @@ See `option_scout_results.md` for the full tables. Summary filled in from the pa
   2026-12-07, of which $1,140 was Ryan's own MU calls). The joint account has no options approval
   and the individual account holds nothing. A $500 max loss is 14% of the account: one or two plays
   at a time, and every option bought shrinks the sleeves' money (CLAUDE.md, SLEEVE MONEY).
-- **Quotes are 15 minutes delayed.** Re-quote before placing.
+- **The quotes are indicative, not the exchanges' own.** Alpaca's free feed is derived from the
+  exchange quotes and may differ from what Robinhood shows. Re-quote in Robinhood before placing.
 - **Hold to expiry, European payoff.** Early assignment and dividends are ignored.
 - **Advisory only.** Nothing is placed. A play Ryan places himself is `placed_agent: "user"`; the
   trading routine records it and never closes it. Opening any options sleeve run by the agent
