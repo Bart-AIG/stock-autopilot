@@ -49,6 +49,8 @@ ALPACA_CONTRACTS = "https://paper-api.alpaca.markets/v2/options/contracts"
 ALPACA_GAP = 0.35                 # seconds between Alpaca calls: about 170 a minute (free plan: 200)
 STRIKE_BAND = 0.5                 # strikes within 50% of the last close
 RISK_FREE = 0.04                  # only used to read the spot from put-call parity
+VERBOSE = False                   # test scans (--only) print each name's status and a sample of quotes
+_err_seen: set = set()
 ET = ZoneInfo("America/New_York")
 MODEL = HERE / "option_scout_model.json"
 STATE = HERE / "option_scout.json"
@@ -82,6 +84,14 @@ def http_json(url: str, headers=None, tries: int = 4):
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.loads(r.read().decode())
         except urllib.error.HTTPError as e:
+            host = urllib.parse.urlsplit(url)
+            if "alpaca" in host.netloc and (e.code, host.path) not in _err_seen:
+                _err_seen.add((e.code, host.path))      # path only: the query can carry nothing secret, but stay terse
+                try:
+                    body = e.read().decode(errors="replace")[:200]
+                except Exception:  # noqa: BLE001
+                    body = ""
+                print(f"alpaca HTTP {e.code} {host.netloc}{host.path}: {body}")
             if e.code in (403, 404):
                 return None
             if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
@@ -288,6 +298,8 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
         return {"sym": sym, "status": "no two-sided quotes near the money"}
     if abs(spot / px[-1] - 1) > 0.25:
         return {"sym": sym, "status": "spot mismatch"}
+    if VERBOSE:
+        sample_quotes(sym, chain, today, spot, px[-1])
     exps = []
     for e in chain:
         ed = date.fromisoformat(e)
@@ -315,6 +327,18 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
         p["next_earnings"] = nd
     return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": round(spot, 2), "setup": state,
             "sigma_ann": round(osc.daily_sigma(vi, 21, model) * math.sqrt(osc.TRADING_DAYS), 4)}
+
+
+def sample_quotes(sym: str, chain: dict, today: date, spot: float, last: float) -> None:
+    """Test scans only: the expiry nearest 30 days and the two strikes either side of the spot, so the
+    quotes can be checked by hand against another broker's."""
+    e = min(chain, key=lambda x: abs((date.fromisoformat(x) - today).days - 30))
+    print(f"{sym} spot {spot:.2f} (parity) vs last close {last:.2f}; expiry {e}")
+    for side in ("calls", "puts"):
+        ks = sorted(chain[e][side], key=lambda k: abs(k - spot))[:4]
+        for k in sorted(ks):
+            q = chain[e][side][k]
+            print(f"  {side[:-1]:4s} {k:>8.2f}  bid {q['bid']:.2f} ask {q['ask']:.2f}  oi {q['oi']}  iv {q['iv']}  t {q['t']}")
 
 
 # ------------------------------------------------------------------ forward test
@@ -469,6 +493,8 @@ def main() -> int:
     if not due(now, state, a.force or bool(a.only)):
         print("not due")
         return 0
+    global VERBOSE
+    VERBOSE = bool(a.only)
     headers = alpaca_headers()
     if not headers:
         print("::error::ALPACA_KEY_ID / ALPACA_SECRET_KEY missing: no option quotes, nothing scanned")
@@ -495,6 +521,9 @@ def main() -> int:
                                              "earnings_in_window", "strategy")}, "listed": today.isoformat()})
     rec = record(log)
     text = card(top, st, rec, asof, cfg)
+    if VERBOSE:
+        for r in res:
+            print(f"{r['sym']}: {r.get('status')}" + (f", {r['n']} plays pass" if r.get("status") == "ok" else ""))
     print(text)
     print(json.dumps(st))
     if a.dry:
