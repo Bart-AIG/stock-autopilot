@@ -32,6 +32,8 @@ import bisect
 import math
 from datetime import date
 
+import numpy as np
+
 TRADING_DAYS = 252
 EWMA_LAMBDA = 0.94
 FEE_PER_CONTRACT = 0.04          # regulatory fees per contract, measured 2026-11-13 (SPY)
@@ -186,25 +188,28 @@ def fill(leg_quote: dict, qty: int) -> float:
     return qty * px
 
 
-def evaluate(legs: list[dict], quotes: list[dict], samples: list[float]) -> dict:
+def evaluate(legs: list[dict], quotes: list[dict], samples) -> dict:
     """Profit per contract-set (x100) at expiry over the samples, after entry costs, fees and the
-    cost of closing any leg that ends in the money."""
+    cost of closing any leg that ends in the money. Vectorized over the samples."""
+    S = np.asarray(samples, dtype=float)
     entry = sum(fill(q, lg["qty"]) for lg, q in zip(legs, quotes))          # + debit, - credit
     fees = FEE_PER_CONTRACT * sum(abs(lg["qty"]) for lg in legs)
-    halfs = [(q["ask"] - q["bid"]) / 2 for q in quotes]
-    pnl = []
-    for s in samples:
-        val = payoff(legs, s)
-        close_cost = sum(FILL_FRACTION * hs for lg, hs in zip(legs, halfs)
-                         if (lg["type"] == "call" and s > lg["strike"]) or
-                            (lg["type"] == "put" and s < lg["strike"]))
-        pnl.append(100 * (val - entry - close_cost) - fees)
-    n = len(pnl)
-    ev = sum(pnl) / n
-    worst = min(pnl)
-    return {"entry": round(entry, 4), "ev": ev, "pop": sum(1 for p in pnl if p > 0) / n,
-            "worst": worst, "best": max(pnl),
-            "p_worst": sum(1 for p in pnl if p <= worst * 0.95 + 1e-9) / n if worst < 0 else 0.0}
+    val = np.zeros_like(S)
+    close_cost = np.zeros_like(S)
+    for lg, q in zip(legs, quotes):
+        k = lg["strike"]
+        if lg["type"] == "call":
+            val += lg["qty"] * np.maximum(S - k, 0.0)
+            itm = S > k
+        else:
+            val += lg["qty"] * np.maximum(k - S, 0.0)
+            itm = S < k
+        close_cost += np.where(itm, FILL_FRACTION * (q["ask"] - q["bid"]) / 2, 0.0)
+    pnl = 100 * (val - entry - close_cost) - fees
+    worst = float(pnl.min())
+    return {"entry": round(entry, 4), "ev": float(pnl.mean()), "pop": float(np.mean(pnl > 0)),
+            "worst": worst, "best": float(pnl.max()),
+            "p_worst": float(np.mean(pnl <= worst * 0.95 + 1e-9)) if worst < 0 else 0.0}
 
 
 def max_loss(kind: str, legs: list[dict], entry: float) -> float:
@@ -299,15 +304,25 @@ def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma
                  max_risk: float | None = None, min_pop: float = MIN_POP,
                  state: str = "none") -> list[dict]:
     """All plays on one expiry that pass: liquid legs, our chance of profit >= min_pop, expected
-    profit after costs > 0 under the base AND both stressed models, and (optionally) a capital at
+    profit after costs > 0 under the base AND every stressed model, and (optionally) a capital at
     risk no larger than max_risk. h = trading days to expiry."""
     if not (MIN_DTE <= dte_cal <= MAX_DTE) or sigma_d <= 0:
         return []
-    base = terminal_prices(spot, sigma_d, h, model, jumps, state=state)
-    stress = [terminal_prices(spot, sigma_d, h, model, jumps, m, dm, state) for m, dm in STRESS]
+    base = np.sort(np.asarray(terminal_prices(spot, sigma_d, h, model, jumps, state=state)))
+    stress = [np.asarray(terminal_prices(spot, sigma_d, h, model, jumps, m, dm, state)) for m, dm in STRESS]
     call_rows = [dict(strike=k, **q) for k, q in calls.items()]
     out = []
+    n = len(base)
     for kind, legs, qs in structures(calls, puts, spot):
+        # quick screen: chance of finishing beyond the breakeven (exact for these monotone payoffs
+        # before the small closing cost); most plays die here, cheaply
+        entry = sum(fill(q, lg["qty"]) for lg, q in zip(legs, qs))
+        be0 = breakeven(kind, legs, entry)
+        if be0 is not None:
+            above = 1 - np.searchsorted(base, be0, side="right") / n
+            quick = above if kind in ("long_call", "call_debit", "put_credit", "short_put") else 1 - above
+            if quick < min_pop - 0.02:
+                continue
         e = evaluate(legs, qs, base)
         if e["pop"] < min_pop or e["ev"] <= 0:
             continue
