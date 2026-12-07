@@ -1,0 +1,388 @@
+"""Option scout job: a broad, daily search for option plays that our own model says have a high
+chance of profit AND a positive expected profit after costs that survives a stressed model.
+Advisory only: no broker connection, no orders. Spec: docs/option-scout.md.
+
+Runs on a GitHub runner (.github/workflows/option-scout.yml), so it never draws on the Claude
+usage allowance the trading routine needs.
+  - Universe: every US stock FMP lists above the market-cap floor, plus liquid ETFs (about 500
+    names). Not the names Ryan usually asks about: the whole list, every day.
+  - Option chains: Cboe's free delayed quotes (15 minutes), the full chain with bid, ask, open
+    interest and greeks. Prices: FMP daily closes and past earnings dates.
+  - Each name: our forecast distribution at every expiry 14 to 70 days out, every single leg and
+    vertical priced against it (option_scout.py), keep the survivors, best one per name.
+  - Writes option_scout_report.md (the card) and option_scout.json (state), appends the day's top
+    plays to option_scout_log.json and scores every logged play whose expiry has passed. That log
+    is the forward test: it is how we find out whether the model's edge is real.
+
+  python3 option_scout_run.py              normal run (needs FMP_API_KEY); one scan per trading day
+  python3 option_scout_run.py --force      scan now even if today is done or it is too early
+  python3 option_scout_run.py --only AAPL,SPY --dry   test a few names, write nothing
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import option_scout as osc
+from sleeves import HOLIDAYS
+
+HERE = Path(__file__).resolve().parent
+FMP = "https://financialmodelingprep.com/stable"
+CBOE = "https://cdn.cboe.com/api/global/delayed_quotes/options/{}.json"
+ET = ZoneInfo("America/New_York")
+MODEL = HERE / "option_scout_model.json"
+STATE = HERE / "option_scout.json"
+REPORT = HERE / "option_scout_report.md"
+LOG = HERE / "option_scout_log.json"
+CONFIG = HERE / "option_scout_config.json"
+
+ETFS = ["SPY", "QQQ", "IWM", "DIA", "XLE", "XLF", "XLK", "XLV", "XLU", "XLI", "XLP", "XLY", "SMH",
+        "XBI", "GLD", "SLV", "TLT", "EEM", "KRE", "XOP", "GDX", "ARKK", "HYG", "FXI", "EWZ", "USO"]
+SCAN_AFTER_ET = (10, 30)          # first scan of the day at or after 10:30 ET (spreads settled)
+UA = {"User-Agent": "Mozilla/5.0 (compatible; option-scout/1.0)", "Accept": "application/json"}
+
+
+def defaults() -> dict:
+    return {"max_risk": 500.0, "min_pop": osc.MIN_POP, "min_market_cap": 10e9, "max_names": 550,
+            "top": 10, "log_top": 10}
+
+
+def load(path: Path, default):
+    try:
+        return json.loads(path.read_text())
+    except (OSError, ValueError):
+        return default
+
+
+# ------------------------------------------------------------------ data
+
+def http_json(url: str, headers=None, tries: int = 4):
+    for i in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=headers or {})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):
+                return None
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                time.sleep(2 * (i + 1))
+                continue
+            return None
+        except Exception:  # noqa: BLE001
+            if i < tries - 1:
+                time.sleep(2 * (i + 1))
+                continue
+            return None
+    return None
+
+
+def fmp(path: str, key: str):
+    sep = "&" if "?" in path else "?"
+    return http_json(f"{FMP}/{path}{sep}apikey={key}")
+
+
+def universe(key: str, cfg: dict) -> list[str]:
+    rows = fmp(f"company-screener?marketCapMoreThan={int(cfg['min_market_cap'])}&isActivelyTrading=true"
+               f"&isEtf=false&isFund=false&country=US&limit=3000", key) or []
+    rows = [r for r in rows if isinstance(r, dict) and r.get("symbol")
+            and (r.get("exchangeShortName") or r.get("exchange") or "").upper() in ("NASDAQ", "NYSE", "AMEX", "NYSE ARCA", "")
+            and re.fullmatch(r"[A-Z]{1,5}", r["symbol"])]
+    rows.sort(key=lambda r: -(r.get("marketCap") or 0))
+    syms = [r["symbol"] for r in rows[: cfg["max_names"]]]
+    return ETFS + [s for s in syms if s not in ETFS]
+
+
+def closes(sym: str, key: str, today: date) -> tuple[list[str], list[float]]:
+    js = fmp(f"historical-price-eod/light?symbol={urllib.parse.quote(sym)}"
+             f"&from={today - timedelta(days=3 * 366)}&to={today}", key) or []
+    rows = sorted((r["date"], float(r["price"])) for r in js if isinstance(r, dict) and r.get("price"))
+    return [d for d, _ in rows], [p for _, p in rows]
+
+
+def past_earnings(sym: str, key: str, today: date) -> list[str]:
+    js = fmp(f"earnings?symbol={urllib.parse.quote(sym)}&limit=20", key) or []
+    return sorted({r["date"][:10] for r in js if isinstance(r, dict) and r.get("date")
+                   and r["date"][:10] <= today.isoformat()
+                   and (r.get("epsActual") is not None or r.get("revenueActual") is not None)})
+
+
+def next_earnings(key: str, today: date) -> dict[str, str]:
+    js = fmp(f"earnings-calendar?from={today}&to={today + timedelta(days=80)}", key) or []
+    out: dict[str, str] = {}
+    for r in js:
+        if isinstance(r, dict) and r.get("symbol") and r.get("date"):
+            d = r["date"][:10]
+            if r["symbol"] not in out or d < out[r["symbol"]]:
+                out[r["symbol"]] = d
+    return out
+
+
+OCC = re.compile(r"^(?P<root>[A-Z.]+?)(?P<yy>\d{2})(?P<mm>\d{2})(?P<dd>\d{2})(?P<cp>[CP])(?P<k>\d{8})$")
+
+
+def parse_cboe(js: dict) -> tuple[float | None, dict[str, dict]]:
+    """Cboe delayed-quote JSON -> (spot, {expiry: {"calls": {K: quote}, "puts": {K: quote}}})."""
+    d = (js or {}).get("data") or {}
+    spot = d.get("current_price") or d.get("close") or d.get("prev_day_close")
+    out: dict[str, dict] = {}
+    for o in d.get("options") or []:
+        m = OCC.match(str(o.get("option", "")).replace(" ", ""))
+        if not m:
+            continue
+        exp = f"20{m['yy']}-{m['mm']}-{m['dd']}"
+        k = int(m["k"]) / 1000.0
+        q = {"bid": float(o.get("bid") or 0), "ask": float(o.get("ask") or 0),
+             "oi": int(o.get("open_interest") or 0), "delta": o.get("delta"), "iv": o.get("iv"),
+             "volume": int(o.get("volume") or 0)}
+        side = "calls" if m["cp"] == "C" else "puts"
+        out.setdefault(exp, {"calls": {}, "puts": {}})[side][k] = q
+    return (float(spot) if spot else None), out
+
+
+def cboe_chain(sym: str):
+    js = http_json(CBOE.format(urllib.parse.quote(("_" + sym) if sym in ("SPX", "NDX", "RUT", "VIX") else sym)), UA)
+    return parse_cboe(js) if js else (None, {})
+
+
+# ------------------------------------------------------------------ per name
+
+def trading_days(today: date, exp: date) -> int:
+    hol = {date.fromisoformat(h) for h in HOLIDAYS}
+    return osc.trading_days_between(today, exp, hol)
+
+
+def own_ratios(ds: list[str], px: list[float], earn_dates: list[str]) -> tuple[set[int], list[float]]:
+    """Indexes of earnings-reaction returns, and each reaction in units of the base daily sigma
+    known the day before."""
+    rets = osc.log_returns(px)
+    skip: set[int] = set()
+    for d in earn_dates:
+        p = next((i for i, x in enumerate(ds) if x >= d), None)
+        if p is None:
+            continue
+        cand = [j for j in (p - 1, p) if 0 <= j < len(rets)]
+        if cand:
+            skip.add(max(cand, key=lambda j: abs(rets[j])))
+    ratios = []
+    for j in sorted(skip):
+        vi = osc.variance_inputs(rets[:j], {s for s in skip if s < j})
+        if vi:
+            s = math.sqrt(0.5 * vi["ewma"] + 0.5 * vi["y1"])
+            if s > 0:
+                ratios.append(rets[j] / s)
+    return skip, ratios
+
+
+def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict[str, str]) -> dict:
+    spot, chain = cboe_chain(sym)
+    if not chain or not spot:
+        return {"sym": sym, "status": "no chain"}
+    exps = []
+    for e in chain:
+        ed = date.fromisoformat(e)
+        dte = (ed - today).days
+        if osc.MIN_DTE <= dte <= osc.MAX_DTE:
+            exps.append((e, ed, dte))
+    if not exps:
+        return {"sym": sym, "status": "no expiry in window"}
+    ds, px = closes(sym, key, today)
+    if len(px) < 300:
+        return {"sym": sym, "status": "short history"}
+    earn = [] if sym in ETFS else past_earnings(sym, key, today)
+    skip, ratios = own_ratios(ds, px, earn)
+    vi = osc.variance_inputs(osc.log_returns(px), skip)
+    if not vi:
+        return {"sym": sym, "status": "no vol"}
+    nd = nxt.get(sym)
+    plays = []
+    for e, ed, dte in exps:
+        h = trading_days(today, ed)
+        sig = osc.daily_sigma(vi, h, model)
+        spans = bool(nd and today.isoformat() <= nd <= e)
+        jumps = osc.earnings_jumps(ratios, model) if spans else None
+        plays += osc.score_expiry(sym, e, dte, h, float(spot), sig, chain[e]["calls"], chain[e]["puts"],
+                                  model, jumps, cfg["max_risk"], cfg["min_pop"])
+    for p in plays:
+        p["next_earnings"] = nd
+    return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": spot,
+            "sigma_ann": round(osc.daily_sigma(vi, 21, model) * math.sqrt(osc.TRADING_DAYS), 4)}
+
+
+# ------------------------------------------------------------------ forward test
+
+def score_log(log: list[dict], key: str, today: date) -> list[dict]:
+    """Settle every logged play whose expiry has passed, at the underlying's close on expiry."""
+    cache: dict[str, dict[str, float]] = {}
+    for p in log:
+        if p.get("settled") or p["expiry"] >= today.isoformat():
+            continue
+        sym = p["sym"]
+        if sym not in cache:
+            js = fmp(f"historical-price-eod/light?symbol={urllib.parse.quote(sym)}"
+                     f"&from={p['expiry']}&to={today}", key) or []
+            cache[sym] = {r["date"]: float(r["price"]) for r in js if isinstance(r, dict) and r.get("price")}
+        s = cache[sym].get(p["expiry"])
+        if s is None:
+            later = sorted(d for d in cache[sym] if d >= p["expiry"])
+            if not later or (date.fromisoformat(later[0]) - date.fromisoformat(p["expiry"])).days > 4:
+                continue
+            s = cache[sym][later[0]]
+        legs = [{"type": lg["type"], "strike": lg["strike"], "qty": lg["qty"]} for lg in p["legs"]]
+        quotes = [{"bid": lg["bid"], "ask": lg["ask"]} for lg in p["legs"]]
+        e = osc.evaluate(legs, quotes, [s])
+        p.update({"settled": True, "settle_price": s, "pnl": round(e["ev"], 2), "won": e["ev"] > 0})
+    return log
+
+
+def record(log: list[dict]) -> dict:
+    done = [p for p in log if p.get("settled")]
+    if not done:
+        return {"n": 0}
+    n = len(done)
+    brier = sum((p["pop"] - (1.0 if p["won"] else 0.0)) ** 2 for p in done) / n
+    return {"n": n, "won": sum(p["won"] for p in done), "pnl": round(sum(p["pnl"] for p in done), 2),
+            "risk": round(sum(p["risk"] for p in done), 2),
+            "pop_said": round(sum(p["pop"] for p in done) / n, 4),
+            "ev_said": round(sum(p["ev"] for p in done), 2), "brier": round(brier, 4)}
+
+
+# ------------------------------------------------------------------ card
+
+KIND = {"long_call": "Buy call", "long_put": "Buy put", "short_put": "Sell put (cash-secured)",
+        "call_debit": "Call debit spread", "put_debit": "Put debit spread",
+        "put_credit": "Put credit spread", "call_credit": "Call credit spread"}
+
+
+def describe(p: dict) -> str:
+    legs = " / ".join(f"{'BUY' if lg['qty'] > 0 else 'SELL'} {lg['strike']:g}{'C' if lg['type'] == 'call' else 'P'}"
+                      for lg in p["legs"])
+    exp = date.fromisoformat(p["expiry"])
+    return f"{p['sym']} {exp.strftime('%b')} {exp.day} {legs}"
+
+
+def money(x: float) -> str:
+    return f"-${abs(x):,.0f}" if x < 0 else f"${x:,.0f}"
+
+
+def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
+    L = [f"# Option scout {asof[:10]}: {len(top)} plays from {st['scanned']} names"
+         if top else f"# Option scout {asof[:10]}: no play cleared the bar ({st['scanned']} names scanned)", ""]
+    L.append(f"Scanned {st['scanned']} names ({st['with_chain']} with a liquid chain), "
+             f"{st['passed']} plays passed every test. Quotes are Cboe's, 15 minutes delayed, at "
+             f"{asof[11:16]}Z. Max loss per play capped at {money(cfg['max_risk'])}.")
+    L.append("")
+    if top:
+        L += ["| # | Play | Price | Our chance of profit | Market's | Expected profit (worst case) | Max loss | Breakeven |",
+              "|---|---|---|---|---|---|---|---|"]
+        for i, p in enumerate(top, 1):
+            px = p["entry"]
+            price = f"{'pay' if px > 0 else 'collect'} ${abs(px):.2f}"
+            mk = f"{p['pop_mkt']:.0%}" if p.get("pop_mkt") is not None else "-"
+            ern = f" (earnings {p['next_earnings']})" if p.get("earnings_in_window") else ""
+            L.append(f"| {i} | {KIND[p['kind']]}: {describe(p)}{ern} | {price} | {p['pop']:.0%} | {mk} | "
+                     f"{money(p['ev'])} ({money(p['ev_worst'])}) | {money(p['risk'])} | {p['breakeven']:.2f} |")
+        L += ["", "How to read it: price is per share (x100 per contract), a limit at the middle of the "
+              "bid and ask, moved toward the touch only if it does not fill. Expected profit is per "
+              "contract after costs, held to expiry; the number in brackets is the worst of our "
+              "stressed models (volatility 20% lower and 25% higher). 'Market's' is the chance the "
+              "option prices themselves imply. Re-quote before placing; skip a play whose price moved."]
+    L += ["", "## Is it working? (forward test, every play the scout has listed)", ""]
+    if rec.get("n"):
+        L.append(f"{rec['n']} plays settled: {rec['won']} profitable ({rec['won'] / rec['n']:.0%}; the model said "
+                 f"{rec['pop_said']:.0%}). Total {money(rec['pnl'])} on {money(rec['risk'])} at risk; the model "
+                 f"expected {money(rec['ev_said'])}. Brier {rec['brier']:.3f} (lower is better; 0.25 = a coin flip).")
+    else:
+        L.append("No listed play has expired yet. The first results arrive two to ten weeks after the first card.")
+    L += ["", "**What the evidence says (option_scout_results.md):** our probabilities were accurate out of "
+          "sample (SPY puts 2017-2026: model 9.6% in the money, actual 10.4%; the VIX said 15.2%), but "
+          "ranking SPY puts by our expected profit did NOT pick the better trades. Most plays here are "
+          "premium SALES: they win often and lose big when they lose. Size so the max loss is money you "
+          "can lose, one or two plays at a time. Advisory only; nothing is placed for you."]
+    return "\n".join(L) + "\n"
+
+
+# ------------------------------------------------------------------ main
+
+def due(now: datetime, state: dict, force: bool) -> bool:
+    if force:
+        return True
+    et = now.astimezone(ET)
+    d = et.date()
+    if d.weekday() >= 5 or d.isoformat() in HOLIDAYS:
+        return False
+    if (et.hour, et.minute) < SCAN_AFTER_ET or et.hour >= 16:
+        return False
+    return state.get("last_scan_date") != d.isoformat()
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--only", default="")
+    a = ap.parse_args()
+    key = os.environ.get("FMP_API_KEY", "")
+    if not key:
+        print("FMP_API_KEY missing")
+        return 1
+    model = load(MODEL, None)
+    if not model:
+        print("option_scout_model.json missing: run option_scout_backtest.py first")
+        return 1
+    cfg = {**defaults(), **load(CONFIG, {})}
+    state = load(STATE, {})
+    now = datetime.now(timezone.utc)
+    if not due(now, state, a.force or bool(a.only)):
+        print("not due")
+        return 0
+    today = now.astimezone(ET).date()
+    syms = [s.strip().upper() for s in a.only.split(",") if s.strip()] or universe(key, cfg)
+    nxt = next_earnings(key, today)
+    t0 = time.time()
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        res = list(ex.map(lambda s: scan_name(s, key, today, model, cfg, nxt), syms))
+    plays = [p for r in res if r.get("status") == "ok" for p in r["plays"]]
+    top = osc.best_per_symbol(plays, top=cfg["top"])
+    st = {"scanned": len(syms), "with_chain": sum(1 for r in res if r.get("status") not in ("no chain",)),
+          "passed": len(plays), "seconds": round(time.time() - t0),
+          "status_counts": {k: sum(1 for r in res if r.get("status") == k) for k in {r.get("status") for r in res}}}
+    asof = now.strftime("%Y-%m-%dT%H:%MZ")
+    log = load(LOG, [])
+    log = score_log(log, key, today)
+    if not a.dry:
+        for p in top[: cfg["log_top"]]:
+            log.append({**{k: p[k] for k in ("sym", "expiry", "dte", "kind", "legs", "spot", "entry", "risk",
+                                             "ev", "ev_worst", "pop", "pop_mkt", "breakeven", "edge_30d",
+                                             "earnings_in_window")}, "listed": today.isoformat()})
+    rec = record(log)
+    text = card(top, st, rec, asof, cfg)
+    print(text)
+    print(json.dumps(st))
+    if a.dry:
+        return 0
+    STATE.write_text(json.dumps({"last_scan_date": today.isoformat(), "asof_utc": asof, "stats": st,
+                                 "record": rec, "config": cfg, "top": top}, indent=1))
+    LOG.write_text(json.dumps(log, indent=1))
+    REPORT.write_text(text)
+    gh = os.environ.get("GITHUB_OUTPUT")
+    if gh:
+        with open(gh, "a") as f:
+            f.write(f"notify=yes\ntitle={text.splitlines()[0].lstrip('# ').strip()}\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
