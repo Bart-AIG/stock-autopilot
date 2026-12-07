@@ -73,6 +73,13 @@ def test_market_prob_above():
     calls = [dict(strike=k, bid=p - 0.01, ask=p + 0.01) for k, p in ((98, 3.0), (99, 2.7), (100, 2.4), (101, 2.1))]
     assert abs(osc.market_prob_above(calls, 99.5) - 0.30) < 1e-9
     assert osc.market_prob_above(calls, 120) is None
+    # Below the spot the puts decide: put mids rise 0.01 per $1 of strike around 90 -> 1% below,
+    # 99% above, even when the deep in-the-money call mids are noisy (they would say 70%).
+    puts = [dict(strike=k, bid=p - 0.01, ask=p + 0.01) for k, p in ((88, 0.10), (89, 0.11), (90, 0.12), (91, 0.13))]
+    noisy = [dict(strike=k, bid=p - 1, ask=p + 1) for k, p in ((89, 12.0), (90, 11.3))]
+    assert abs(osc.market_prob_above(noisy, 89.5) - 0.70) < 1e-9
+    assert abs(osc.market_prob_above(noisy, 89.5, puts, spot=100.0) - 0.99) < 1e-9
+    assert abs(osc.market_prob_above(noisy, 89.5, puts, spot=80.0) - 0.70) < 1e-9   # above spot: calls
 
 
 def test_score_expiry_filters():
@@ -83,8 +90,15 @@ def test_score_expiry_filters():
     plays = osc.score_expiry("TEST", "2027-01-15", 30, 21, 100.0, 0.005, calls, puts, MODEL)
     assert plays, "expected at least one play"
     for p in plays:
-        assert p["pop"] >= osc.MIN_POP and p["ev_worst"] > 0 and p["ev"] >= p["ev_worst"]
+        assert osc.MIN_POP <= p["pop"] <= osc.MAX_POP and p["ev_worst"] > 0 and p["ev"] >= p["ev_worst"]
         assert p["kind"] != "long_call"
+    # A far put with a real bid: our narrow model calls selling it near-certain, so the 95% cap
+    # drops it; without the cap it comes back
+    far = {**puts, 85: q(0.20, 0.22), 80: q(0.10, 0.11)}
+    capped = osc.score_expiry("TEST", "2027-01-15", 30, 21, 100.0, 0.005, calls, far, MODEL)
+    uncapped = osc.score_expiry("TEST", "2027-01-15", 30, 21, 100.0, 0.005, calls, far, MODEL, max_pop=1.0)
+    assert all(p["pop"] <= osc.MAX_POP for p in capped)
+    assert any(p["pop"] > osc.MAX_POP and p["legs"][0]["strike"] == 85 for p in uncapped)
     # DTE outside the window -> nothing
     assert osc.score_expiry("TEST", "x", 5, 3, 100.0, 0.005, calls, puts, MODEL) == []
 

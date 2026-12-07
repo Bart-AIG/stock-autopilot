@@ -64,7 +64,7 @@ SCAN_AFTER_ET = (10, 30)          # first scan of the day at or after 10:30 ET (
 
 
 def defaults() -> dict:
-    return {"max_risk": 500.0, "min_pop": osc.MIN_POP, "min_market_cap": 10e9, "max_names": 550,
+    return {"max_risk": 500.0, "min_pop": osc.MIN_POP, "max_pop": osc.MAX_POP, "min_market_cap": 10e9, "max_names": 550,
             "top": 10, "log_top": 10}
 
 
@@ -154,9 +154,10 @@ def parse_alpaca(snaps: dict, contracts: list[dict]) -> dict[str, dict]:
     """Alpaca option snapshots + contract list -> {expiry: {"calls": {K: quote}, "puts": {K: quote}}}.
     Open interest comes from the contract list; a contract missing from it gets 0 and fails the
     liquidity test."""
-    oi = {}
+    oi, oi_date = {}, {}
     for c in contracts or []:
         if isinstance(c, dict) and c.get("symbol"):
+            oi_date[c["symbol"]] = c.get("open_interest_date")
             try:
                 oi[c["symbol"]] = int(float(c.get("open_interest") or 0))
             except (TypeError, ValueError):
@@ -171,7 +172,8 @@ def parse_alpaca(snaps: dict, contracts: list[dict]) -> dict[str, dict]:
         exp = f"20{m['yy']}-{m['mm']}-{m['dd']}"
         k = int(m["k"]) / 1000.0
         q = {"bid": float(qt.get("bp") or 0), "ask": float(qt.get("ap") or 0), "oi": oi.get(occ, 0),
-             "delta": g.get("delta"), "iv": sn.get("impliedVolatility"), "t": qt.get("t")}
+             "delta": g.get("delta"), "iv": sn.get("impliedVolatility"), "t": qt.get("t"),
+             "oi_date": oi_date.get(occ)}
         side = "calls" if m["cp"] == "C" else "puts"
         out.setdefault(exp, {"calls": {}, "puts": {}})[side][k] = q
     return out
@@ -322,7 +324,7 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
         spans = bool(nd and today.isoformat() <= nd <= e)
         jumps = osc.earnings_jumps(ratios, model) if spans else None
         plays += osc.score_expiry(sym, e, dte, h, float(spot), sig, chain[e]["calls"], chain[e]["puts"],
-                                  model, jumps, cfg["max_risk"], cfg["min_pop"], state)
+                                  model, jumps, cfg["max_risk"], cfg["min_pop"], state, cfg["max_pop"])
     for p in plays:
         p["next_earnings"] = nd
     return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": round(spot, 2), "setup": state,
@@ -338,7 +340,7 @@ def sample_quotes(sym: str, chain: dict, today: date, spot: float, last: float) 
         ks = sorted(chain[e][side], key=lambda k: abs(k - spot))[:4]
         for k in sorted(ks):
             q = chain[e][side][k]
-            print(f"  {side[:-1]:4s} {k:>8.2f}  bid {q['bid']:.2f} ask {q['ask']:.2f}  oi {q['oi']}  iv {q['iv']}  t {q['t']}")
+            print(f"  {side[:-1]:4s} {k:>8.2f}  bid {q['bid']:.2f} ask {q['ask']:.2f}  oi {q['oi']} ({q.get('oi_date')})  iv {q['iv']}  t {q['t']}")
 
 
 # ------------------------------------------------------------------ forward test
@@ -430,7 +432,9 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
               "bid and ask, moved toward the touch only if it does not fill. Expected profit is per "
               "contract after costs, held to expiry; the number in brackets is the worst of our "
               "stressed models (volatility 20% lower, 25% higher, no upward drift). 'Market's' is the chance the "
-              "option prices themselves imply. Re-quote before placing; skip a play whose price moved."]
+              "option prices themselves imply. Nothing rated above 95% is listed: past that our odds are decided "
+              "in the far tail, where they ran several times too low. Re-quote before placing; skip a play whose "
+              "price moved."]
     L += ["", "## Is it working? (forward test, every play the scout has listed)", ""]
     if rec.get("n"):
         L.append(f"{rec['n']} plays settled ({rec.get('open', 0)} still open): {rec['won']} profitable "
@@ -451,7 +455,8 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
           "the middle range ours run about 3 points high (we said 60%, 56% happened), so read the 60% bar as "
           "about 57%. A dip in an uptrend added nothing to the odds. On real SPY put prices 2017-2026 our "
           "chance of a loss was closer to the truth than the market's (we said 14%, 13.8% happened, the VIX "
-          "implied 20%), but our RANKING was backwards: the fifth of puts we rated best lost $1.11 per $1,000 "
+          "implied 20%); where we said 99% or better, a loss came 3.2% of the time, not 0.7%, which is why the "
+          "list stops at 95%. Our RANKING was backwards: the fifth of puts we rated best lost $1.11 per $1,000 "
           "of margin and the fifth we rated worst made $5.33. So the list is not an edge yet; the forward "
           "test above is how we find out. Most plays are premium sales: they win often and lose several "
           "times the credit when they lose. One or two at a time, with money you can lose. Advisory only; "

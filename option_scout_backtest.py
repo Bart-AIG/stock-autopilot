@@ -316,7 +316,7 @@ def spy_edge_test(model):
             e = osc.evaluate(legs, [q], samples)
             worst = min([e["ev"]] + [osc.evaluate(legs, [q], osc.terminal_prices(c["spot"], sig, h, model, None, m, dm))["ev"]
                                      for m, dm in osc.STRESS])
-            passes = e["pop"] >= osc.MIN_POP and worst > 0
+            passes = osc.MIN_POP <= e["pop"] <= osc.MAX_POP and worst > 0
             pnl = 100 * (-(e["entry"]) - max(0.0, k - c["exp_close"])) - osc.FEE_PER_CONTRACT
             if k - c["exp_close"] > -0.01 * k:          # ended near/in the money: second crossing
                 pnl -= 100 * osc.FILL_FRACTION * half
@@ -384,6 +384,51 @@ def main():
     print(OUT.read_text()[:4000])
 
 
+def edge_section(edge) -> list[str]:
+    e = edge
+    L = ["", "## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes", "",
+          "Each put sold at its real closing price at entry and held to expiry (costs as in "
+          "options_backtest.py). Grouped by what OUR model said the sale was worth at entry.", "",
+          "| Model expected profit at entry | Puts | Avg real P/L per put | Win rate | Model chance it ends in the money | Actually ended in the money | VIX-implied chance in the money |",
+          "|---|---|---|---|---|---|---|"]
+    evs = np.array([x["ev"] for x in e])
+    ps = np.array([x["passes"] for x in e])
+    for label, m in (("Model says sell (EV > 0)", evs > 0), ("Model says do not (EV <= 0)", evs <= 0),
+                     ("Passes every scout test (pop 60-95%, stressed EV > 0)", ps),
+                     ("Fails at least one scout test", ~ps)):
+        if m.sum():
+            sub = [x for x, k in zip(e, m) if k]
+            L.append(f"| {label} | {len(sub)} | ${np.mean([x['pnl'] for x in sub]):.2f} | "
+                     f"{np.mean([x['pnl'] > 0 for x in sub]):.1%} | {np.mean([x['p_itm_model'] for x in sub]):.1%} | "
+                     f"{np.mean([x['itm'] for x in sub]):.1%} | {np.mean([x['p_itm_vix'] for x in sub]):.1%} |")
+    qs = np.quantile(evs, [0, .2, .4, .6, .8, 1])
+    L += ["", "| Model EV quintile | Puts | Avg model EV | Avg real P/L | Real P/L per $1,000 of margin |", "|---|---|---|---|---|"]
+    for i in range(5):
+        m = (evs >= qs[i]) & ((evs < qs[i + 1]) if i < 4 else (evs <= qs[i + 1]))
+        sub = [x for x, k in zip(e, m) if k]
+        if sub:
+            L.append(f"| {i + 1} | {len(sub)} | ${np.mean([x['ev'] for x in sub]):.2f} | ${np.mean([x['pnl'] for x in sub]):.2f} | "
+                     f"${1000 * np.mean([x['pnl'] / x['margin'] for x in sub]):.2f} |")
+    for zv in (0, 0.5, 1.0, 1.5, 2.0):
+        sub = [x for x in e if x["z"] == zv]
+        L.append(f"\nz = {zv}: model EV ${np.mean([x['ev'] for x in sub]):.2f}, real P/L ${np.mean([x['pnl'] for x in sub]):.2f}, "
+                 f"model P(ITM) {np.mean([x['p_itm_model'] for x in sub]):.1%}, VIX P(ITM) {np.mean([x['p_itm_vix'] for x in sub]):.1%}, "
+                 f"actual {np.mean([x['itm'] for x in sub]):.1%} (n={len(sub)})")
+    L += ["", "## 3b. Where our chance of profit stops being trustworthy", "",
+          "The same puts grouped by OUR chance the sale makes money. Above 95% the outcome is decided in the "
+          "far tail, where the model has least data; this is why the scout lists nothing rated above 95%.", "",
+          "| Our chance of profit | Puts | Model chance it ends in the money | Actually ended in the money | "
+          "VIX-implied | Avg real P/L per put | Worst put |", "|---|---|---|---|---|---|---|"]
+    for lo, hi in ((0.60, 0.85), (0.85, 0.95), (0.95, 0.99), (0.99, 1.01)):
+        sub = [x for x in e if lo <= x["pop"] < hi]
+        if sub:
+            L.append(f"| {lo:.0%}-{min(hi, 1):.0%} | {len(sub)} | {np.mean([x['p_itm_model'] for x in sub]):.1%} | "
+                     f"{np.mean([x['itm'] for x in sub]):.1%} | {np.mean([x['p_itm_vix'] for x in sub]):.1%} | "
+                     f"${np.mean([x['pnl'] for x in sub]):.2f} | ${min(x['pnl'] for x in sub):,.0f} |")
+    L.append("\nSmall samples, and the puts in one month move together: read the bands as direction, not precision.")
+    return L
+
+
 def write_report(model, oos, edge, syms, dip_oos=None):
     L = ["# Option scout: is our probability right, and does it find edge?", "",
          f"Run {date.today().isoformat()} by `option_scout_backtest.py`. Panel: {len(syms)} symbols, "
@@ -431,36 +476,7 @@ def write_report(model, oos, edge, syms, dip_oos=None):
               "ordinary shape out of sample by at least 1%." if used else
               "no dip shape is used. It did not beat the ordinary shape out of sample by at least 1% at any "
               "horizon, so a dip is priced like any other day.")]
-    # edge
-    e = edge
-    L += ["", "## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes", "",
-          "Each put sold at its real closing price at entry and held to expiry (costs as in "
-          "options_backtest.py). Grouped by what OUR model said the sale was worth at entry.", "",
-          "| Model expected profit at entry | Puts | Avg real P/L per put | Win rate | Model chance it ends in the money | Actually ended in the money | VIX-implied chance in the money |",
-          "|---|---|---|---|---|---|---|"]
-    evs = np.array([x["ev"] for x in e])
-    ps = np.array([x["passes"] for x in e])
-    for label, m in (("Model says sell (EV > 0)", evs > 0), ("Model says do not (EV <= 0)", evs <= 0),
-                     ("Passes every scout test (pop >= 60%, stressed EV > 0)", ps),
-                     ("Fails at least one scout test", ~ps)):
-        if m.sum():
-            sub = [x for x, k in zip(e, m) if k]
-            L.append(f"| {label} | {len(sub)} | ${np.mean([x['pnl'] for x in sub]):.2f} | "
-                     f"{np.mean([x['pnl'] > 0 for x in sub]):.1%} | {np.mean([x['p_itm_model'] for x in sub]):.1%} | "
-                     f"{np.mean([x['itm'] for x in sub]):.1%} | {np.mean([x['p_itm_vix'] for x in sub]):.1%} |")
-    qs = np.quantile(evs, [0, .2, .4, .6, .8, 1])
-    L += ["", "| Model EV quintile | Puts | Avg model EV | Avg real P/L | Real P/L per $1,000 of margin |", "|---|---|---|---|---|"]
-    for i in range(5):
-        m = (evs >= qs[i]) & ((evs < qs[i + 1]) if i < 4 else (evs <= qs[i + 1]))
-        sub = [x for x, k in zip(e, m) if k]
-        if sub:
-            L.append(f"| {i + 1} | {len(sub)} | ${np.mean([x['ev'] for x in sub]):.2f} | ${np.mean([x['pnl'] for x in sub]):.2f} | "
-                     f"${1000 * np.mean([x['pnl'] / x['margin'] for x in sub]):.2f} |")
-    for zv in (0, 0.5, 1.0, 1.5, 2.0):
-        sub = [x for x in e if x["z"] == zv]
-        L.append(f"\nz = {zv}: model EV ${np.mean([x['ev'] for x in sub]):.2f}, real P/L ${np.mean([x['pnl'] for x in sub]):.2f}, "
-                 f"model P(ITM) {np.mean([x['p_itm_model'] for x in sub]):.1%}, VIX P(ITM) {np.mean([x['p_itm_vix'] for x in sub]):.1%}, "
-                 f"actual {np.mean([x['itm'] for x in sub]):.1%} (n={len(sub)})")
+    L += edge_section(edge)
     OUT.write_text("\n".join(L) + "\n")
 
 

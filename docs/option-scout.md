@@ -21,6 +21,7 @@ listed play, scored at expiry). Settings: `option_scout_config.json` (optional; 
 | Trigger | After every Stock Report run on master (cron-job.org, hourly 9:00 am to 2:00 pm Central). Scans once per trading day, on the first trigger at or after 10:30 ET. | `.github/workflows/option-scout.yml` |
 | Universe | Every US stock FMP lists above $10B of market cap (top 550 by size) plus 26 liquid ETFs. Not a watch list. | `option_scout_run.universe()` |
 | Chains | Alpaca's free options data (a free Alpaca account's "indicative" feed): bid, ask and greeks for every contract 14 to 70 days out within 50% of the price, and open interest from Alpaca's contract list. Keys in the `ALPACA_KEY_ID` / `ALPACA_SECRET_KEY` repo secrets. Cboe's free feed was the first choice and refuses GitHub's runners (measured 2026-12-07). | `alpaca_chain()` |
+| Market's chance |  Read off the same expiry's option mids: the put slope across strikes below the spot, the call slope above it (deep in-the-money call mids are too noisy: they read SPY 545 as 86% on 2026-12-07). |
 | Spot | Read from the chain itself by put-call parity, so the stock price and the option quotes share a timestamp. | `parity_spot()` |
 | Prices | FMP daily closes (3 years) and past earnings dates; the FMP earnings calendar for the next report. | `closes()`, `past_earnings()` |
 | Model | Our distribution of the price at every expiry 14 to 70 days out; every single leg and vertical priced against it. | `option_scout.score_expiry()` |
@@ -57,7 +58,7 @@ All of these, on every play:
 |---|---|
 | Liquid | Every leg: bid/ask spread at most 10% of mid, open interest at least 100; a leg we sell has a bid of at least $0.05. |
 | Time | 14 to 70 days to expiry. 0-1 DTE stays banned (CLAUDE.md). |
-| High probability | Our chance of a profit at expiry at least 60%. |
+| High probability | Our chance of a profit at expiry between 60% and 95%. Above 95% the play is decided in the far tail, where the model is blind (its shape ends at 1 in 400): on real SPY puts, sales it rated 99%+ ended in the money 3.2% of the time against the 0.7% it said, and lost $78 a put on average (`option_scout_results.md` 3b). |
 | Positive edge | Expected profit after costs above zero under our model AND under all three stressed models (volatility 20% lower and 25% higher, and no upward drift). |
 | Size | Max loss per play at most $500 (`max_risk`). |
 | No naked calls | A short call is only ever the short leg of a spread. |
@@ -77,6 +78,7 @@ below from 2019-2026 unless it says otherwise).
 | Are they unbiased? | Close, not exact. In the 30% to 85% range we run about 3 points high on "finishes above the strike" (said 59.5%, 56.2% happened at 21 sessions), because the upward drift fitted on 2010-2018 was stronger than 2019-2026's. Read the 60% bar as about 57%. The no-drift stress in section 3 is the guard on expected profit. |
 | Does a dip in an uptrend (the sleeves' entry) change the odds? | No. The dip-only shape scored worse than the ordinary shape at 10, 21 and 42 sessions and level at 63 (Brier 0.1247 vs 0.1237 at 21). The live model prices a dip like any other day; dip plays are tagged only so the forward test can report them separately. |
 | Are our chances better than the market's? | On SPY puts 2017-2026, yes: on the puts we rated a sale we said 14.0% would finish in the money, 13.8% did, and the VIX implied 20.0%. |
+| Where do they stop being right? | Above 95%. By our chance of profit: 85-95% said 12.2% in the money, 12.3% happened; 95-99% said 3.1%, 4.3% happened; 99%+ said 0.7%, 3.2% happened (63 puts, average -$78). The list stops at 95%. The 95-99% band still made $70 a put on SPY, whose puts are dear, so the cap gives some of that up to keep the stated odds honest. |
 | Does ranking by our expected profit pick better trades? | **No, it ran backwards.** Sorted into fifths by our expected profit, real profit per $1,000 of margin was $5.33, $2.78, $0.11, $2.95 and -$1.11 from the fifth we rated worst to the fifth we rated best. When the market charged far more than past prices justified, it was usually pricing trouble that came (2018-11, 2020-02, 2022-04, 2022-08). |
 
 **What that means for the card.** The chances it shows are honest. The ranking is not an edge, and

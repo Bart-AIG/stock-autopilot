@@ -43,6 +43,11 @@ STRESS = ((0.80, False), (1.25, False), (1.0, True))
                                  # (volatility multiplier, drift removed): the edge must survive
                                  # 20% less and 25% more volatility, and no upward drift at all
 MIN_POP = 0.60                   # "high probability": our chance of a profit at expiry
+MAX_POP = 0.95                   # and no higher: past 95% the play is decided in the far tail, where
+                                 # the model is blind (its shape ends at 1 in 400). On real SPY puts
+                                 # 2017-26 sales it rated 85-95% ended in the money 12.3% of the time
+                                 # (it said 12.2%); 95-99%: 4.3% (it said 3.1%); 99%+: 3.2% (it said
+                                 # 0.7%), an average LOSS of $78 a put (option_scout_results.md, 3b)
 MIN_DTE, MAX_DTE = 14, 70        # no 0-1 DTE (banned); nothing so long the forecast is stale
 MAX_SPREAD_PCT = 0.10            # bid/ask spread as a share of mid, per leg
 MIN_OI = 100                     # open interest per leg
@@ -236,20 +241,29 @@ def liquid(q: dict, selling: bool = False) -> bool:
     return not selling or bid >= MIN_BID
 
 
-def market_prob_above(calls: list[dict], k: float) -> float | None:
-    """The market's own (risk-neutral) chance the stock ends above k, read off the call prices of
-    the same expiry: minus the slope of call mid prices across strikes around k. Ours, from the
-    prices; not the broker's 'chance of profit'."""
-    pts = sorted((c["strike"], (c["bid"] + c["ask"]) / 2) for c in calls
-                 if c.get("ask", 0) > 0 and c.get("bid") is not None)
-    lo = [p for p in pts if p[0] <= k]
-    hi = [p for p in pts if p[0] > k]
-    if not lo or not hi:
-        return None
-    (k1, c1), (k2, c2) = lo[-1], hi[0]
-    if k2 <= k1:
-        return None
-    return max(0.0, min(1.0, (c1 - c2) / (k2 - k1)))
+def market_prob_above(calls: list[dict], k: float, puts: list[dict] | None = None,
+                      spot: float | None = None) -> float | None:
+    """The market's own (risk-neutral) chance the stock ends above k, read off option prices of the
+    same expiry: minus the slope of call mids across the strikes around k, or, below the spot, one
+    minus the slope of put mids (out-of-the-money puts are quoted tighter than deep in-the-money
+    calls, whose noisy mids read SPY 545 as an 86% chance on 2026-12-07 when the puts said 99%).
+    Ours, from the prices; not the broker's 'chance of profit'."""
+    def slope(rows):
+        pts = sorted((c["strike"], (c["bid"] + c["ask"]) / 2) for c in rows
+                     if c.get("ask", 0) > 0 and c.get("bid") is not None)
+        lo = [x for x in pts if x[0] <= k]
+        hi = [x for x in pts if x[0] > k]
+        if not lo or not hi or hi[0][0] <= lo[-1][0]:
+            return None
+        (k1, v1), (k2, v2) = lo[-1], hi[0]
+        return (v2 - v1) / (k2 - k1)
+
+    if puts and spot is not None and k < spot:
+        sl = slope(puts)                                # d(put)/dK = chance of ending below K
+        if sl is not None:
+            return max(0.0, min(1.0, 1 - sl))
+    sl = slope(calls)                                   # d(call)/dK = minus the chance above K
+    return None if sl is None else max(0.0, min(1.0, -sl))
 
 
 def structures(calls: dict[float, dict], puts: dict[float, dict], spot: float,
@@ -302,8 +316,8 @@ def structures(calls: dict[float, dict], puts: dict[float, dict], spot: float,
 def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma_d: float,
                  calls: dict, puts: dict, model: dict, jumps: list[float] | None = None,
                  max_risk: float | None = None, min_pop: float = MIN_POP,
-                 state: str = "none") -> list[dict]:
-    """All plays on one expiry that pass: liquid legs, our chance of profit >= min_pop, expected
+                 state: str = "none", max_pop: float = MAX_POP) -> list[dict]:
+    """All plays on one expiry that pass: liquid legs, our chance of profit between min_pop and max_pop, expected
     profit after costs > 0 under the base AND every stressed model, and (optionally) a capital at
     risk no larger than max_risk. h = trading days to expiry."""
     if not (MIN_DTE <= dte_cal <= MAX_DTE) or sigma_d <= 0:
@@ -311,6 +325,7 @@ def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma
     base = np.sort(np.asarray(terminal_prices(spot, sigma_d, h, model, jumps, state=state)))
     stress = [np.asarray(terminal_prices(spot, sigma_d, h, model, jumps, m, dm, state)) for m, dm in STRESS]
     call_rows = [dict(strike=k, **q) for k, q in calls.items()]
+    put_rows = [dict(strike=k, **q) for k, q in puts.items()]
     out = []
     n = len(base)
     for kind, legs, qs in structures(calls, puts, spot):
@@ -324,7 +339,7 @@ def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma
             if quick < min_pop - 0.02:
                 continue
         e = evaluate(legs, qs, base)
-        if e["pop"] < min_pop or e["ev"] <= 0:
+        if e["pop"] < min_pop or e["pop"] > max_pop or e["ev"] <= 0:
             continue
         risk = max_loss(kind, legs, e["entry"])
         if risk <= 0 or (max_risk is not None and risk > max_risk):
@@ -336,7 +351,7 @@ def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma
         be = breakeven(kind, legs, e["entry"])
         mkt = None
         if be is not None:
-            above = market_prob_above(call_rows, be)
+            above = market_prob_above(call_rows, be, put_rows, spot)
             if above is not None:
                 mkt = above if kind in ("long_call", "call_debit", "put_credit", "short_put") else 1 - above
         out.append({

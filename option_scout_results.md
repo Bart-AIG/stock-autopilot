@@ -72,8 +72,8 @@ Each put sold at its real closing price at entry and held to expiry (costs as in
 |---|---|---|---|---|---|---|
 | Model says sell (EV > 0) | 509 | $85.13 | 89.8% | 14.0% | 13.8% | 20.0% |
 | Model says do not (EV <= 0) | 21 | $501.21 | 100.0% | 31.7% | 4.8% | 37.7% |
-| Passes every scout test (pop >= 60%, stressed EV > 0) | 358 | $56.17 | 90.8% | 11.0% | 12.3% | 17.0% |
-| Fails at least one scout test | 172 | $196.22 | 89.0% | 22.5% | 15.7% | 28.3% |
+| Passes every scout test (pop 60-95%, stressed EV > 0) | 163 | $98.21 | 84.7% | 21.7% | 22.1% | 31.5% |
+| Fails at least one scout test | 367 | $103.14 | 92.6% | 11.7% | 9.5% | 15.9% |
 
 | Model EV quintile | Puts | Avg model EV | Avg real P/L | Real P/L per $1,000 of margin |
 |---|---|---|---|---|
@@ -92,3 +92,16 @@ z = 1.0: model EV $121.19, real P/L $87.88, model P(ITM) 8.6%, VIX P(ITM) 15.2%,
 z = 1.5: model EV $88.43, real P/L $53.35, model P(ITM) 3.4%, VIX P(ITM) 5.9%, actual 4.7% (n=106)
 
 z = 2.0: model EV $63.22, real P/L $31.58, model P(ITM) 1.4%, VIX P(ITM) 1.7%, actual 0.9% (n=106)
+
+## 3b. Where our chance of profit stops being trustworthy
+
+The same puts grouped by OUR chance the sale makes money. Above 95% the outcome is decided in the far tail, where the model has least data; this is why the scout lists nothing rated above 95%.
+
+| Our chance of profit | Puts | Model chance it ends in the money | Actually ended in the money | VIX-implied | Avg real P/L per put | Worst put |
+|---|---|---|---|---|---|---|
+| 60%-85% | 160 | 34.3% | 27.5% | 43.4% | $211.17 | $-8,564 |
+| 85%-95% | 146 | 12.2% | 12.3% | 19.9% | $93.60 | $-7,864 |
+| 95%-99% | 161 | 3.1% | 4.3% | 6.1% | $70.35 | $-6,959 |
+| 99%-100% | 63 | 0.7% | 3.2% | 2.3% | $-78.08 | $-6,061 |
+
+Small samples, and the puts in one month move together: read the bands as direction, not precision.
