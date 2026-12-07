@@ -45,14 +45,14 @@ def test_adjusted_eps_restates_gaap_history():
     out = at.target(r, 0.045, TODAY)
     assert out["adj_to_gaap"] == 2.0
     assert abs(out["mult"]["base"] - 20.0) < 1e-6
-    assert abs(out["base"] - 20.0 * out["eps_target"]) < 0.01
+    assert abs(out["methods"]["A_history"] - 20.0 * out["eps_target"]) < 0.01
 
 
 def test_buy_price_meets_hurdle_and_reward_risk():
     out = at.target(rec(), 0.045, TODAY)
     base, bear, buy = out["base"], out["bear"], out["buy_price"]
     assert base / buy - 1 >= out["hurdle"] - 1e-6
-    assert (base - buy) >= 2 * (buy - bear) - 1e-6
+    assert (base - buy) >= 2 * (buy - bear) - 0.02   # values are rounded to the cent
     assert bear < buy < base
 
 
@@ -81,5 +81,36 @@ def test_cyclical_peak_margin_blends_midcycle():
     r["estimates"] = [{"date": "2027-12-31", "ebitdaAvg": 40e9, "revenueAvg": 100e9}]
     out = at.target(r, 0.045, TODAY)
     assert out["method"] == "EV/EBITDA"
-    assert any("peak margins" in f for f in out["flags"])
+    assert any("peak EBITDA margin" in f for f in out["flags"])
     assert out["bear"] < out["base"]
+
+
+def test_base_is_median_of_methods():
+    out = at.target(rec(), 0.045, TODAY)
+    vals = sorted(out["methods"].values())
+    assert set(out["methods"]) == {"A_history", "B_growth", "C_dcf", "D_street"}
+    assert abs(out["base"] - (vals[1] + vals[2]) / 2) < 0.01
+
+
+def test_unit_scale_converts_adr_and_currency():
+    r = rec()
+    r["profile"][0]["price"] = 30.0
+    r["ratios_ttm"] = [{"priceToEarningsRatioTTM": 20.0, "netIncomePerShareTTM": 50.0}]  # 1.5 USD/ADR vs 50 local
+    assert abs(at.unit_scale(r) - 0.03) < 1e-9
+    r["ratios_ttm"] = [{"priceToEarningsRatioTTM": 20.0, "netIncomePerShareTTM": 1.55}]
+    assert at.unit_scale(r) == 1.0
+
+
+def test_street_prefers_recent_targets():
+    r = rec()
+    r["pt_summary"] = [{"lastMonthAvgPriceTarget": 90, "lastMonthCount": 1,
+                        "lastQuarterAvgPriceTarget": 120, "lastQuarterCount": 5}]
+    assert at.street_recent(r) == (120, "last quarter, 5 targets")
+
+
+def test_cyclicals_skip_growth_and_dcf():
+    r = rec(sector="Basic Materials")
+    r["key_metrics"] = [{"date": f"{2016 + i}-12-31", "evToEBITDA": 8.0} for i in range(10)]
+    r["estimates"] += [{"date": "2027-12-31", "ebitdaAvg": 30e9, "revenueAvg": 100e9}]
+    out = at.target(r, 0.045, TODAY)
+    assert "B_growth" not in out["methods"] and "C_dcf" not in out["methods"]

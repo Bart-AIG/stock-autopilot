@@ -200,7 +200,7 @@ def multiples(hist: dict, today: date):
     m10 = statistics.median(vals10)
     m5 = statistics.median(vals5) if len(vals5) >= 3 else m10
     return {"base": min(m5, m10), "median_5y": round(m5, 2), "median_10y": round(m10, 2),
-            "bear": pct(vals10, 0.25), "bull": pct(vals10, 0.75), "n": len(vals10)}
+            "bear": pct(vals10, 0.25), "bull": pct(vals10, 0.75), "min": min(vals10), "n": len(vals10)}
 
 
 # ---------------------------------------------------------------------------
@@ -269,6 +269,15 @@ def fcf_conversion(cash_flow, income):
     return min(max(statistics.median(rs), 0.6), 1.1)
 
 
+def latest_fcf_conversion(cash_flow, income):
+    """FCF / net income for the latest fiscal year, or None."""
+    cf, inc = _first(cash_flow), _first(income)
+    f, ni = _num(cf.get("freeCashFlow")), _num(inc.get("netIncome"))
+    if f is None or not ni or ni <= 0 or cf.get("date") != inc.get("date"):
+        return None
+    return f / ni
+
+
 def ebitda_margin_history(income, today):
     out = []
     for r in _rows(income):
@@ -279,10 +288,57 @@ def ebitda_margin_history(income, today):
     return out
 
 
+CYCLICAL_SECTORS = {"Energy", "Basic Materials"}
+CYCLICAL_SYMBOLS = {"MU"}                      # memory: priced on the cycle, not on growth
+EV_ONLY = {"PAC", "WES", "AM"}                 # airports, midstream: EV/EBITDA, no growth P/E
+NO_EV = {"Financial Services"}                 # banks: EV/EBITDA is meaningless
+PEG_REF = 1.5          # what the market pays per point of growth (S&P ~17.5x fwd for ~12% growth)
+B_RANGE = (12.0, 35.0)
+B_RANGE_BANK = (8.0, 16.0)       # banks: no earnings-growth multiple above ~16x, no FCF DCF
+
+
+def is_cyclical(sym, sector):
+    return sym in CYCLICAL_SYMBOLS or sector in CYCLICAL_SECTORS
+
+
 def use_ebitda(sym, sector, pe_hist):
-    if sym in EBITDA_SYMBOLS or sector in EBITDA_SECTORS:
+    if sector in NO_EV:
+        return False
+    if sym in EBITDA_SYMBOLS or sym in EV_ONLY or is_cyclical(sym, sector):
         return True
     return len(pe_hist) < 4
+
+
+def unit_scale(rec):
+    """USD-per-ADR per local-currency-per-share. FMP's TTM P/E is currency-consistent,
+    so price / P/E is EPS in USD per ADR; dividing by TTM EPS in the reporting
+    currency gives the scale. 1.0 for US reporters (and whenever it is within 25%)."""
+    prof, rt = _first(rec.get("profile")), _first(rec.get("ratios_ttm"))
+    price, pe, ni = _num(prof.get("price")), _num(rt.get("priceToEarningsRatioTTM")), _num(rt.get("netIncomePerShareTTM"))
+    if not (price and pe and ni) or pe <= 0 or ni <= 0:
+        return 1.0
+    sc = price / (pe * ni)
+    return sc if abs(math.log(sc)) > math.log(1.25) else 1.0
+
+
+def street_recent(rec):
+    ps, pc = _first(rec.get("pt_summary")), _first(rec.get("pt_consensus"))
+    for avg, n, label in (("lastMonthAvgPriceTarget", "lastMonthCount", "last month"),
+                          ("lastQuarterAvgPriceTarget", "lastQuarterCount", "last quarter")):
+        a, c = _num(ps.get(avg)), _num(ps.get(n))
+        if a and c and c >= 2:
+            return a, f"{label}, {int(c)} targets"
+    c = _num(pc.get("targetConsensus")) or _num(pc.get("targetMedian"))
+    return (c, "all-time consensus") if c else (None, None)
+
+
+def _margin_hist(income, num_key, today):
+    out = []
+    for r in _rows(income):
+        d, n, rev = _d(r.get("date")), _num(r.get(num_key)), _num(r.get("revenue"))
+        if d and d <= today and n is not None and rev and rev > 0:
+            out.append(n / rev)
+    return out
 
 
 def target(rec: dict, rf: float, today: date, price: float | None = None) -> dict:
@@ -293,7 +349,7 @@ def target(rec: dict, rf: float, today: date, price: float | None = None) -> dic
     sector = prof.get("sector")
     est, inc = rec.get("estimates"), rec.get("income")
     out = {"symbol": sym, "price": price, "sector": sector, "industry": prof.get("industry"),
-           "flags": []}
+           "flags": [], "methods": {}}
     if not price or not prof:
         out["flags"].append("no profile / price")
         return out
@@ -302,86 +358,128 @@ def target(rec: dict, rf: float, today: date, price: float | None = None) -> dic
     ke, beta = cost_of_equity(_num(prof.get("beta")), rf)
     hurdle = max(HURDLE_MIN, ke + HURDLE_ADD)
     out.update(beta=round(beta, 2), cost_of_equity=round(ke, 4), hurdle=round(hurdle, 4))
+    sc = unit_scale(rec)
+    if sc != 1.0:
+        out["flags"].append(f"reports in {(_first(inc) or {}).get('reportedCurrency')}; per-share figures x{sc:.4f} to USD per ADR")
+    out["unit_scale"] = round(sc, 5)
+    cyc = is_cyclical(sym, sector)
 
     pe_hist, k = pe_history(rec.get("ratios"), est, inc, today)
     eps = {f: window_value(est_series(est, f), start, end) for f in ("epsAvg", "epsLow", "epsHigh")}
+    e = eps["epsAvg"] * sc if eps["epsAvg"] else None
+    lo = eps["epsLow"] * sc if eps["epsLow"] and eps["epsLow"] > 0 else (e * 0.85 if e else None)
+    hi = eps["epsHigh"] * sc if eps["epsHigh"] and e and eps["epsHigh"] * sc > e else (e * 1.10 if e else None)
+    out["adj_to_gaap"] = round(k, 2)
+    if k > 1.15:
+        out["flags"].append(f"Street EPS runs {k:.2f}x GAAP; P/E history restated to match")
+    if e and e > 0:
+        out.update(eps_target=round(e, 3), fwd_pe_now=round(price / e, 1))
+        nm = _margin_hist(inc, "netIncome", today)
+        ni_t = window_value(est_series(est, "netIncomeAvg"), start, end)
+        rev_t = window_value(est_series(est, "revenueAvg"), start, end)
+        if nm and len(nm) >= 5 and ni_t and rev_t:
+            med = statistics.median(nm)
+            if med > 0 and ni_t / rev_t >= PEAK_MARGIN * med:
+                out["flags"].append(f"net margin {ni_t / rev_t:.0%} vs 10-yr median {med:.0%}: "
+                                    "earnings fall if margins revert")
+
+    # A: own-history multiple
     method = "EV/EBITDA" if use_ebitda(sym, sector, pe_hist) else "P/E"
     out["method"] = method
-    out["adj_to_gaap"] = round(k, 2)
-
-    base = bear = bull = None
+    a = a_bear = None
     if method == "P/E":
         m = multiples(pe_hist, today)
-        e = eps["epsAvg"]
         if m and e and e > 0:
-            lo = eps["epsLow"] if eps["epsLow"] and eps["epsLow"] > 0 else e * 0.85
-            hi = eps["epsHigh"] if eps["epsHigh"] and eps["epsHigh"] > e else e * 1.10
-            base, bear, bull = e * m["base"], lo * m["bear"], hi * m["bull"]
-            out.update(eps_target=round(e, 3), eps_low=round(lo, 3), eps_high=round(hi, 3),
-                       mult=m, fwd_pe_now=round(price / e, 1))
-            if k > 1.15:
-                out["flags"].append(f"Street EPS runs {k:.2f}x GAAP; history restated")
-        else:
-            method = "EV/EBITDA"
-            out["method"] = method
-            out["flags"].append("P/E history or EPS estimate missing; fell back to EV/EBITDA")
-    if method == "EV/EBITDA":
+            a, out["mult"] = e * m["base"], m
+            out["p25"], out["hist_min"] = m["bear"], m["min"]
+    else:
         hist = ev_ebitda_history(rec.get("ratios"), rec.get("key_metrics"), today)
         m = multiples(hist, today)
         ebitda = window_value(est_series(est, "ebitdaAvg"), start, end)
         rev = window_value(est_series(est, "revenueAvg"), start, end)
-        nd, sh = net_debt(rec.get("balance")), shares(rec.get("profile"), inc)
+        nd = net_debt(rec.get("balance"))
+        sh = _num(_first(inc).get("weightedAverageShsOutDil")) if sc != 1.0 else shares(rec.get("profile"), inc)
         if m and ebitda and ebitda > 0 and sh:
             norm = None
             mh = ebitda_margin_history(inc, today)
-            if rev and len(mh) >= 5:
+            if cyc and rev and len(mh) >= 5:
                 med = statistics.median(mh)
                 if med > 0 and ebitda / rev >= PEAK_MARGIN * med:
                     norm = rev * med
-                    out["flags"].append(f"peak margins: {ebitda / rev:.0%} vs 10-yr median {med:.0%}; "
+                    out["flags"].append(f"peak EBITDA margin {ebitda / rev:.0%} vs 10-yr median {med:.0%}; "
                                         "base blends in mid-cycle EBITDA")
-            base_e = (ebitda + norm) / 2 if norm else ebitda
-            bear_e = norm if norm else ebitda * 0.85
-            ps = lambda ev: (ev - nd) / sh  # noqa: E731
-            base, bear, bull = ps(base_e * m["base"]), ps(bear_e * m["bear"]), ps(ebitda * 1.1 * m["bull"])
-            out.update(ebitda_target=round(ebitda), mult=m,
-                       ev_ebitda_now=round((price * sh + nd) / ebitda, 1))
-        else:
-            out["flags"].append("not enough history or estimates for a target")
-            return out
+            used = (ebitda + norm) / 2 if norm else ebitda
+            ps = lambda ev: (ev - nd) / sh * sc  # noqa: E731
+            a = ps(used * m["base"])
+            a_bear = ps((norm or ebitda * 0.85) * min(m["bear"], m["base"] * 0.85))
+            out.update(ebitda_target=round(ebitda), mult=m, ev_ebitda_now=round((price / sc * sh + nd) / ebitda, 1))
+        elif sector in NO_EV or not (e and e > 0):
+            pass
+    if a and a > 0:
+        out["methods"]["A_history"] = round(a, 2)
 
-    if bear is not None and base is not None and bear > base:
-        bear = base * 0.85
-    out["base"], out["bear"], out["bull"] = (round(x, 2) if x else x for x in (base, bear, bull))
-    if not base or base <= 0:
-        out["flags"].append("base target not positive")
+    # B: growth-justified P/E, and C: DCF (not for cyclicals or EV-only names)
+    g = None
+    if e and e > 0:
+        far = window_value(est_series(est, "epsAvg"), start + timedelta(days=730), end + timedelta(days=730))
+        yrs = 2
+        if not far:
+            far = window_value(est_series(est, "epsAvg"), start + timedelta(days=365), end + timedelta(days=365))
+            yrs = 1
+        if far and far > 0:
+            g = (far * sc / e) ** (1 / yrs) - 1
+            out["eps_growth"] = round(g, 3)
+    bank = sector in NO_EV
+    if e and e > 0 and g is not None and not cyc and sym not in EV_ONLY:
+        lo_b, hi_b = B_RANGE_BANK if bank else B_RANGE
+        mult_b = min(max(PEG_REF * g * 100, lo_b), hi_b)
+        out["methods"]["B_growth"] = round(e * mult_b, 2)
+        out["mult_growth"] = round(mult_b, 1)
+        conv = fcf_conversion(rec.get("cash_flow"), inc)
+        e1 = window_value(est_series(est, "epsAvg"), today, today + timedelta(days=365))
+        dcf = None if bank else dcf_value(e1 * sc if e1 else None, g, ke, conv)
+        if dcf:
+            out["methods"]["C_dcf"] = round(dcf * (1 + ke), 2)
+            now_conv = latest_fcf_conversion(rec.get("cash_flow"), inc)
+            if now_conv is not None and now_conv < 0.5 * conv:
+                out["flags"].append(f"free cash flow is {now_conv:.0%} of earnings now vs {conv:.0%} "
+                                    "historically (capex): the DCF assumes that normalizes")
+
+    # D: the Street, recent targets first
+    st, st_basis = street_recent(rec)
+    if st:
+        out["methods"]["D_street"] = round(st, 2)
+        out["street"], out["street_basis"] = round(st, 2), st_basis
+
+    own = [v for kk, v in out["methods"].items() if kk != "D_street"]
+    if not own or len(out["methods"]) < 2:
+        out["flags"].append("fewer than two valuation methods available: no target")
         return out
-    bear = max(bear or 0.0, 0.0)
-    out["prob_weighted"] = round(0.25 * bear + 0.5 * base + 0.25 * (bull or base), 2)
+    base = statistics.median(out["methods"].values())
+    spread = max(out["methods"].values()) / min(out["methods"].values())
+    if spread > 2.0:
+        out["flags"].append(f"methods disagree {spread:.1f}x (low {min(out['methods'].values()):,.0f}, "
+                            f"high {max(out['methods'].values()):,.0f}): low confidence")
+    out["confidence"] = "LOW" if spread > 2.0 else ("MED" if spread > 1.4 or len(out["methods"]) < 3 else "HIGH")
 
-    # Cross-checks
-    e1 = window_value(est_series(est, "epsAvg"), today - timedelta(days=0), today + timedelta(days=365))
-    ser = sorted(est_series(est, "epsAvg").items())
-    fut = [(d, v) for d, v in ser if d > today]
-    g1 = None
-    if len(fut) >= 2 and fut[0][1] > 0 and fut[-1][1] > 0:
-        yrs = max((fut[-1][0] - fut[0][0]).days / 365, 1)
-        g1 = (fut[-1][1] / fut[0][1]) ** (1 / yrs) - 1
-    dcf = dcf_value(e1, g1 if g1 is not None else 0.05, ke,
-                    fcf_conversion(rec.get("cash_flow"), inc)) if method == "P/E" else None
-    if dcf:
-        dcf12 = dcf * (1 + ke)
-        out["dcf_12m"] = round(dcf12, 2)
-        out["eps_cagr"] = round(g1, 3) if g1 is not None else None
-        if dcf12 < 0.7 * base:
-            out["flags"].append("DCF at today's rates is 30%+ below the multiple-based target")
-    pc = _first(rec.get("pt_consensus"))
-    street = _num(pc.get("targetConsensus")) or _num(pc.get("targetMedian"))
-    if street:
-        out["street"] = round(street, 2)
-        out["street_high"], out["street_low"] = _num(pc.get("targetHigh")), _num(pc.get("targetLow"))
-        if abs(base / street - 1) > 0.25:
-            out["flags"].append(f"base differs from the Street by {base / street - 1:+.0%}")
+    # Bear: estimates cut to the low end AND the multiple de-rates (to its 25th
+    # percentile, or 15% under the base multiple, whichever is lower).
+    # Bear = the worse of two scenarios, both with estimates cut to the low end:
+    # (1) the multiple de-rates to its 25th percentile or 15% under the base
+    # multiple, and (2) the multiple falls 10% from where it trades TODAY. (2)
+    # matters for a stock already below its history (big tech in Dec 2026); it
+    # moves the buy price about 55 cents per dollar of price, so re-run before acting.
+    if method == "EV/EBITDA" and a_bear is not None and "A_history" in out["methods"]:
+        bear = min(a_bear, base * 0.85, price * 0.8)
+    elif e and e > 0:
+        mult_eff = base / e
+        bear = min(lo * min(out.get("p25", mult_eff), 0.85 * mult_eff), price * (lo / e) * 0.9)
+    else:
+        bear = base * 0.75
+    bull = (hi * (base / e) * 1.15) if (e and e > 0 and hi) else base * 1.25
+    bear = max(min(bear, base * 0.95), 0.0)
+    out["base"], out["bear"], out["bull"] = round(base, 2), round(bear, 2), round(bull, 2)
+    out["prob_weighted"] = round(0.25 * bear + 0.5 * base + 0.25 * bull, 2)
 
     # The buy price
     buy_ret = base / (1 + hurdle)
@@ -422,13 +520,19 @@ def latest_rf(path: Path) -> float:
     return 0.049
 
 
-def run(data_dir: Path, today: date, prices: dict | None = None) -> dict:
+def run(data_dir: Path, today: date, prices: dict | None = None, holds: dict | None = None) -> dict:
+    """holds = {symbol: reason}: an analyst's judgment hold (e.g. a delayed filing puts
+    the earnings input itself in doubt). The numbers are kept; the status says why
+    there is no buy price."""
     rf = latest_rf(data_dir / "DGS10.csv")
-    out = {"asof": today.isoformat(), "rf": rf, "erp": ERP, "rows": {}}
+    out = {"asof": today.isoformat(), "rf": rf, "erp": ERP, "holds": holds or {}, "rows": {}}
     for f in sorted(data_dir.glob("*.json")):
         rec = json.loads(f.read_text())
         s = rec.get("symbol")
-        out["rows"][s] = target(rec, rf, today, (prices or {}).get(s))
+        row = target(rec, rf, today, (prices or {}).get(s))
+        if s in (holds or {}) and row.get("buy_price"):
+            row["status"] = "ON HOLD: " + holds[s]
+        out["rows"][s] = row
     return out
 
 
@@ -443,21 +547,23 @@ def _m(x):
 
 
 def report_md(res: dict, lists: dict) -> str:
-    """Markdown table, best opportunities first (price vs buy price)."""
+    """Markdown table, cheapest against its buy price first."""
     rows = [r for r in res["rows"].values() if r.get("buy_price")]
     rows.sort(key=lambda r: r["price"] / r["buy_price"])
-    tag = lambda s: "/".join(k for k, v in lists.items() if s in v)  # noqa: E731
+    tag = lambda s: ", ".join(k for k, v in lists.items() if s in v)  # noqa: E731
+    k = lambda r, m: _m(r["methods"].get(m)).replace("$", "") if r["methods"].get(m) else "—"  # noqa: E731
     out = [f"# Analyst-style targets and buy prices, {res['asof']}", "",
-           f"10-yr Treasury {res['rf']:.2%}, equity risk premium {res['erp']:.1%}. "
-           "Target date = 12 months out. Buy price = min(base / (1 + hurdle), (base + 2 x bear) / 3).", "",
-           "| Name | List | Price | Buy price | vs buy | Base 12-mo | Bear | Bull | Street | Up/down | R:R | Method | Status |",
+           f"10-yr Treasury {res['rf']:.2%}, equity risk premium {res['erp']:.1%}, target date 12 months out. "
+           "Base = median of A own-history multiple, B growth-justified multiple (1.5x PEG), "
+           "C DCF at today's rates, D recent Street target. Buy price = min(base / (1 + hurdle), "
+           "(base + 2 x bear) / 3); hurdle = cost of equity + 5 pts, at least 12%.", "",
+           "| Name | List | Price | Buy price | Price vs buy | Base | Bear | Conf. | A | B | C | D | Status |",
            "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         out.append(
             f"| {r['symbol']} | {tag(r['symbol'])} | {_m(r['price'])} | **{_m(r['buy_price'])}** | "
-            f"{r['price'] / r['buy_price'] - 1:+.0%} | {_m(r['base'])} | {_m(r['bear'])} | {_m(r['bull'])} | "
-            f"{_m(r.get('street'))} | {r['upside_base']:+.0%} / {r['downside_bear']:+.0%} | "
-            f"{r['reward_risk'] if r['reward_risk'] is not None else '—'} | {r['method']} | {r['status']} |")
+            f"{r['price'] / r['buy_price'] - 1:+.0%} | {_m(r['base'])} | {_m(r['bear'])} | {r.get('confidence', '')} | "
+            f"{k(r, 'A_history')} | {k(r, 'B_growth')} | {k(r, 'C_dcf')} | {k(r, 'D_street')} | {r['status']} |")
     out += ["", "## Flags", ""]
     for s, r in sorted(res["rows"].items()):
         if r.get("flags"):
