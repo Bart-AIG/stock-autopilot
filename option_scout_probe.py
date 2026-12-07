@@ -1,5 +1,5 @@
 """One-off probe (2026-12-07): can the GitHub runner read free option chains and a broad universe?
-Prints sizes and field names only. Delete after the probe."""
+Prints sizes and field names only. Delete after the probe (re-run 2)."""
 import json, os, time, urllib.request, urllib.error
 
 def get(url, hdr=None):
