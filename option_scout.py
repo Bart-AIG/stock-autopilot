@@ -23,7 +23,7 @@ THE PROBABILITY (ours, not the broker's):
   expected profit after costs, chance of profit, chance of the maximum loss.
 
 WHAT COUNTS AS A GOOD PLAY: positive expected profit after costs that SURVIVES a stressed model
-(volatility 25% higher and 20% lower, whichever hurts the play), a model chance of profit of at
+(volatility 25% higher, 20% lower, or no upward drift, whichever hurts the play), a model chance of profit of at
 least MIN_POP, and a liquid contract. Ranked by that worst-case expected profit per dollar at risk.
 """
 from __future__ import annotations
@@ -37,7 +37,9 @@ EWMA_LAMBDA = 0.94
 FEE_PER_CONTRACT = 0.04          # regulatory fees per contract, measured 2026-11-13 (SPY)
 FILL_FRACTION = 0.5              # we pay half of the half-spread on top of mid (limit order at mid,
                                  # improved toward the touch if it does not fill)
-STRESS = (0.80, 1.25)            # volatility multipliers the edge must survive
+STRESS = ((0.80, False), (1.25, False), (1.0, True))
+                                 # (volatility multiplier, drift removed): the edge must survive
+                                 # 20% less and 25% more volatility, and no upward drift at all
 MIN_POP = 0.60                   # "high probability": our chance of a profit at expiry
 MIN_DTE, MAX_DTE = 14, 70        # no 0-1 DTE (banned); nothing so long the forecast is stale
 MAX_SPREAD_PCT = 0.10            # bid/ask spread as a share of mid, per leg
@@ -93,11 +95,42 @@ def daily_sigma(vi: dict, h: int, model: dict) -> float:
     return math.sqrt(max(1e-12, sum(w[k] * vi[k] for k in ("ewma", "m3", "y1"))))
 
 
+# ------------------------------------------------------------------ setup state
+
+def rsi(closes: list[float], period: int = 2) -> float | None:
+    """Wilder RSI, identical to analyze.compute_rsi (the sleeves' definition)."""
+    if len(closes) < period + 1:
+        return None
+    g = [max(closes[i] - closes[i - 1], 0.0) for i in range(1, period + 1)]
+    l_ = [max(closes[i - 1] - closes[i], 0.0) for i in range(1, period + 1)]
+    ag, al = sum(g) / period, sum(l_) / period
+    for i in range(period + 1, len(closes)):
+        d = closes[i] - closes[i - 1]
+        ag = (ag * (period - 1) + max(d, 0.0)) / period
+        al = (al * (period - 1) + max(-d, 0.0)) / period
+    if al == 0:
+        return 100.0
+    return round(100 - 100 / (1 + ag / al), 1)
+
+
+def setup_state(closes: list[float]) -> str:
+    """'dip' = RSI(2) below 10 while the close is above its 200-day average: the swing sleeves'
+    tested entry (CLAUDE.md, SLEEVE PROCESS). Otherwise 'none'."""
+    if len(closes) < 200:
+        return "none"
+    r2 = rsi(closes[-60:], 2)
+    sma = sum(closes[-200:]) / 200
+    return "dip" if (r2 is not None and r2 < 10 and closes[-1] > sma) else "none"
+
+
 # ------------------------------------------------------------------ shape and samples
 
-def _shape(model: dict, h: int) -> list[float]:
-    """Pooled standardized-return quantiles for horizon h (nearest fitted horizon)."""
+def _shape(model: dict, h: int, state: str = "none") -> list[float]:
+    """Pooled standardized-return quantiles for horizon h (nearest fitted horizon). A 'dip' uses
+    the shape fitted on dip windows only, when the model has one."""
     table = model["shape"]["quantiles"]                 # {"10": [q...], "21": [...], ...}
+    if state == "dip" and model["shape"].get("dip_quantiles"):
+        table = model["shape"]["dip_quantiles"]
     hs = sorted(int(k) for k in table)
     best = min(hs, key=lambda x: abs(x - h))
     return table[str(best)]
@@ -112,10 +145,15 @@ def earnings_jumps(own_ratios: list[float], model: dict) -> list[float]:
 
 
 def terminal_prices(spot: float, sigma_d: float, h: int, model: dict,
-                    jumps: list[float] | None = None, vol_mult: float = 1.0) -> list[float]:
+                    jumps: list[float] | None = None, vol_mult: float = 1.0,
+                    demean: bool = False, state: str = "none") -> list[float]:
     """Equally weighted prices at expiry. h = trading days to expiry. jumps = earnings reactions in
-    sigma units (each re-scaled by today's base sigma), added when the expiry spans a report."""
-    z = _shape(model, h)
+    sigma units (each re-scaled by today's base sigma), added when the expiry spans a report.
+    demean: remove the shape's average drift (a stress case). state: 'dip' or 'none'."""
+    z = _shape(model, h, state)
+    if demean:
+        mu = sum(z) / len(z)
+        z = [q - mu for q in z]
     scale = sigma_d * vol_mult * math.sqrt(h)
     base = [scale * q for q in z]
     if not jumps:
@@ -258,14 +296,15 @@ def structures(calls: dict[float, dict], puts: dict[float, dict], spot: float,
 
 def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma_d: float,
                  calls: dict, puts: dict, model: dict, jumps: list[float] | None = None,
-                 max_risk: float | None = None, min_pop: float = MIN_POP) -> list[dict]:
+                 max_risk: float | None = None, min_pop: float = MIN_POP,
+                 state: str = "none") -> list[dict]:
     """All plays on one expiry that pass: liquid legs, our chance of profit >= min_pop, expected
     profit after costs > 0 under the base AND both stressed models, and (optionally) a capital at
     risk no larger than max_risk. h = trading days to expiry."""
     if not (MIN_DTE <= dte_cal <= MAX_DTE) or sigma_d <= 0:
         return []
-    base = terminal_prices(spot, sigma_d, h, model, jumps)
-    stress = [terminal_prices(spot, sigma_d, h, model, jumps, m) for m in STRESS]
+    base = terminal_prices(spot, sigma_d, h, model, jumps, state=state)
+    stress = [terminal_prices(spot, sigma_d, h, model, jumps, m, dm, state) for m, dm in STRESS]
     call_rows = [dict(strike=k, **q) for k, q in calls.items()]
     out = []
     for kind, legs, qs in structures(calls, puts, spot):
@@ -299,6 +338,8 @@ def score_expiry(sym: str, expiry: str, dte_cal: int, h: int, spot: float, sigma
             "edge_30d": round(worst_ev / risk * 30 / max(dte_cal, 1), 5),
             "sigma_ann": round(sigma_d * math.sqrt(TRADING_DAYS), 4),
             "earnings_in_window": bool(jumps),
+            "setup": state,
+            "strategy": "dip" if state == "dip" else "price",
         })
     return out
 

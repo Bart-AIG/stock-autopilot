@@ -121,25 +121,43 @@ def features(ds: list[str], px: np.ndarray, earn_dates: list[str]):
     v1m = np.full(n + 1, np.nan)
     for i in range(21, n + 1):
         v1m[i] = float(np.mean(r[i - 21:i] ** 2))
-    return r, earn, ew, m3, y1, v1m
+    # setup state at each close: RSI(2) < 10 above the 200-day average (option_scout.setup_state)
+    dip = np.zeros(n + 1, bool)
+    ag = al = None
+    for i in range(1, n + 1):
+        d = px[i] - px[i - 1]
+        g, l_ = max(d, 0.0), max(-d, 0.0)
+        if i == 2:
+            ag = (max(px[1] - px[0], 0) + g) / 2
+            al = (max(px[0] - px[1], 0) + l_) / 2
+        elif i > 2:
+            ag = (ag + g) / 2
+            al = (al + l_) / 2
+        if i >= 199 and ag is not None:
+            r2 = 100.0 if al == 0 else 100 - 100 / (1 + ag / al)
+            dip[i] = r2 < 10 and px[i] > px[i - 199:i + 1].mean()
+    return r, earn, ew, m3, y1, v1m, dip
 
 
 def build_panel(bars, earnings):
     panel = {}
     for sym, (ds, px) in bars.items():
-        r, earn, ew, m3, y1, v1m = features(ds, px, earnings.get(sym, []))
-        panel[sym] = dict(ds=np.array(ds), px=px, r=r, earn=earn, ew=ew, m3=m3, y1=y1, v1m=v1m)
+        r, earn, ew, m3, y1, v1m, dip = features(ds, px, earnings.get(sym, []))
+        panel[sym] = dict(ds=np.array(ds), px=px, r=r, earn=earn, ew=ew, m3=m3, y1=y1, v1m=v1m, dip=dip)
     return panel
 
 
-def windows(panel, h: int, lo: str, hi: str):
-    """Origins t (every STEP sessions) with inputs known and the close t+h inside [lo, hi]."""
+def windows(panel, h: int, lo: str, hi: str, dip_only: bool = False):
+    """Origins t (every STEP sessions; every session for dip_only) with inputs known and the
+    close t+h inside [lo, hi]."""
     rows = []
     for sym, P in panel.items():
         n = len(P["px"])
         ds = P["ds"]
         cum_e = np.concatenate([[0], np.cumsum(P["earn"])])
-        for t in range(260, n - h, STEP):
+        for t in range(260, n - h, 1 if dip_only else STEP):
+            if dip_only and not P["dip"][t]:
+                continue
             if not (lo <= ds[t] and ds[t + h] <= hi):
                 continue
             if np.isnan(P["ew"][t]):
@@ -147,7 +165,7 @@ def windows(panel, h: int, lo: str, hi: str):
             has_e = cum_e[t + h] - cum_e[t] > 0
             rv = float(np.sum(P["r"][t:t + h] ** 2 * (~P["earn"][t:t + h])))
             R = math.log(P["px"][t + h] / P["px"][t])
-            rows.append((sym, t, P["ew"][t], P["m3"][t], P["y1"][t], P["v1m"][t], rv, R, has_e))
+            rows.append((sym, t, P["ew"][t], P["m3"][t], P["y1"][t], P["v1m"][t], rv, R, has_e, bool(P["dip"][t])))
     return rows
 
 
@@ -214,7 +232,7 @@ def evaluate_oos(panel, weights, shapes, pooled_ratios, own_ratios, h):
     w = weights[str(h)]
     z = np.array(shapes[str(h)])
     res = {"all": ([], [], []), "earn": ([], [], []), "pct": ([], [], [])}
-    for (sym, t, ew, m3, y1, v1m, rv, R, has_e) in rows:
+    for (sym, t, ew, m3, y1, v1m, rv, R, has_e, _dip) in rows:
         s = sig_of((sym, t, ew, m3, y1), w) * math.sqrt(h)
         s_naive = math.sqrt(v1m) * math.sqrt(h) if not np.isnan(v1m) else s
         jumps = None
@@ -250,6 +268,27 @@ def evaluate_oos(panel, weights, shapes, pooled_ratios, own_ratios, h):
     return out
 
 
+def evaluate_dip(panel, weights, shapes, dip_shapes, h):
+    """Out of sample, dip windows only (no earnings): does the dip-conditioned shape state the
+    chance of finishing above a strike better than the unconditional one?"""
+    rows = [r for r in windows(panel, h, TEST_START, "2099-12-31", dip_only=True) if not r[8]]
+    w = weights[str(h)]
+    z_all, z_dip = np.array(shapes[str(h)]), np.array(dip_shapes[str(h)])
+    pa, pd, y, R = [], [], [], []
+    for r in rows:
+        s = sig_of(r, w) * math.sqrt(h)
+        R.append(r[7] / s)
+        for k in K_SIGMAS:
+            pa.append(float(model_prob_above(z_all, np.array([k]))[0]))
+            pd.append(float(model_prob_above(z_dip, np.array([k]))[0]))
+            y.append(1.0 if r[7] > k * s else 0.0)
+    if not y:
+        return None
+    pa, pd, y = np.array(pa), np.array(pd), np.array(y)
+    return {"n": len(rows), "brier_all": float(np.mean((pa - y) ** 2)), "brier_dip": float(np.mean((pd - y) ** 2)),
+            "mean_z_oos": float(np.mean(R)), "rel_dip": reliability(pd, y), "rel_all": reliability(pa, y)}
+
+
 # ------------------------------------------------------------------ edge test on real prices
 
 def spy_edge_test(model):
@@ -273,14 +312,18 @@ def spy_edge_test(model):
             k, p = lg["strike"], lg["px"]
             half = max(0.01, 0.004 * p)
             q = {"bid": p - half, "ask": p + half, "oi": 1000}
-            e = osc.evaluate([{"type": "put", "strike": k, "qty": -1}], [q], samples)
+            legs = [{"type": "put", "strike": k, "qty": -1}]
+            e = osc.evaluate(legs, [q], samples)
+            worst = min([e["ev"]] + [osc.evaluate(legs, [q], osc.terminal_prices(c["spot"], sig, h, model, None, m, dm))["ev"]
+                                     for m, dm in osc.STRESS])
+            passes = e["pop"] >= osc.MIN_POP and worst > 0
             pnl = 100 * (-(e["entry"]) - max(0.0, k - c["exp_close"])) - osc.FEE_PER_CONTRACT
             if k - c["exp_close"] > -0.01 * k:          # ended near/in the money: second crossing
                 pnl -= 100 * osc.FILL_FRACTION * half
             vix_sig = c["vix"] / 100 * math.sqrt(c["dte"] / 365)
             p_mkt_itm = float(1 - norm_sf(np.array([math.log(k / c["spot"]) / vix_sig]))[0])
             out.append({"entry": c["entry"], "z": lg["z"], "k": k, "px": p, "ev": e["ev"],
-                        "pop": e["pop"], "pnl": pnl, "itm": c["exp_close"] < k,
+                        "pop": e["pop"], "pnl": pnl, "itm": c["exp_close"] < k, "passes": passes,
                         "p_itm_model": 1 - osc.prob_above(samples, k), "p_itm_vix": p_mkt_itm,
                         "margin": k * 100})
     return out
@@ -302,6 +345,15 @@ def main():
         zs = np.array([r[7] / (sig_of(r, w) * math.sqrt(h)) for r in tr if not r[8]])
         qs = np.quantile(zs, (np.arange(NQ) + 0.5) / NQ)
         shapes[str(h)] = [round(float(x), 5) for x in qs]
+    dip_shapes, dip_stats = {}, {}
+    for h in HORIZONS:
+        w = weights[str(h)]
+        tr = [r for r in windows(panel, h, "1900-01-01", TRAIN_END, dip_only=True) if not r[8]]
+        if len(tr) >= 300:
+            zs = np.array([r[7] / (sig_of(r, w) * math.sqrt(h)) for r in tr])
+            dip_shapes[str(h)] = [round(float(x), 5) for x in np.quantile(zs, (np.arange(NQ) + 0.5) / NQ)]
+            dip_stats[str(h)] = {"n_train": len(tr), "mean_z": round(float(zs.mean()), 4),
+                                 "mean_z_all": round(float(np.mean(shapes[str(h)])), 4)}
     own = earnings_ratios(panel, "1900-01-01", "2099-12-31")       # used live: all history
     own_train = earnings_ratios(panel, "1900-01-01", TRAIN_END)
     pooled = sorted(x for v in own_train.values() for x in v)
@@ -314,17 +366,18 @@ def main():
              "panel": {"symbols": len(syms), "first": min(panel[s]["ds"][0] for s in syms),
                        "last": max(panel[s]["ds"][-1] for s in syms)},
              "vol": {"weights": weights, "qlike": losses},
-             "shape": {"quantiles": shapes},
+             "shape": {"quantiles": shapes, "dip_quantiles": dip_shapes, "dip_stats": dip_stats},
              "earnings": {"pooled_ratios": pooled_q, "n_events_train": len(pooled)}}
     MODEL.write_text(json.dumps(model, indent=1))
 
     oos = {h: evaluate_oos(panel, weights, shapes, pooled_q, own_train, h) for h in HORIZONS}
+    dip_oos = {h: evaluate_dip(panel, weights, shapes, dip_shapes, h) for h in HORIZONS if str(h) in dip_shapes}
     edge = spy_edge_test(model)
-    write_report(model, oos, edge, syms)
+    write_report(model, oos, edge, syms, dip_oos)
     print(OUT.read_text()[:4000])
 
 
-def write_report(model, oos, edge, syms):
+def write_report(model, oos, edge, syms, dip_oos=None):
     L = ["# Option scout: is our probability right, and does it find edge?", "",
          f"Run {date.today().isoformat()} by `option_scout_backtest.py`. Panel: {len(syms)} symbols, "
          f"{model['panel']['first']} to {model['panel']['last']}. Fit on data through {TRAIN_END}; "
@@ -355,6 +408,17 @@ def write_report(model, oos, edge, syms):
             nn = rn.get((a, b))
             L.append(f"| {a:.0%}-{min(b,1):.0%} {'(earnings)' if key == 'earn' else ''} | {n:,} | {p:.1%} | {y:.1%} | "
                      + (f"{nn[1]:.1%} | {nn[2]:.1%} |" if nn else "- | - |"))
+    if dip_oos:
+        L += ["", "## 2b. After a dip in an uptrend (RSI(2) < 10 above the 200-day), out of sample", "",
+              "The swing sleeves' tested entry. Does knowing the stock just dipped change the odds? "
+              "Mean Z = the average return in forecast-sigma units (0 = no drift).", "",
+              "| Horizon | Dip windows (test) | Mean Z, train dips | Mean Z, train all | Mean Z, test dips | Brier, dip shape | Brier, ordinary shape |",
+              "|---|---|---|---|---|---|---|"]
+        for h, o in dip_oos.items():
+            if o:
+                st = model["shape"]["dip_stats"][str(h)]
+                L.append(f"| {h} | {o['n']:,} | {st['mean_z']:+.3f} | {st['mean_z_all']:+.3f} | {o['mean_z_oos']:+.3f} | "
+                         f"{o['brier_dip']:.4f} | {o['brier_all']:.4f} |")
     # edge
     e = edge
     L += ["", "## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes", "",
@@ -363,7 +427,10 @@ def write_report(model, oos, edge, syms):
           "| Model expected profit at entry | Puts | Avg real P/L per put | Win rate | Model chance it ends in the money | Actually ended in the money | VIX-implied chance in the money |",
           "|---|---|---|---|---|---|---|"]
     evs = np.array([x["ev"] for x in e])
-    for label, m in (("Model says sell (EV > 0)", evs > 0), ("Model says do not (EV <= 0)", evs <= 0)):
+    ps = np.array([x["passes"] for x in e])
+    for label, m in (("Model says sell (EV > 0)", evs > 0), ("Model says do not (EV <= 0)", evs <= 0),
+                     ("Passes every scout test (pop >= 60%, stressed EV > 0)", ps),
+                     ("Fails at least one scout test", ~ps)):
         if m.sum():
             sub = [x for x, k in zip(e, m) if k]
             L.append(f"| {label} | {len(sub)} | ${np.mean([x['pnl'] for x in sub]):.2f} | "

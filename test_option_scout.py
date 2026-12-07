@@ -40,6 +40,11 @@ def test_terminal_prices_scale_and_jumps():
     assert abs(min(sj) - 100 * math.exp(-2.5 * 0.01 * math.sqrt(21) - 0.03)) < 1e-9
 
 
+def test_demean_removes_drift():
+    s = osc.terminal_prices(100, 0.01, 21, {**MODEL, "shape": {"quantiles": {"21": [0.5, 1.5]}}}, demean=True)
+    assert abs(math.log(s[0] / 100) + math.log(s[1] / 100)) < 1e-12
+
+
 def test_fill_and_evaluate_put_credit():
     samples = [110.0] * 8 + [90.0] * 2       # 80% expire above both strikes
     legs = [{"type": "put", "strike": 100, "qty": -1}, {"type": "put", "strike": 95, "qty": 1}]
@@ -94,6 +99,25 @@ def test_best_per_symbol():
 def test_earnings_jumps_pool_fallback():
     assert osc.earnings_jumps([1.0, 2.0], MODEL) == MODEL["earnings"]["pooled_ratios"]
     assert osc.earnings_jumps([1.0, 2.0, 3.0, 4.0], MODEL) == [1.0, 2.0, 3.0, 4.0]
+
+
+def test_rsi_matches_sleeves_and_setup_state():
+    from analyze import compute_rsi
+    import random
+    random.seed(7)
+    px = [100.0]
+    for _ in range(259):
+        px.append(px[-1] * (1 + random.uniform(-0.02, 0.021)))
+    assert osc.rsi(px[-60:], 2) == compute_rsi(px[-60:], 2)
+    up = [100 + i * 0.5 for i in range(250)] + [224.0, 221.0, 218.0]     # sharp dip in an uptrend
+    assert osc.setup_state(up) == "dip"
+    assert osc.setup_state([300 - i * 0.5 for i in range(250)]) == "none"   # falling: below the 200-day
+
+
+def test_dip_shape_used_when_present():
+    m = {**MODEL, "shape": {"quantiles": {"21": [0.0, 0.0]}, "dip_quantiles": {"21": [1.0, 1.0]}}}
+    assert osc.terminal_prices(100, 0.01, 21, m, state="dip")[0] > 100
+    assert osc.terminal_prices(100, 0.01, 21, m)[0] == 100
 
 
 def test_variance_inputs():

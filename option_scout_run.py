@@ -207,6 +207,7 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
     if not vi:
         return {"sym": sym, "status": "no vol"}
     nd = nxt.get(sym)
+    state = osc.setup_state(px)
     plays = []
     for e, ed, dte in exps:
         h = trading_days(today, ed)
@@ -214,10 +215,10 @@ def scan_name(sym: str, key: str, today: date, model: dict, cfg: dict, nxt: dict
         spans = bool(nd and today.isoformat() <= nd <= e)
         jumps = osc.earnings_jumps(ratios, model) if spans else None
         plays += osc.score_expiry(sym, e, dte, h, float(spot), sig, chain[e]["calls"], chain[e]["puts"],
-                                  model, jumps, cfg["max_risk"], cfg["min_pop"])
+                                  model, jumps, cfg["max_risk"], cfg["min_pop"], state)
     for p in plays:
         p["next_earnings"] = nd
-    return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": spot,
+    return {"sym": sym, "status": "ok", "n": len(plays), "plays": plays, "spot": spot, "setup": state,
             "sigma_ann": round(osc.daily_sigma(vi, 21, model) * math.sqrt(osc.TRADING_DAYS), 4)}
 
 
@@ -297,7 +298,7 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
         L += ["", "How to read it: price is per share (x100 per contract), a limit at the middle of the "
               "bid and ask, moved toward the touch only if it does not fill. Expected profit is per "
               "contract after costs, held to expiry; the number in brackets is the worst of our "
-              "stressed models (volatility 20% lower and 25% higher). 'Market's' is the chance the "
+              "stressed models (volatility 20% lower, 25% higher, no upward drift). 'Market's' is the chance the "
               "option prices themselves imply. Re-quote before placing; skip a play whose price moved."]
     L += ["", "## Is it working? (forward test, every play the scout has listed)", ""]
     if rec.get("n"):
@@ -366,7 +367,7 @@ def main() -> int:
         for p in top[: cfg["log_top"]]:
             log.append({**{k: p[k] for k in ("sym", "expiry", "dte", "kind", "legs", "spot", "entry", "risk",
                                              "ev", "ev_worst", "pop", "pop_mkt", "breakeven", "edge_30d",
-                                             "earnings_in_window")}, "listed": today.isoformat()})
+                                             "earnings_in_window", "strategy")}, "listed": today.isoformat()})
     rec = record(log)
     text = card(top, st, rec, asof, cfg)
     print(text)

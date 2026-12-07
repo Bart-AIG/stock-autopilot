@@ -38,6 +38,17 @@ Reliability at 21 sessions (stated chance -> how often it happened):
 | 85%-95%  | 3,930 | 91.4% | 93.4% | 90.6% | 93.9% |
 | 95%-100%  | 1,965 | 97.5% | 97.9% | 97.8% | 97.7% |
 
+## 2b. After a dip in an uptrend (RSI(2) < 10 above the 200-day), out of sample
+
+The swing sleeves' tested entry. Does knowing the stock just dipped change the odds? Mean Z = the average return in forecast-sigma units (0 = no drift).
+
+| Horizon | Dip windows (test) | Mean Z, train dips | Mean Z, train all | Mean Z, test dips | Brier, dip shape | Brier, ordinary shape |
+|---|---|---|---|---|---|---|
+| 10 | 631 | +0.275 | +0.084 | +0.159 | 0.1387 | 0.1398 |
+| 21 | 625 | +0.296 | +0.118 | +0.376 | 0.1171 | 0.1215 |
+| 42 | 604 | +0.345 | +0.183 | +0.602 | 0.1217 | 0.1291 |
+| 63 | 601 | +0.369 | +0.225 | +0.650 | 0.1073 | 0.1131 |
+
 ## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes
 
 Each put sold at its real closing price at entry and held to expiry (costs as in options_backtest.py). Grouped by what OUR model said the sale was worth at entry.
@@ -46,6 +57,8 @@ Each put sold at its real closing price at entry and held to expiry (costs as in
 |---|---|---|---|---|---|---|
 | Model says sell (EV > 0) | 486 | $75.62 | 89.7% | 13.9% | 13.4% | 19.2% |
 | Model says do not (EV <= 0) | 44 | $388.86 | 95.5% | 30.6% | 13.6% | 37.0% |
+| Passes every scout test (pop >= 60%, stressed EV > 0) | 315 | $20.28 | 90.2% | 10.5% | 12.1% | 15.9% |
+| Fails at least one scout test | 215 | $220.79 | 90.2% | 22.3% | 15.3% | 27.7% |
 
 | Model EV quintile | Puts | Avg model EV | Avg real P/L | Real P/L per $1,000 of margin |
 |---|---|---|---|---|
