@@ -1,0 +1,46 @@
+name: Option scout research
+
+# Fetches the research panel (FMP daily bars and past earnings dates, data/scout/) and fits and
+# tests the option scout's probability model (option_scout_backtest.py), then commits the data,
+# option_scout_model.json and option_scout_results.md back to the branch that triggered it.
+# Read-only research: it never touches the ledger, the reports or any account.
+
+on:
+  push:
+    branches: ['claude/**', '!claude/joint-risk-watch**', '!claude/quality-watch**']
+    paths: ['option_scout_fetch.py', 'option_scout_backtest.py', 'option_scout.py',
+            '.github/workflows/option-scout-research.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: option-scout-research-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet numpy
+      - name: Fetch the panel (only when missing)
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: |
+          if [ ! -f data/scout/_fetch_log.txt ]; then python option_scout_fetch.py; else echo "panel present"; fi
+          tail -5 data/scout/_fetch_log.txt || true
+      - name: Fit and test the model
+        run: python option_scout_backtest.py
+      - name: Commit to the branch
+        run: |
+          git config user.name 'stock-autopilot-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/scout option_scout_model.json option_scout_results.md
+          git commit -m "option scout: research panel and model fit $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
