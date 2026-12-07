@@ -372,6 +372,13 @@ def main():
 
     oos = {h: evaluate_oos(panel, weights, shapes, pooled_q, own_train, h) for h in HORIZONS}
     dip_oos = {h: evaluate_dip(panel, weights, shapes, dip_shapes, h) for h in HORIZONS if str(h) in dip_shapes}
+    # The live model uses a dip shape only at a horizon where it beat the ordinary shape out of
+    # sample by at least 1% of the Brier score; otherwise a dip is priced like any other day.
+    keep = {str(h): dip_shapes[str(h)] for h, o in dip_oos.items()
+            if o and o["brier_dip"] < 0.99 * o["brier_all"]}
+    model["shape"]["dip_quantiles"] = keep
+    model["shape"]["dip_used"] = sorted(keep, key=int)
+    MODEL.write_text(json.dumps(model, indent=1))
     edge = spy_edge_test(model)
     write_report(model, oos, edge, syms, dip_oos)
     print(OUT.read_text()[:4000])
@@ -419,6 +426,11 @@ def write_report(model, oos, edge, syms, dip_oos=None):
                 st = model["shape"]["dip_stats"][str(h)]
                 L.append(f"| {h} | {o['n']:,} | {st['mean_z']:+.3f} | {st['mean_z_all']:+.3f} | {o['mean_z_oos']:+.3f} | "
                          f"{o['brier_dip']:.4f} | {o['brier_all']:.4f} |")
+        used = model["shape"].get("dip_used") or []
+        L += ["", "Live model: " + (f"the dip shape is used at {', '.join(used)} sessions, where it beat the "
+              "ordinary shape out of sample by at least 1%." if used else
+              "no dip shape is used. It did not beat the ordinary shape out of sample by at least 1% at any "
+              "horizon, so a dip is priced like any other day.")]
     # edge
     e = edge
     L += ["", "## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes", "",

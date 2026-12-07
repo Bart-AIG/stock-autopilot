@@ -62,6 +62,8 @@ The swing sleeves' tested entry. Does knowing the stock just dipped change the o
 | 42 | 8,952 | +0.295 | +0.232 | +0.118 | 0.1219 | 0.1212 |
 | 63 | 2,739 | +0.311 | +0.278 | +0.289 | 0.1163 | 0.1164 |
 
+Live model: no dip shape is used. It did not beat the ordinary shape out of sample by at least 1% at any horizon, so a dip is priced like any other day.
+
 ## 3. The edge test on REAL option prices: selling SPY puts, 106 monthly cycles x 5 strikes
 
 Each put sold at its real closing price at entry and held to expiry (costs as in options_backtest.py). Grouped by what OUR model said the sale was worth at entry.

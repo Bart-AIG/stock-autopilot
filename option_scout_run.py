@@ -399,7 +399,7 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
             price = f"{'pay' if px > 0 else 'collect'} ${abs(px):.2f}"
             mk = f"{p['pop_mkt']:.0%}" if p.get("pop_mkt") is not None else "-"
             ern = f" (earnings {p['next_earnings']})" if p.get("earnings_in_window") else ""
-            why = "dip in uptrend" if p.get("strategy") == "dip" else "price vs our odds"
+            why = "dip in uptrend" if p.get("strategy") == "dip" else "our odds"
             L.append(f"| {i} | {why} | {KIND[p['kind']]}: {describe(p)}{ern} | {price} | {p['pop']:.0%} | {mk} | "
                      f"{money(p['ev'])} ({money(p['ev_worst'])}) | {money(p['risk'])} | {p['breakeven']:.2f} |")
         L += ["", "How to read it: price is per share (x100 per contract), a limit at the middle of the "
@@ -413,7 +413,7 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
                  f"({rec['won'] / rec['n']:.0%}; the model said {rec['pop_said']:.0%}). Total {money(rec['pnl'])} on "
                  f"{money(rec['risk'])} at risk; the model expected {money(rec['ev_said'])}. Brier {rec['brier']:.3f} "
                  f"(lower is better; 0.25 = a coin flip).")
-        for k, label in (("dip", "Dip in uptrend"), ("price", "Price vs our odds")):
+        for k, label in (("dip", "Dip in uptrend"), ("price", "All other plays")):
             r = rec["by_strategy"].get(k) or {}
             if r.get("n"):
                 L.append(f"- {label}: {r['n']} settled, {r['won']} profitable ({r['won'] / r['n']:.0%} vs "
@@ -421,14 +421,17 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
     else:
         L.append(f"No listed play has expired yet ({rec.get('open', 0)} open). The first results arrive two to ten "
                  "weeks after the first card. Treat every play as untested until about 30 have settled.")
-    L += ["", "**What the evidence says (option_scout_results.md):** our chances are more accurate than the "
-          "market's (SPY puts 2017-2026: we said 9.6% would finish in the money, 10.4% did; the VIX implied "
-          "15.2%). But on those real prices, the puts our model called overpriced did WORSE than the ones it "
-          "passed on, at every strike: the market was pricing trouble that past prices had not shown yet. "
-          "So 'price vs our odds' plays are a test, not an edge. 'Dip in uptrend' plays lean on the swing "
-          "sleeves' tested signal and are untested as options. Most plays are premium sales: they win often "
-          "and lose several times the credit when they lose. One or two at a time, max loss money you can "
-          "lose. Advisory only; nothing is placed for you."]
+    L += ["", "**What the evidence says (option_scout_results.md):** tested on 229 stocks and ETFs, 2019-2026, "
+          "after fitting on 2010-2018. Our chances beat the textbook bell curve at every horizon and handle "
+          "earnings far better (where the bell curve said 9%, 17% happened; we said 10% and 10% happened). In "
+          "the middle range ours run about 3 points high (we said 60%, 56% happened), so read the 60% bar as "
+          "about 57%. A dip in an uptrend added nothing to the odds. On real SPY put prices 2017-2026 our "
+          "chance of a loss was closer to the truth than the market's (we said 14%, 13.8% happened, the VIX "
+          "implied 20%), but our RANKING was backwards: the fifth of puts we rated best lost $1.11 per $1,000 "
+          "of margin and the fifth we rated worst made $5.33. So the list is not an edge yet; the forward "
+          "test above is how we find out. Most plays are premium sales: they win often and lose several "
+          "times the credit when they lose. One or two at a time, with money you can lose. Advisory only; "
+          "nothing is placed for you."]
     return "\n".join(L) + "\n"
 
 

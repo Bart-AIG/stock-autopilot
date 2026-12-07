@@ -68,7 +68,23 @@ Ranking: the worst-case expected profit per dollar at risk, per 30 days. At most
 
 ## 4. What the evidence says
 
-See `option_scout_results.md` for the full tables. Summary filled in from the panel run below.
+Full tables in `option_scout_results.md` (229 stocks and ETFs, fitted on 2010-2018, every number
+below from 2019-2026 unless it says otherwise).
+
+| Question | Answer |
+|---|---|
+| Are our chances better than the textbook bell curve? | Yes, at every horizon (10, 21, 42 and 63 sessions) and every strike set, by 1% to 4% of the Brier score. The gap is largest around earnings: where the bell curve said 9.4%, 16.8% happened; we said 9.6% and 9.7% happened. |
+| Are they unbiased? | Close, not exact. In the 30% to 85% range we run about 3 points high on "finishes above the strike" (said 59.5%, 56.2% happened at 21 sessions), because the upward drift fitted on 2010-2018 was stronger than 2019-2026's. Read the 60% bar as about 57%. The no-drift stress in section 3 is the guard on expected profit. |
+| Does a dip in an uptrend (the sleeves' entry) change the odds? | No. The dip-only shape scored worse than the ordinary shape at 10, 21 and 42 sessions and level at 63 (Brier 0.1247 vs 0.1237 at 21). The live model prices a dip like any other day; dip plays are tagged only so the forward test can report them separately. |
+| Are our chances better than the market's? | On SPY puts 2017-2026, yes: on the puts we rated a sale we said 14.0% would finish in the money, 13.8% did, and the VIX implied 20.0%. |
+| Does ranking by our expected profit pick better trades? | **No, it ran backwards.** Sorted into fifths by our expected profit, real profit per $1,000 of margin was $5.33, $2.78, $0.11, $2.95 and -$1.11 from the fifth we rated worst to the fifth we rated best. When the market charged far more than past prices justified, it was usually pricing trouble that came (2018-11, 2020-02, 2022-04, 2022-08). |
+
+**What that means for the card.** The chances it shows are honest. The ranking is not an edge, and
+nothing here shows which single-stock options are mispriced: the only real-price test is SPY. The
+forward log is the test. The one documented single-stock edge (Goyal and Saretto, 2009: options on
+stocks whose implied volatility sits far above their own realized volatility have earned less than
+those far below it) has not been tested here; Robinhood serves expired contracts' daily prices back
+to 2017, so it can be, after hours.
 
 ## 5. Limits, stated so no session oversells it
 
