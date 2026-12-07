@@ -249,15 +249,21 @@ def score_log(log: list[dict], key: str, today: date) -> list[dict]:
 
 
 def record(log: list[dict]) -> dict:
+    """The forward test's running record: all settled plays, and split by strategy."""
+    def one(done):
+        if not done:
+            return {"n": 0}
+        n = len(done)
+        brier = sum((p["pop"] - (1.0 if p["won"] else 0.0)) ** 2 for p in done) / n
+        return {"n": n, "won": sum(p["won"] for p in done), "pnl": round(sum(p["pnl"] for p in done), 2),
+                "risk": round(sum(p["risk"] for p in done), 2),
+                "pop_said": round(sum(p["pop"] for p in done) / n, 4),
+                "ev_said": round(sum(p["ev"] for p in done), 2), "brier": round(brier, 4)}
     done = [p for p in log if p.get("settled")]
-    if not done:
-        return {"n": 0}
-    n = len(done)
-    brier = sum((p["pop"] - (1.0 if p["won"] else 0.0)) ** 2 for p in done) / n
-    return {"n": n, "won": sum(p["won"] for p in done), "pnl": round(sum(p["pnl"] for p in done), 2),
-            "risk": round(sum(p["risk"] for p in done), 2),
-            "pop_said": round(sum(p["pop"] for p in done) / n, 4),
-            "ev_said": round(sum(p["ev"] for p in done), 2), "brier": round(brier, 4)}
+    out = one(done)
+    out["by_strategy"] = {k: one([p for p in done if p.get("strategy", "price") == k]) for k in ("dip", "price")}
+    out["open"] = sum(1 for p in log if not p.get("settled"))
+    return out
 
 
 # ------------------------------------------------------------------ card
@@ -279,21 +285,22 @@ def money(x: float) -> str:
 
 
 def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
-    L = [f"# Option scout {asof[:10]}: {len(top)} plays from {st['scanned']} names"
+    L = [f"# Option scout {asof[:10]}: {len(top)} play{'s' if len(top) != 1 else ''} from {st['scanned']} names"
          if top else f"# Option scout {asof[:10]}: no play cleared the bar ({st['scanned']} names scanned)", ""]
     L.append(f"Scanned {st['scanned']} names ({st['with_chain']} with a liquid chain), "
              f"{st['passed']} plays passed every test. Quotes are Cboe's, 15 minutes delayed, at "
              f"{asof[11:16]}Z. Max loss per play capped at {money(cfg['max_risk'])}.")
     L.append("")
     if top:
-        L += ["| # | Play | Price | Our chance of profit | Market's | Expected profit (worst case) | Max loss | Breakeven |",
-              "|---|---|---|---|---|---|---|---|"]
+        L += ["| # | Why | Play | Price | Our chance of profit | Market's | Expected profit (worst case) | Max loss | Breakeven |",
+              "|---|---|---|---|---|---|---|---|---|"]
         for i, p in enumerate(top, 1):
             px = p["entry"]
             price = f"{'pay' if px > 0 else 'collect'} ${abs(px):.2f}"
             mk = f"{p['pop_mkt']:.0%}" if p.get("pop_mkt") is not None else "-"
             ern = f" (earnings {p['next_earnings']})" if p.get("earnings_in_window") else ""
-            L.append(f"| {i} | {KIND[p['kind']]}: {describe(p)}{ern} | {price} | {p['pop']:.0%} | {mk} | "
+            why = "dip in uptrend" if p.get("strategy") == "dip" else "price vs our odds"
+            L.append(f"| {i} | {why} | {KIND[p['kind']]}: {describe(p)}{ern} | {price} | {p['pop']:.0%} | {mk} | "
                      f"{money(p['ev'])} ({money(p['ev_worst'])}) | {money(p['risk'])} | {p['breakeven']:.2f} |")
         L += ["", "How to read it: price is per share (x100 per contract), a limit at the middle of the "
               "bid and ask, moved toward the touch only if it does not fill. Expected profit is per "
@@ -302,16 +309,26 @@ def card(top: list[dict], st: dict, rec: dict, asof: str, cfg: dict) -> str:
               "option prices themselves imply. Re-quote before placing; skip a play whose price moved."]
     L += ["", "## Is it working? (forward test, every play the scout has listed)", ""]
     if rec.get("n"):
-        L.append(f"{rec['n']} plays settled: {rec['won']} profitable ({rec['won'] / rec['n']:.0%}; the model said "
-                 f"{rec['pop_said']:.0%}). Total {money(rec['pnl'])} on {money(rec['risk'])} at risk; the model "
-                 f"expected {money(rec['ev_said'])}. Brier {rec['brier']:.3f} (lower is better; 0.25 = a coin flip).")
+        L.append(f"{rec['n']} plays settled ({rec.get('open', 0)} still open): {rec['won']} profitable "
+                 f"({rec['won'] / rec['n']:.0%}; the model said {rec['pop_said']:.0%}). Total {money(rec['pnl'])} on "
+                 f"{money(rec['risk'])} at risk; the model expected {money(rec['ev_said'])}. Brier {rec['brier']:.3f} "
+                 f"(lower is better; 0.25 = a coin flip).")
+        for k, label in (("dip", "Dip in uptrend"), ("price", "Price vs our odds")):
+            r = rec["by_strategy"].get(k) or {}
+            if r.get("n"):
+                L.append(f"- {label}: {r['n']} settled, {r['won']} profitable ({r['won'] / r['n']:.0%} vs "
+                         f"{r['pop_said']:.0%} said), {money(r['pnl'])} on {money(r['risk'])} at risk.")
     else:
-        L.append("No listed play has expired yet. The first results arrive two to ten weeks after the first card.")
-    L += ["", "**What the evidence says (option_scout_results.md):** our probabilities were accurate out of "
-          "sample (SPY puts 2017-2026: model 9.6% in the money, actual 10.4%; the VIX said 15.2%), but "
-          "ranking SPY puts by our expected profit did NOT pick the better trades. Most plays here are "
-          "premium SALES: they win often and lose big when they lose. Size so the max loss is money you "
-          "can lose, one or two plays at a time. Advisory only; nothing is placed for you."]
+        L.append(f"No listed play has expired yet ({rec.get('open', 0)} open). The first results arrive two to ten "
+                 "weeks after the first card. Treat every play as untested until about 30 have settled.")
+    L += ["", "**What the evidence says (option_scout_results.md):** our chances are more accurate than the "
+          "market's (SPY puts 2017-2026: we said 9.6% would finish in the money, 10.4% did; the VIX implied "
+          "15.2%). But on those real prices, the puts our model called overpriced did WORSE than the ones it "
+          "passed on, at every strike: the market was pricing trouble that past prices had not shown yet. "
+          "So 'price vs our odds' plays are a test, not an edge. 'Dip in uptrend' plays lean on the swing "
+          "sleeves' tested signal and are untested as options. Most plays are premium sales: they win often "
+          "and lose several times the credit when they lose. One or two at a time, max loss money you can "
+          "lose. Advisory only; nothing is placed for you."]
     return "\n".join(L) + "\n"
 
 
