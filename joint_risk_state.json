@@ -1,5 +1,5 @@
 {
-  "last_checked_utc": "2026-12-07T15:41:00Z",
+  "last_checked_utc": "2026-12-07T16:41:00Z",
   "tier": "RED",
   "score": 14,
   "readings": [
@@ -7,7 +7,7 @@
       "symbol": "HYG",
       "condition": "price_below",
       "level": 76.35,
-      "price": 76.23,
+      "price": 76.225,
       "distance_pct": -0.16,
       "triggered": true,
       "points": 2,
@@ -17,8 +17,8 @@
       "symbol": "SPY",
       "condition": "price_below",
       "level": 729.0,
-      "price": 723.02,
-      "distance_pct": -0.82,
+      "price": 719.79,
+      "distance_pct": -1.26,
       "triggered": true,
       "points": 2,
       "meaning": "SPY broke a price level"
@@ -27,8 +27,8 @@
       "symbol": "QQQ",
       "condition": "price_below_sma_20d",
       "level": 659.77,
-      "price": 646.16,
-      "distance_pct": -2.06,
+      "price": 642.495,
+      "distance_pct": -2.62,
       "triggered": true,
       "points": 1,
       "meaning": "QQQ under a daily SMA (20 or 50): tech trend damage, early warning"
@@ -37,8 +37,8 @@
       "symbol": "QQQ",
       "condition": "price_below",
       "level": 666.0,
-      "price": 646.16,
-      "distance_pct": -2.98,
+      "price": 642.495,
+      "distance_pct": -3.53,
       "triggered": true,
       "points": 3,
       "meaning": "QQQ broke its level: tech/growth de-rating (joint book is ~50% tech)"
@@ -47,18 +47,28 @@
       "symbol": "SPY",
       "condition": "price_below_sma_50d",
       "level": 753.89,
-      "price": 723.02,
-      "distance_pct": -4.09,
+      "price": 719.79,
+      "distance_pct": -4.52,
       "triggered": true,
       "points": 1,
       "meaning": "SPY closed under its 50-day: trend damage, early warning"
     },
     {
+      "symbol": "VIX",
+      "condition": "index_level",
+      "level": 26.0,
+      "price": 24.21,
+      "distance_pct": -6.88,
+      "triggered": true,
+      "points": 1,
+      "meaning": "CBOE VIX (real index): 22 elevated, 26 stress, 32 panic. Shares one slot with VIXY, the larger counts"
+    },
+    {
       "symbol": "QQQ",
       "condition": "price_below_sma_50d",
       "level": 698.3,
-      "price": 646.16,
-      "distance_pct": -7.47,
+      "price": 642.495,
+      "distance_pct": -7.99,
       "triggered": true,
       "points": 1,
       "meaning": "QQQ under a daily SMA (20 or 50): tech trend damage, early warning"
@@ -67,28 +77,18 @@
       "symbol": "QQQ",
       "condition": "price_below",
       "level": 704.88,
-      "price": 646.16,
-      "distance_pct": -8.33,
+      "price": 642.495,
+      "distance_pct": -8.85,
       "triggered": true,
       "points": 2,
       "meaning": "QQQ broke its level: tech/growth de-rating (joint book is ~50% tech)"
     },
     {
-      "symbol": "VIX",
-      "condition": "index_level",
-      "level": 26.0,
-      "price": 22.91,
-      "distance_pct": -11.88,
-      "triggered": true,
-      "points": 1,
-      "meaning": "CBOE VIX (real index): 22 elevated, 26 stress, 32 panic. Shares one slot with VIXY, the larger counts"
-    },
-    {
       "symbol": "QQQ",
       "condition": "price_below",
       "level": 733.0,
-      "price": 646.16,
-      "distance_pct": -11.85,
+      "price": 642.495,
+      "distance_pct": -12.35,
       "triggered": true,
       "points": 1,
       "meaning": "QQQ broke its level: tech/growth de-rating (joint book is ~50% tech)"
@@ -97,18 +97,38 @@
       "symbol": "IEF",
       "condition": "price_above",
       "level": 91.1,
-      "price": 90.845,
-      "distance_pct": -0.28,
+      "price": 91.009,
+      "distance_pct": -0.1,
       "triggered": false,
       "points": 0,
       "meaning": "Flight to safety into Treasuries: risk-off rotation"
     },
     {
+      "symbol": "VIXY",
+      "condition": "price_above",
+      "level": 21.15,
+      "price": 20.92,
+      "distance_pct": -1.09,
+      "triggered": false,
+      "points": 0,
+      "meaning": "Volatility spiking: forced de-risking in the market"
+    },
+    {
+      "symbol": "KRE",
+      "condition": "price_below",
+      "level": 65.25,
+      "price": 66.18,
+      "distance_pct": 1.43,
+      "triggered": false,
+      "points": 0,
+      "meaning": "Regional banks breaking: funding/credit stress"
+    },
+    {
       "symbol": "TIP",
       "condition": "price_below",
       "level": 102.85,
-      "price": 104.165,
-      "distance_pct": 1.28,
+      "price": 104.34,
+      "distance_pct": 1.45,
       "triggered": false,
       "points": 0,
       "meaning": "Real yields rising: pressure on long-duration growth stocks"
@@ -117,28 +137,8 @@
       "symbol": "IEF",
       "condition": "price_below",
       "level": 88.95,
-      "price": 90.845,
-      "distance_pct": 2.13,
-      "triggered": false,
-      "points": 0,
-      "meaning": "Treasuries falling / yields rising: valuation pressure on growth"
-    },
-    {
-      "symbol": "KRE",
-      "condition": "price_below",
-      "level": 65.25,
-      "price": 66.395,
-      "distance_pct": 1.75,
-      "triggered": false,
-      "points": 0,
-      "meaning": "Regional banks breaking: funding/credit stress"
-    },
-    {
-      "symbol": "IEF",
-      "condition": "price_below",
-      "level": 87.35,
-      "price": 90.845,
-      "distance_pct": 4.0,
+      "price": 91.009,
+      "distance_pct": 2.31,
       "triggered": false,
       "points": 0,
       "meaning": "Treasuries falling / yields rising: valuation pressure on growth"
@@ -147,44 +147,36 @@
       "symbol": "SPY",
       "condition": "price_below",
       "level": 693.26,
-      "price": 723.02,
-      "distance_pct": 4.29,
+      "price": 719.79,
+      "distance_pct": 3.83,
       "triggered": false,
       "points": 0,
       "meaning": "SPY broke a price level"
     },
     {
-      "symbol": "VIXY",
-      "condition": "price_above",
-      "level": 21.15,
-      "price": 20.05,
-      "distance_pct": -5.2,
+      "symbol": "IEF",
+      "condition": "price_below",
+      "level": 87.35,
+      "price": 91.009,
+      "distance_pct": 4.19,
       "triggered": false,
       "points": 0,
-      "meaning": "Volatility spiking: forced de-risking in the market"
+      "meaning": "Treasuries falling / yields rising: valuation pressure on growth"
     },
     {
       "symbol": "USO",
       "condition": "price_above",
       "level": 163.8,
-      "price": 138.3,
-      "distance_pct": -15.57,
+      "price": 136.685,
+      "distance_pct": -16.55,
       "triggered": false,
       "points": 0,
       "meaning": "Oil spike: inflation/geopolitical shock risk"
     }
   ],
-  "last_notified_utc": "2026-12-07T14:41:00Z",
+  "last_notified_utc": "2026-12-07T16:41:00Z",
   "last_notified_tier": "RED",
   "holding_health": {
-    "META": {
-      "status": "WATCH",
-      "points": 2,
-      "flags": [
-        "under 50-day",
-        "revenue growth slowing +33% -> +28% -> +26%"
-      ]
-    },
     "QQQ": {
       "status": "WATCH",
       "points": 3,
@@ -193,19 +185,39 @@
         "under 200-day"
       ]
     },
+    "META": {
+      "status": "WATCH",
+      "points": 2,
+      "flags": [
+        "under 50-day",
+        "revenue growth slowing +33% -> +28% -> +26%"
+      ]
+    },
+    "GOOGL": {
+      "status": "WEAK",
+      "points": 5,
+      "flags": [
+        "under 50-day",
+        "under 200-day",
+        "-28% off 1-yr high",
+        "net margin 34% -> 21%"
+      ]
+    },
     "AMD": {
       "status": "WEAK",
       "points": 5,
       "flags": [
         "under 50-day",
         "under 200-day",
-        "-35% off 1-yr high"
+        "-34% off 1-yr high"
       ]
     },
     "AMZN": {
       "status": "OK",
-      "points": 0,
-      "flags": []
+      "points": 1,
+      "flags": [
+        "under 50-day"
+      ]
     },
     "NOW": {
       "status": "WEAK",
@@ -213,7 +225,7 @@
       "flags": [
         "under 50-day",
         "under 200-day",
-        "-51% off 1-yr high",
+        "-52% off 1-yr high",
         "net margin 15% -> 7%"
       ]
     },
@@ -231,6 +243,14 @@
       "flags": [
         "under 50-day",
         "under 200-day"
+      ]
+    },
+    "SPCX": {
+      "status": "WATCH",
+      "points": 3,
+      "flags": [
+        "under 50-day",
+        "-36% off 1-yr high"
       ]
     },
     "CDNS": {
@@ -257,12 +277,31 @@
       "points": 0,
       "flags": []
     },
-    "SPCX": {
-      "status": "WATCH",
-      "points": 3,
+    "MELI": {
+      "status": "WEAK",
+      "points": 5,
       "flags": [
         "under 50-day",
-        "-35% off 1-yr high"
+        "under 200-day",
+        "-36% off 1-yr high"
+      ]
+    },
+    "GEV": {
+      "status": "WEAK",
+      "points": 5,
+      "flags": [
+        "under 50-day",
+        "under 200-day",
+        "-38% off 1-yr high"
+      ]
+    },
+    "NU": {
+      "status": "WEAK",
+      "points": 5,
+      "flags": [
+        "under 50-day",
+        "under 200-day",
+        "-36% off 1-yr high"
       ]
     }
   },
@@ -568,11 +607,111 @@
           "revenue": 1930.436,
           "net_margin": 41.49
         }
+      ],
+      "GOOGL": [
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 3,
+          "revenue": 127577,
+          "net_margin": 20.75
+        },
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 2,
+          "revenue": 119796,
+          "net_margin": 93.65
+        },
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 1,
+          "revenue": 109896,
+          "net_margin": 56.94
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 4,
+          "revenue": 113828,
+          "net_margin": 30.27
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 3,
+          "revenue": 102346,
+          "net_margin": 34.18
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 2,
+          "revenue": 96428,
+          "net_margin": 29.24
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 1,
+          "revenue": 90234,
+          "net_margin": 38.28
+        },
+        {
+          "fiscal_year": 2024,
+          "fiscal_quarter": 4,
+          "revenue": 96469,
+          "net_margin": 27.51
+        }
+      ],
+      "GEV": [
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 3,
+          "revenue": 12642,
+          "net_margin": 10.21
+        },
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 2,
+          "revenue": 11104,
+          "net_margin": 6.02
+        },
+        {
+          "fiscal_year": 2026,
+          "fiscal_quarter": 1,
+          "revenue": 9339,
+          "net_margin": 50.81
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 4,
+          "revenue": 10956,
+          "net_margin": 33.44
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 3,
+          "revenue": 9969,
+          "net_margin": 4.53
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 2,
+          "revenue": 9111,
+          "net_margin": 5.64
+        },
+        {
+          "fiscal_year": 2025,
+          "fiscal_quarter": 1,
+          "revenue": 8032,
+          "net_margin": 3.16
+        },
+        {
+          "fiscal_year": 2024,
+          "fiscal_quarter": 4,
+          "revenue": 10558,
+          "net_margin": 4.58
+        }
       ]
     }
   },
   "baseline_note": "Set by the interactive session that built the watch (2026-09-25T16:07Z). Nothing fired. SPY 771.44 vs 50d 761.15 (+1.35%); nearest triggers IEF<88.95 (+1.09%), IEF>91.1 (-1.30%), TIP<102.85 (+1.61%), HYG<76.35 (+2.02%). Joint account carried $13,306.52 of margin (cash negative), equity $109,054, net $95,747; MU 16.8% and semis ~36% of equity at that time.",
-  "run_note": "2026-12-07T15:41Z: RED 14 unchanged, silent. QQQ 646.16, SPY 723.02, HYG 76.23, VIX 22.91 (+1). New joint holding SPCX 5 sh @131.62 bought today (WATCH: under 50-day, -35% off high); margin $16,539 -> $17,197. RBRK OK->WATCH (116.08, under 50-day). No holding turned WEAK, stage 4 / tranche 1 unchanged, crack watch 0 RED (reused). Only log event since 14:41Z: APP price_above_sma200 (quality-watch managed, ignored, not marked read).",
+  "run_note": "2026-12-07T16:41:00Z: RED 14 unchanged. NOTIFIED: new joint buys GOOGL 9, MELI 1, GEV 1, NU 100 all score WEAK; margin $17,197 -> $23,240 (42% of net). QQQ 642.50, SPY 719.79, HYG 76.23, VIX 24.21 (+1). No alert-log events since 15:41Z. Crack watch reused (0 RED).",
   "derisk_stage": 4,
   "reinvest_tranche": 1,
   "crack_watch": {
@@ -595,10 +734,10 @@
     "reds": 0,
     "crack_watch_on": false
   },
-  "derisk_watch": "Stage 4 (QQQ 646.16 < 700). Margin $17,197. Tranche 1 (666) reached on 12-04 close 654.41; buys wait for margin zero. 661 Step 2 met on close. Next tranche 633.",
+  "derisk_watch": "Stage 4 (QQQ 642.50 < 700). Margin $23,240. Tranche 1 (666) reached on 12-04 close 654.41; buys wait for margin zero. 661 Step 2 met on close. Next tranche 633.",
   "vix": {
-    "value": 22.91,
-    "asof": "2026-12-07T15:41:00Z",
+    "value": 24.21,
+    "asof": "2026-12-07T16:41:00Z",
     "points": 1
   },
   "rally_check": {
@@ -646,6 +785,26 @@
       },
       "ANET": {
         "date": "2027-02-11",
+        "timing": "pm",
+        "verified": false
+      },
+      "GOOGL": {
+        "date": "2027-02-03",
+        "timing": "pm",
+        "verified": false
+      },
+      "MELI": {
+        "date": "2027-02-23",
+        "timing": "pm",
+        "verified": false
+      },
+      "GEV": {
+        "date": "2027-01-27",
+        "timing": "am",
+        "verified": true
+      },
+      "NU": {
+        "date": "2027-02-24",
         "timing": "pm",
         "verified": false
       }
