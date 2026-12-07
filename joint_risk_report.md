@@ -42,7 +42,7 @@ To clear margin you need **$25,061**. Items 1-4 come to about $16,370.
 6. **META: trim 6 sh (~$3,920), +3.2%.** Over the 12% RED cap. Thesis intact. Short-term gain.
 - AMZN is held at its size by your 2026-11-21 choice, so it is not listed.
 
-Tax: items 1-5 are losses except ANT's newest lots and META. Buying a name back within 31 days of a loss sale washes the loss.
+Tax: items 1-5 are all at a loss; META (item 6) is a gain. Buying a name back within 31 days of a loss sale washes the loss.
 
 ## What would move the tier down
 - HYG back over 76.35 (-2), SPY over 729 (-2), VIX under 22 (-1): that is 9, still RED.
