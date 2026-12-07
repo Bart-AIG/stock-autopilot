@@ -12368,6 +12368,48 @@
       "reconciliation": "ZERO DRIFT vs the 20:16Z run and the broker: TGT 0.612243 swing_m (avg 177.32); ANT 122C x3 (user). No equity orders today. total 3651.76, options 1815, cash/ubp 1728.39, pending deposit 100.",
       "why_flat": "Not in the decision window (starts 15:20 ET). LEVX/BBW for this slot handled by the 20:16Z run. No agentic options.",
       "duties": "None repeated (drawdown reading, BBW candle, daily report done by 20:16Z). No notification."
+    },
+    {
+      "run_utc": "2026-12-07T20:31:11Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-07",
+      "headline": "15:31 ET Mon, first decision-window run. SWING_M bought VLO $52.35 and CRWD $52.35 (IBS legs); TGT kept (IBS). SWING_Q flat. LEVX DAY 15:30 check: TQQQ not in. BBW NVDL 20:15Z candle: no signal.",
+      "reconciliation": "ZERO DRIFT vs broker before orders: TGT 0.612243 swing_m; ANT 122C x3 (user, options_value 1665, his sell x2 open). total 3501.68, cash/ubp 1728.39, pending deposit 100. Sleeve money 1836.68, base 1744.85, deployable 1636.56. Drawdown -7.35% (index 0.946873), action none; U -0.28, R 147.03.",
+      "decide": {
+        "QLD": "off (QQQ 643.015 < sma200 685.40, rsi2 11.8, ibs 0.235)",
+        "MRNA": "off rsi2 81.9 ibs 1.0",
+        "MU": "off below 200",
+        "DELL": "off below 200",
+        "PANW": "off rsi2 57.2 ibs 0.243",
+        "WDC": "off below 200",
+        "AMD": "off below 200",
+        "VLO": "IN IBS 0.192 -> 52.35",
+        "MPC": "off ibs 0.274 rsi2 16.5",
+        "TGT": "IN IBS 0.09 -> keep",
+        "CRWD": "IN IBS 0.044 -> 52.35"
+      },
+      "orders": [
+        {
+          "symbol": "VLO",
+          "side": "buy",
+          "usd": 52.35,
+          "filled": 0.149295,
+          "avg": 350.647,
+          "id": "6b1717b5-46cf-4061-a94d-62a7dcf8005a",
+          "t": "20:31:49Z"
+        },
+        {
+          "symbol": "CRWD",
+          "side": "buy",
+          "usd": 52.35,
+          "filled": 0.214175,
+          "avg": 244.4256,
+          "id": "6b1717b7-efde-46b5-b955-831688bd8f02",
+          "t": "20:31:51Z"
+        }
+      ],
+      "tape": "QQQ 643.015, SOXX 131.54, TQQQ 46.76, SOXL 33.085, NVDL 10.135.",
+      "duties": "Approvals off; VLO/CRWD tradable+fractional; both filled by 20:31:52Z. Ledger rows added; bbw last_candle 20:15Z; daily report amended. No notification."
     }
   ]
 }
