@@ -12771,6 +12771,41 @@
       "capital": "capital.py drawdown: action none, -7.29% from HWM; U -1.14, R 147.03.",
       "why_flat": "Swing: run started 15:18 ET, before the 15:20 window; the 15:31 run decides. BBW: 20:15Z candle not closed yet (20:00Z handled by the 15:16 run). LEVX: catch-up slot, nothing held.",
       "duties": "Daily report already on master (15:16 run); decision-window run amends it."
+    },
+    {
+      "run_utc": "2026-12-08T20:31:00Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-08",
+      "headline": "15:31 ET decision-window run: SOLD VLO 0.149295 @ 346.01 (IBS leg off, -$0.69); keep TGT/CRWD (IBS), MPC (now RSI2 5.9); SWING_Q flat; no buys. Ryan added a 2nd APP 410P at 14.00.",
+      "reconciliation": "Broker: CRWD 0.214175, TGT 0.612243, VLO 0.149295 (sold this run), MPC 0.141636; APP 2026-12-18 410P x2 avg 14.85 (user; 2nd lot 20:25:44Z, ledger updated). Cash $680.13, total $3,574.47, options $2,630 (all Ryan's). Sleeve money $944.47, base $897.25, deployable $632.91. No other equity orders today.",
+      "capital": "capital.py drawdown: index 0.94739, -7.30% from HWM, action none; U -1.28, R 147.03; $129.37 to notify, $180.31 to halt (smaller because sleeve money fell to $944).",
+      "decide": {
+        "QLD": "off (QQQ 649.92 < sma200 685.65)",
+        "MRNA": "off",
+        "MU": "off (below 200d)",
+        "DELL": "off",
+        "PANW": "off",
+        "WDC": "off",
+        "AMD": "off (below 200d)",
+        "VLO": "off -> SELL",
+        "MPC": "RSI2 on (5.9) keep, target $26.92",
+        "TGT": "IBS on (0.063) keep",
+        "CRWD": "IBS carry keep"
+      },
+      "orders": [
+        {
+          "symbol": "VLO",
+          "side": "sell",
+          "qty": 0.149295,
+          "avg": 346.01,
+          "id": "6b186939-33ff-412e-a3b6-af9ef170f571",
+          "state": "filled",
+          "utc": "2026-12-08T20:31:53Z"
+        }
+      ],
+      "bbw": "NVDL 20:15Z candle: no signal.",
+      "levx": "live, sleeve_usd $89.72, DAY 15:30 check: TQQQ not in; targets 0. NIGHT decision at 15:46 run.",
+      "approvals": "human_must_approve_trades false."
     }
   ]
 }
