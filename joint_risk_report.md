@@ -1,49 +1,52 @@
-RISK RED (14) - VIXY alert fired (21.17 at 17:48Z), now back under; score unchanged
+RISK RED (14) - first run of Dec 8: still RED; IEF > 91.10 fired, margin up to $29,853 after overnight NVDA/SPCX buys
 
-**Joint risk watch, 2026-12-07 18:41Z (1:41 pm ET).** Advisory only; nothing was placed. Any sale is for you to place in-app.
+**Joint risk watch, 2026-12-08 14:41Z (9:41 am ET).** Advisory only; nothing was placed. Any sale is for you to place in-app.
 
-## What changed since 17:42Z
-- **VIXY > 21.15 fired at 17:48Z (21.17).** It has since slipped back to 20.66, and the real VIX is 23.51 (down from 24.44). The VIX and VIXY share one slot, so the score stays **14, RED**. VIX at 26 or VIXY back over 21.15 adds a point.
-- Holdings unchanged since the last report. **Margin $25,071** (45% of net equity $55,675); buying power $4,929.
-- QQQ 644.26 (-1.6%), SPY 721.21 (-0.9%), HYG 76.20 (under 76.35). KRE 65.95 is now 1.1% above its 65.25 alert.
+## What fired / what changed since yesterday's close
+- **IEF > 91.10 fired at 14:29Z (91.11)**, a flight-to-Treasuries signal. It has slipped back to 91.05, so it scores 0 for now; a hold above 91.10 adds a point.
+- **Margin is up $4,234 to $29,853** (53% of net equity $56,338; buying power $147). Overnight extended-hours buys: **NVDA 29 sh** (10 @ 131.10, 15 @ 133.58, 4 @ 132.85, about $3,860) and **SPCX 3 @ 129.40** ($388). Both fall inside the wash-sale window of your earlier NVDA / SPCX loss sales, so those losses carry into the new shares.
+- Market bouncing: QQQ 648.55 (+0.7%), SPY 723.94 (+0.4%), VIX 22.16 (from 23.34). The VIX is 0.16 from dropping its 1 point.
+- Your QQQ 648 buy-back alert (margin-ladder turn trigger) touched pre-market at 13:10Z. Information only: the ladder decides on a close, and nothing unlocks before 12/21.
 
-## Benchmarks (live, 18:41Z)
+## Benchmarks (live, 14:41Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| QQQ < 666 / 704.88 / 733 | | 644.26 | broken (3 + 2 + 1) |
-| QQQ < 20-day / 50-day | 659.77 / 698.30 | 644.26 | broken (1 + 1) |
-| SPY < 729 / < 50-day | 729 / 753.89 | 721.21 | broken (2 + 1) |
-| HYG < 76.35 | 76.35 | 76.20 | broken (2) |
-| VIX | 26 | 23.51 | 1 pt |
-| VIXY > 21.15 | 21.15 | 20.66 | fired 17:48Z, back 2.3% below |
-| IEF > 91.10 | 91.10 | 90.90 | 0.2% below |
-| KRE < 65.25 / TIP < 102.85 | | 65.95 / 104.23 | 1.1% / 1.3% away |
-| SPY < 693.26 | | 721.21 | 4.0% away |
+| QQQ < 666 / 704.88 / 733 | | 648.55 | broken (3 + 2 + 1) |
+| QQQ < 20-day / 50-day | 659.17 / 696.29 | 648.55 | broken (1 + 1) |
+| SPY < 729 / < 50-day | 729 / 752.89 | 723.94 | broken (2 + 1) |
+| HYG < 76.35 | 76.35 | 76.23 | broken (2), 0.2% under |
+| VIX | 22 / 26 | 22.16 | 1 pt |
+| IEF > 91.10 | 91.10 | 91.05 | fired 14:29Z, 0.06% below now |
+| KRE < 65.25 | | 65.54 | 0.4% away |
+| TIP < 102.85 / IEF < 88.95 | | 104.41 / 91.05 | 1.5% / 2.4% away |
+| SPY < 693.26 | | 723.94 | 4.4% away |
+| VIXY > 21.15 | | 20.05 | 5.2% below |
 
-Crack watch: 0 RED (this morning's reading). Rally check: OK.
+Crack watch: 0 RED (LQD/IEF 20-day -0.15%, HYG/IEF -0.42%, both GREEN; 10-yr about 5.0%, CAUTION; no hyperscaler deal pulled or weak today). Rally check: OK (file dated 12-04, stale).
 
 ## The ladder
-**Stage 4: clear the margin first.** Tranche 1 (QQQ < 666) was reached Friday; the plan buys nothing until margin is zero. Next reinvest level QQQ 633, 1.7% below here. Your 661 Step 2 trigger (sell CDNS and half of ANET) is still open.
+**Stage 4: clear the margin first.** Tranche 1 (QQQ < 666) is reached, but the plan buys nothing until margin is zero, and margin went the other way overnight. Next reinvest level QQQ 633 (2.4% below). Your 661 Step 2 trigger (sell CDNS and half of ANET) is still open.
 
-## Holdings health (unchanged)
-- **WEAK:** NOW, CDNS, AMD, GOOGL, MELI, GEV, NU, NVDA
-- **WATCH:** META, RBRK, SPCX, QQQ, QQQI
-- OK: AMZN, ANT, ANET, HTEC
+## Holdings health
+- **WEAK:** NVDA (-45% off high), NOW, CDNS, AMD, GOOGL, MELI, GEV, NU
+- **WATCH:** RBRK, SPCX, QQQ, QQQI
+- OK: AMZN, ANT, ANET, HTEC, META (improved from WATCH)
+- EPIX^ (25 sh, $0 cost) has no quote; not graded.
 
-No holding reports inside 14 days.
+No holding reports inside 14 days (next: META / NOW / GEV Jan 27).
 
 ## Sell list (for you to place in-app)
-To clear margin you need **$25,071**. Items 1-4 come to about $16,550.
-1. **CDNS: all 25 (~$7,330), -3.8%.** WEAK, on your Step 2 list. Thesis weakened.
-2. **NOW: half, 50 sh (~$4,190), -4.9%.** WEAK, core, so half. Thesis weakened.
-3. **ANET: half, 15 sh (~$2,890), -1.3%.** On your Step 2 list. Thesis intact.
-4. **AMD: all 5 (~$2,150), -4.7%.** WEAK. Business intact, chart broken.
-5. **Today's margin buys (~$6,390):** NVDA 5 (~$650, WEAK), ANT 10 of 60 (~$1,160), GEV 1 (~$725), NU 100 (~$1,220), MELI 1 (~$1,475), GOOGL 4 of 9 (~$1,160). If you mean to keep them, fund them from items 1-4 and 6.
-6. **META: trim 6 sh (~$3,920), +3.3%.** 16% of equity, over the 12% RED cap. Thesis intact. Short-term gain.
-- AMZN is held at its size by your 2026-11-21 choice, so it is not listed.
+Margin to clear: **$29,853**. Items 1-5 come to about $20,560. Thesis verdicts carried from the Dec 7 check (no new news found).
+1. **CDNS: all 25 (~$7,440), -2.4%.** WEAK, on your Step 2 list. Thesis weakened.
+2. **NOW: half, 50 sh (~$4,250), -3.6%.** WEAK, core, so half. Thesis weakened.
+3. **ANET: half, 15 sh (~$2,920), flat.** Step 2 list. Thesis intact.
+4. **AMD: all 5 (~$2,120), -6.0%.** WEAK. Business intact, chart broken.
+5. **Last night's NVDA 29 sh (~$3,820).** Bought on margin while the plan says de-lever; NVDA is WEAK on the chart (business intact: revenue +106% YoY). If you keep it, fund it from items 1-4 and 6. Selling only part of a loss position you just added to washes the loss.
+6. **META: trim 4-5 sh (~$2,940), +5.1%.** 15% of equity, over the 12% RED cap. Thesis intact. Short-term gain.
+- Yesterday's margin buys (ANT, GEV, NU, MELI, GOOGL) are still on margin too. AMZN is held at its size by your 2026-11-21 choice.
 
-Tax: items 1-5 are at a loss; META is a gain. Buying back within 31 days of a loss sale washes the loss.
+Tax: items 1, 2, 4, 5 are at a loss; ANET is flat; META is a gain. Buying back within 31 days of a loss sale washes the loss.
 
 ## What would move the tier down
 - HYG back over 76.35 (-2), SPY over 729 (-2), VIX under 22 (-1): 9, still RED.
-- Then QQQ over its 20-day 659.77 (-1) and a close over 666 (-3) takes it to ORANGE.
+- Then QQQ over its 20-day 659.17 (-1) and a close over 666 (-3) takes it to ORANGE.
