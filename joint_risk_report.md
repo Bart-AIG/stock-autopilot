@@ -1,55 +1,48 @@
-RISK RED (14) - QQQ -1.5% to 644 and VIX 22.98 adds a point; HYG < 76.35 fired; AMD turned WEAK; margin $16,539
+RISK RED (16) - KRE < 65.25 fired (regional banks): RED 14 -> 16, margin still $29,853
 
-**Joint risk watch, 2026-12-07 14:41Z (9:41 ET), first run of the day.** Advisory only; nothing was placed. Any sale is for you to place in-app.
+**Joint risk watch, 2026-12-08 15:41Z (10:41 am ET).** Advisory only; nothing was placed. Any sale is for you to place in-app.
 
-## What fired / what changed
-- **HYG < 76.35 fired at 14:30Z (76.32).** It is 76.30 now. High-yield credit is selling off with stocks (2 pts).
-- **Score 13 -> 14, still RED.** The VIX is 22.98, over 22 (+1). QQQ 644.34 (-1.5%), SPY 722.73 (-0.7%), both under every line they had.
-- **Your 661 Step 2 trigger has been met on a close:** QQQ closed Friday at 654.41. Your plan for that is: sell CDNS, and half of ANET.
-- **AMD is now WEAK** (was WATCH): 421.62, -6.5% today, under its 50 and 200-day, -35% off its 1-yr high. ANT -7.5% today (116.59).
-- RBRK broke its 119.80 support alert at 14:30Z (119.74); now 117.90. That is a support alert and does not score.
+## What fired / what changed since 14:41Z
+- **KRE < 65.25 fired at 14:45Z (65.23)** and is still under it at 65.16 (-0.9% on the day). Regional banks breaking is a funding/credit-stress signal: +2, score 14 -> 16.
+- Credit is not confirming it yet: HYG 76.18 is flat on the day, LQD is up (103.44), and both credit ratios were GREEN this morning. Read it as a bank-sector move for now, not a credit crack.
+- The morning bounce faded: QQQ 646.04 (+0.3%, was 648.55), SPY 721.27 (flat), VIX 22.83 (up from 22.16).
+- Margin unchanged at $29,853 (53% of net equity $56,128; buying power $147). No new trades since the morning run.
 
-## Your account
-Margin **$16,539** (cash -$16,539.04, account $55,929, holdings $72,469). That is about 30% of your net equity. It was $4,755 on Friday morning: the buys since then (including ANT, 50 sh @ 122.60) were on margin.
-
-## Benchmarks (live, 14:41Z)
+## Benchmarks (live, 15:41Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| QQQ < 666 | 666 | 644.34 | broken (3 pts) |
-| QQQ < 704.88 / < 733 | | 644.34 | broken (2 + 1) |
-| QQQ < 20-day / < 50-day | 659.77 / 698.30 | 644.34 | broken (1 + 1) |
-| SPY < 729 | 729 | 722.73 | broken (2) |
-| SPY < 50-day | 753.89 | 722.73 | broken (1) |
-| HYG < 76.35 | 76.35 | 76.30 | **fired, broken (2)** |
-| VIX | 22 / 26 | 22.98 | **1 pt** (VIXY 19.96, 5.6% under 21.15) |
-| IEF > 91.10 | 91.10 | 90.85 | 0.3% below |
-| TIP < 102.85 / IEF < 88.95 / KRE < 65.25 | | 104.14 / 90.85 / 66.66 | 1.3% / 2.1% / 2.2% away |
-| SPY < 693.26 / USO > 163.80 | | 722.73 / 138.89 | 4.3% / 15% away |
+| QQQ < 666 / 704.88 / 733 | | 646.04 | broken (3 + 2 + 1) |
+| QQQ < 20-day / 50-day | 659.17 / 696.29 | 646.04 | broken (1 + 1) |
+| SPY < 729 / < 50-day | 729 / 752.89 | 721.27 | broken (2 + 1) |
+| HYG < 76.35 | | 76.18 | broken (2), 0.2% under |
+| **KRE < 65.25** | | 65.16 | **broken (2), new** |
+| VIX | 22 / 26 | 22.83 | 1 pt |
+| IEF > 91.10 | | 91.05 | 0.06% below |
+| TIP < 102.85 / IEF < 88.95 | | 104.40 / 91.05 | 1.5% / 2.4% away |
+| VIXY > 21.15 | | 20.33 | 3.9% below |
+| SPY < 693.26 | | 721.27 | 4.0% away |
 
-**Crack watch: 0 RED.** LQD/IEF -0.2% and HYG/IEF -0.1% over 20 days (both GREEN). 10-yr about 5.0% (CAUTION, estimated from IEF). The news search found nothing dated today: no hyperscaler deal pulled or weakly covered. No equity/credit divergence: QQQ is 6.9% under its 25-day high.
-**Rally check: OK** (file is from 12-03, one session stale).
+Crack watch: 0 RED (from 14:41Z: LQD/IEF and HYG/IEF GREEN, 10-yr about 5.0% CAUTION). Rally check: OK.
 
 ## The ladder
-**Stage 4 (QQQ < 700): clear the margin first.** **Tranche 1 (QQQ < 666) was reached on Friday's close (654.41)**, but the plan buys nothing until the margin is zero, and then QQQI goes first. The next reinvest level is QQQ 633, 1.8% below here.
+**Stage 4: clear the margin first.** Tranche 1 (QQQ < 666) is reached, but the plan buys nothing until margin is zero. Next reinvest level QQQ 633 (2.0% below). Your 661 Step 2 trigger (sell CDNS and half of ANET) is still open.
 
-## Holdings health
-- **WEAK:** CDNS (under 50/200-day, -31% off high); NOW (under 50/200-day, -51% off high, net margin 15% -> 7%); **AMD (new)** (under 50/200-day, -35% off high)
-- **WATCH:** META (under 50-day, revenue growth slowing +33% -> +26%); QQQ / QQQI (under 50/200-day)
-- OK: AMZN, ANT, ANET (under 50-day), RBRK (growth slowing), HTEC
+## Holdings health (unchanged from 14:41Z)
+- **WEAK:** NVDA, NOW, CDNS, AMD, GOOGL, MELI, GEV, NU
+- **WATCH:** RBRK, SPCX, QQQ, QQQI
+- OK: AMZN, ANT, ANET, HTEC, META
 
-No holding reports inside 14 days (nearest: META and NOW about Jan 27, unverified).
+No holding reports inside 14 days.
 
-## Sell list (for you to place in-app)
-Raise **$16,539 to clear margin**. Items 1-4 add up to about that.
-1. **CDNS: sell all 25 (~$7,160), -6.0%.** WEAK, and on your 661 Step 2 list (met Friday). Thesis weakened: no company news found, breaking down with AI software.
-2. **NOW: sell half, 50 shares (~$4,260), -3.2%.** WEAK. Thesis weakened: net margin halved over 4 quarters while revenue still grows about 20%. It is a core name, so half, not all.
-3. **AMD: sell all 5 (~$2,110), -6.4%.** WEAK as of today. Thesis: the business is intact (revenue +45% y/y), but the chart has broken. It is a small, new position bought on margin.
-4. **ANET: sell half, 15 shares (~$2,810), -3.8%.** Health OK, but it is on your own 661 Step 2 list. Thesis intact (revenue +58% y/y, margin 43%).
-5. **META: trim 7 shares (~$4,540), +2.5%.** 18% of the book, over the 12% RED cap. Thesis intact. Short-term gain.
-- **AMZN** is 33% of the book ($23.6k). You chose on 2026-11-21 to hold it at this size, so it is not on the list.
-
-Tax: items 1-4 are losses. A loss sale on a lot bought in the last 30 days, or a buy-back within 31 days after the sale, washes the loss. CDNS and META lots are from Friday; check the NOW and AMD lot dates. Thesis verdicts: no company news was found this run, so they are carried from Friday's check plus today's numbers.
+## Sell list (for you to place in-app), repriced
+Margin to clear: **$29,853**. Items 1-5 come to about $20,450. Thesis verdicts carried from the Dec 7 check; no new research this run.
+1. **CDNS: all 25 (~$7,450), -2.3%.** WEAK, on your Step 2 list. Thesis weakened.
+2. **NOW: half, 50 sh (~$4,270), -2.9%.** WEAK, core, so half. Thesis weakened.
+3. **ANET: half, 15 sh (~$2,860), -2.2%.** Step 2 list. Thesis intact.
+4. **AMD: all 5 (~$2,090), -7.3%.** WEAK. Business intact, chart broken.
+5. **Last night's NVDA 29 sh (~$3,780).** Bought on margin while the plan says de-lever. Selling only part of a loss position you just added to washes the loss.
+6. **META: trim 4-5 sh (~$2,970), +4.3%.** 15.3% of equity, over the 12% RED cap. Thesis intact. Short-term gain.
 
 ## What would move the tier down
-- HYG back above 76.35 (-2), SPY above 729 (-2), VIX under 22 (-1): that is 9, still RED.
-- QQQ above its 20-day 659.77 (-1) and a close above 666 (-3) takes it to ORANGE.
+- KRE back over 65.25 (-2), HYG over 76.35 (-2), SPY over 729 (-2), VIX under 22 (-1): 9, still RED.
+- Then QQQ over its 20-day 659.17 (-1) and a close over 666 (-3) takes it to ORANGE.

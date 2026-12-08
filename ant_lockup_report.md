@@ -1,36 +1,36 @@
-# Anthropic (ANT) lock-up watch, Fri Dec 4, 2026
+# Anthropic (ANT) lock-up watch, Tue Dec 8, 2026
 
-Price $121.04 (IPO $83.00). Shares that can trade now: up to 1.44B of 13.37B outstanding. Average volume: 253M shares a day.
+Price $115.68 (IPO $83.00). Shares that can trade now: up to 1.44B of 13.37B outstanding. Average volume: 234M shares a day.
 
-**Next release:** Tue Dec 15, 2026, 303M shares (up to), 21% of the 1.44B that can trade, ~$37B at today's price, ~1.2 days of average volume. **Risk: MEDIUM.** Other pre-IPO holders: 6% of their locked shares; holders above 0.5%: 1.8%. First release for investors (not employees).
+**Next release:** Tue Dec 15, 2026, 303M shares (up to), 21% of the 1.44B that can trade, ~$35B at today's price, ~1.3 days of average volume. **Risk: MEDIUM.** Other pre-IPO holders: 6% of their locked shares; holders above 0.5%: 1.8%. First release for investors (not employees).
 
 ## Release schedule (prospectus ceilings)
 
 | # | Sellable from | Up to | % of tradable before | Days of volume | Risk | Who | Status |
 |---|---|---|---|---|---|---|---|
-| T00 | Thu Nov 19, 2026 | 315M | 28% | 1.2 | MEDIUM | Employees, non-founder directors and officers: first 10% of their locked shares (from the first trading day) | released |
-| T01 | Tue Dec 15, 2026 | 303M | 21% | 1.2 | MEDIUM | Other pre-IPO holders: 6% of their locked shares; holders above 0.5%: 1.8%. First release for investors (not employees) | confirmed |
-| T02 | Tue Jan 5, 2027 | 303M | 17% | 1.2 | MEDIUM | Other pre-IPO holders: a further 6%; holders above 0.5%: a further 1.8% | confirmed |
-| T03 | Tue Jan 19, 2027 | 353M | 17% | 1.4 | MEDIUM | Other pre-IPO holders: a further 7%; holders above 0.5%: a further 2.1% | confirmed |
-| T04 | Tue Feb 2, 2027 | 353M | 15% | 1.4 | MEDIUM | Other pre-IPO holders: a further 7%; holders above 0.5%: a further 2.1% | confirmed |
-| T05 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 1.70B | 62% | 6.7 | HIGH | Employees and non-founder directors/officers: a further 35%; other holders: 12.5%; holders above 0.5%: 3.75% | estimated |
-| T06 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 11% | 1.9 | MEDIUM | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T07 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 10% | 1.9 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T08 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 9% | 1.9 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T09 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 8% | 1.9 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T10 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 8% | 1.9 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T11 | no later than Tue May 18, 2027 | 3.00B | 44% | 11.9 | HIGH | Employees and non-founder directors/officers: everything left; holders of ~2.7B shares: everything left; co-founders: first 29%; holders above 0.5%: 4.2% | confirmed |
-| T12 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 5% | 1.8 | LOW | Holders above 0.5%: a further 5.6% | estimated |
-| T13 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.8 | LOW | Holders above 0.5%: a further 5.6% | estimated |
-| T14 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.8 | LOW | Holders above 0.5%: a further 5.6% | estimated |
-| T15 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.8 | LOW | Holders above 0.5%: a further 5.6% | estimated |
-| T16 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 558M | 5% | 2.2 | LOW | Holders above 0.5%: a further 7% | estimated |
-| T17 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.0 | LOW | Holders above 0.5%: a further 6.3% | estimated |
-| T18 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.0 | LOW | Holders above 0.5%: a further 6.3% | estimated |
-| T19 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.0 | LOW | Holders above 0.5%: a further 6.3% | estimated |
-| T20 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.0 | LOW | Holders above 0.5%: a further 6.3% | estimated |
-| T21 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.0 | LOW | Holders above 0.5%: a further 6.3% | estimated |
-| T22 | no later than Fri Nov 19, 2027 | 1.90B | 13% | 7.5 | MEDIUM | Co-founders: everything left; holders above 0.5% (~8.0B shares): everything left. The lock-up ends | confirmed |
+| T00 | Thu Nov 19, 2026 | 315M | 28% | 1.3 | MEDIUM | Employees, non-founder directors and officers: first 10% of their locked shares (from the first trading day) | released |
+| T01 | Tue Dec 15, 2026 | 303M | 21% | 1.3 | MEDIUM | Other pre-IPO holders: 6% of their locked shares; holders above 0.5%: 1.8%. First release for investors (not employees) | confirmed |
+| T02 | Tue Jan 5, 2027 | 303M | 17% | 1.3 | MEDIUM | Other pre-IPO holders: a further 6%; holders above 0.5%: a further 1.8% | confirmed |
+| T03 | Tue Jan 19, 2027 | 353M | 17% | 1.5 | MEDIUM | Other pre-IPO holders: a further 7%; holders above 0.5%: a further 2.1% | confirmed |
+| T04 | Tue Feb 2, 2027 | 353M | 15% | 1.5 | MEDIUM | Other pre-IPO holders: a further 7%; holders above 0.5%: a further 2.1% | confirmed |
+| T05 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 1.70B | 62% | 7.3 | HIGH | Employees and non-founder directors/officers: a further 35%; other holders: 12.5%; holders above 0.5%: 3.75% | estimated |
+| T06 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 11% | 2.1 | MEDIUM | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
+| T07 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 10% | 2.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
+| T08 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 9% | 2.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
+| T09 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 8% | 2.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
+| T10 | tied to FY2026 annual results, late Feb to mid-Mar 2027 (not announced) | 480M | 8% | 2.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
+| T11 | no later than Tue May 18, 2027 | 3.00B | 44% | 12.8 | HIGH | Employees and non-founder directors/officers: everything left; holders of ~2.7B shares: everything left; co-founders: first 29%; holders above 0.5%: 4.2% | confirmed |
+| T12 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 5% | 1.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
+| T13 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
+| T14 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
+| T15 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 1.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
+| T16 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 558M | 5% | 2.4 | LOW | Holders above 0.5%: a further 7% | estimated |
+| T17 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.1 | LOW | Holders above 0.5%: a further 6.3% | estimated |
+| T18 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.1 | LOW | Holders above 0.5%: a further 6.3% | estimated |
+| T19 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.1 | LOW | Holders above 0.5%: a further 6.3% | estimated |
+| T20 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.1 | LOW | Holders above 0.5%: a further 6.3% | estimated |
+| T21 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 2.1 | LOW | Holders above 0.5%: a further 6.3% | estimated |
+| T22 | no later than Fri Nov 19, 2027 | 1.90B | 13% | 8.1 | MEDIUM | Co-founders: everything left; holders above 0.5% (~8.0B shares): everything left. The lock-up ends | confirmed |
 
 ## Other dates that can add supply
 
