@@ -239,6 +239,30 @@ def test_merge_live_quote():
     assert len(B["c"]) == 6 and B["c"][-1] == 97.0
 
 
+def test_quotes_outside_the_regular_session_are_not_used():
+    # From 2026-12-06 Nasdaq / NYSE Arca trade 9 pm to 4 am ET, and GitHub's late cron
+    # fallbacks land in that window. An overnight print must not replace the official close
+    # (before midnight) or open a bar for a day that has not traded (after midnight).
+    from session_clock import in_regular_session
+    et = lambda *a: datetime(*a, tzinfo=run.ET)
+    assert in_regular_session(et(2026, 12, 8, 9, 30)) and in_regular_session(et(2026, 12, 8, 16, 0))
+    assert in_regular_session(et(2026, 12, 8, 16, 15).timestamp())               # the VIX closes 4:15 pm
+    assert not in_regular_session(et(2026, 12, 8, 9, 29))                         # pre-market
+    assert not in_regular_session(et(2026, 12, 8, 16, 21))
+    assert not in_regular_session(et(2026, 12, 7, 21, 30))                        # overnight, before midnight
+    assert not in_regular_session(et(2026, 12, 8, 1, 0).timestamp())              # overnight, after midnight
+    assert not in_regular_session(et(2026, 12, 6, 21, 0))                         # Sunday night opening
+    assert not in_regular_session(et(2026, 12, 5, 12, 0))                         # Saturday
+    B = _bars([100.0] * 5)                                                        # last bar: Tue 2020-01-07
+    q = {"price": 50.0, "open": 50.0, "dayHigh": 51.0, "dayLow": 49.0, "volume": 1e5}
+    run.merge_live(B, {**q, "timestamp": et(2020, 1, 7, 21, 30).timestamp()})
+    assert len(B["c"]) == 5 and B["c"][-1] == 100.0                               # close kept
+    run.merge_live(B, {**q, "timestamp": et(2020, 1, 8, 1, 0).timestamp()})
+    assert len(B["c"]) == 5 and B["d"][-1] == "2020-01-07"                        # no bar for Wed
+    run.merge_live(B, {**q, "timestamp": et(2020, 1, 7, 16, 0).timestamp()})
+    assert B["c"][-1] == 50.0                                                     # the 4:00 pm quote still counts
+
+
 def test_compute_end_to_end_and_quiet_second_run():
     bars, V = run.offline({"QQQ": 615.03, "SPY": 695.46}, 35.43)
     plan = json.loads((HERE / "bottom_watch_plan.json").read_text())
