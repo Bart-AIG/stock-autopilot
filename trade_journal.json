@@ -12910,6 +12910,53 @@
       "tape": "QQQ 652.95, SOXX 133.68, TQQQ 48.93, SOXL 34.675, NVDL 10.41 at 15:18:44Z.",
       "why_flat": "LEVX: TQQQ DAY leg held, next check at the 10:30 bar close. BBW: next candle closes 15:30Z. Swing: outside 15:20-15:52 ET window. No legacy, no options.",
       "duties": "heartbeat already stamped; not Monday; growth mark after 15:00 ET; daily report later."
+    },
+    {
+      "run_utc": "2026-12-09T15:31:10Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-09",
+      "headline": "10:31 ET LEVX DAY check: TQQQ 10:30 bar close 48.755 failed the hold test -> SOLD 6.86417 TQQQ @ 48.5403 (DAY leg -1.02%, -$3.42). BBW NVDL 15:15Z candle no signal.",
+      "reconciliation": "ZERO DRIFT pre-trade: TGT 0.612243, CRWD 0.214175, MPC 0.141636 (swing_m), TQQQ 6.86417 (levx day); no options; no sibling orders since the 15:01Z TQQQ buy. TV $3,538.64, cash/ubp $2,995.08, user $0.",
+      "capital": "sleeve money $3,538.64, base $3,361.71, reserve $176.93, deployable $2,818.15. Drawdown U -6.11 R 146.34 -> index 0.945923, -7.45% from HWM, action none ($480 to notify, $671 to halt).",
+      "tape": "QQQ 651.46, SOXX 134.03, TQQQ 48.61 (bid 48.60/ask 48.61), SOXL 34.9187, NVDL 10.365 at 15:31:20Z.",
+      "levx_decide": {
+        "phase": "day",
+        "mode": "live",
+        "sleeve_usd": 336.17,
+        "TQQQ": {
+          "usd": 0.0,
+          "log": [
+            [
+              "10:00",
+              "buy",
+              49.02
+            ],
+            [
+              "10:30",
+              "sell",
+              48.755
+            ]
+          ]
+        },
+        "SOXL": {
+          "usd": 0.0
+        }
+      },
+      "orders": [
+        {
+          "symbol": "TQQQ",
+          "side": "sell",
+          "quantity": 6.86417,
+          "order_id": "6b19745e-7d1f-4f5e-bc60-139a55572d57",
+          "state": "filled",
+          "avg_price": 48.5403,
+          "filled_utc": "2026-12-09T15:31:42.805Z",
+          "mid_before": 48.605,
+          "slip_out_bp": 13.33
+        }
+      ],
+      "why_flat_otherwise": "BBW: no signal. Swing: outside 15:20-15:52 window. No legacy, no options.",
+      "duties": "heartbeat already stamped; not Monday; growth mark after 15:00 ET; daily report later."
     }
   ]
 }
