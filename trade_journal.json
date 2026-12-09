@@ -12847,6 +12847,47 @@
       "tape": "QQQ 651.28, SOXX 132.53, TQQQ 48.555, SOXL 33.79, NVDL 10.345 at 14:46:23Z.",
       "why_flat": "LEVX: morning phase, nothing held, targets 0. BBW NVDL: action none (no signal). Swing: outside decision window.",
       "duties": "Drawdown U=-1.52 R=146.34 -> -7.33% from HWM, action none ($485 to notify, $676 to halt). Heartbeat already stamped."
+    },
+    {
+      "run_utc": "2026-12-09T15:01:10Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-09",
+      "headline": "10:01 ET LEVX DAY check: TQQQ 10:00 bar close 49.02 above trigger -> BUY TQQQ $336.61 (live). BBW NVDL 14:45Z candle no signal.",
+      "reconciliation": "ZERO DRIFT pre-trade: CRWD 0.214175 / TGT 0.612243 / MPC 0.141636 (swing_m), no options, no orders today. Total $3,543.23, cash $3,331.69, sleeve money $3,543.23 (user $0), base $3,366.07, deployable $3,154.53.",
+      "tape": "QQQ 653.61, SOXX 133.88, TQQQ 49.075 (bid 49.07/ask 49.08), SOXL 34.82, NVDL 10.485 at 15:01:22Z.",
+      "levx_decide": {
+        "phase": "day",
+        "mode": "live",
+        "sleeve_usd": 336.61,
+        "TQQQ": {
+          "usd": 336.61,
+          "buy_ok": true,
+          "entered_at": "10:00",
+          "ref": 48.19,
+          "bar_close": 49.02
+        },
+        "SOXL": {
+          "usd": 0.0,
+          "buy_ok": false
+        }
+      },
+      "orders": [
+        {
+          "symbol": "TQQQ",
+          "side": "buy",
+          "dollar_amount": 336.61,
+          "order_id": "6b196d55-653a-45c8-b024-d51cfa549dcf",
+          "state": "filled",
+          "shares": 6.86417,
+          "avg_price": 49.0387,
+          "filled_utc": "2026-12-09T15:01:41.85Z",
+          "mid_in": 49.075,
+          "slip_in_bp": -7.4
+        }
+      ],
+      "checks": "Trade approvals OFF; TQQQ tradable + fractional. Order sent within 3 min of decide.",
+      "why_flat": "BBW NVDL: no signal. Swing: outside decision window.",
+      "duties": "Drawdown U=-1.76 R=146.34 -> -7.33% from HWM, action none ($484 to notify, $676 to halt). Heartbeat already stamped."
     }
   ]
 }
