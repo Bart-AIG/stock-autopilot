@@ -1,12 +1,15 @@
 # Daily report: trading day 2026-12-09 (Wednesday, session 7 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. The swing decision window (15:20-15:52 ET) and the LEVX night decision (15:46 ET) come after this; the decision-window run amends this report with any sleeve orders.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. **Amended by the 15:31 ET decision-window run (20:31Z)** with today's sleeve orders. The LEVX night decision (15:46 ET) comes after this.*
 
 **Today in one line:** QQQ **−0.42%** at 647.03 (prior close 649.73), still under its 200-day average (about 685.8). SOXX **+0.88%** at 132.10 (200-day about 162.0). NVDL 10.24 (+1.5%). TQQQ 47.61 (−1.2%), SOXL 33.48 (+2.5%). QQQ dropped sharply after 14:00 ET (TQQQ 48.69 to 47.19 in 20 minutes) and has not recovered that drop.
 
-**Agent orders today (both LEVX, both filled):**
+**Agent orders today (all filled):**
 - **BUY TQQQ $336.61** at 10:01 ET (15:01:41Z): 6.86417 sh @ 49.0387, the DAY leg. The 10:00 bar closed at 49.02, above its trigger.
 - **SELL TQQQ 6.86417 sh @ 48.5403** at 10:31 ET (15:31:42Z). The 10:30 bar closed at 48.755, which failed the hold test. **Loss on the DAY leg: −1.02%, −$3.42.**
+- **BUY MRNA $100.79** at 15:31 ET: 0.403208 sh @ 249.97 (SWING_M, IBS leg; IBS 0.07).
+- **BUY PANW $100.79** at 15:31 ET: 0.22196 sh @ 454.0895 (SWING_M, IBS leg; IBS 0.13).
+- **BUY VLO $100.79** at 15:32 ET: 0.29296 sh @ 344.04 (SWING_M, RSI2 leg; RSI(2) 7.0).
 
 **Your own trades today:** none. No option orders, and no option is open in the account.
 
@@ -17,7 +20,7 @@
   - **CRWD** 0.214175 sh, avg 244.43, now 248.70 (**+$0.91**). It is on the IBS leg, bought 12-07, and must exit by 12-14.
   - **MPC** 0.141636 sh, avg 369.68, now 361.92 (**−$1.10**). It is on the RSI2 leg and exits on a close above its 5-day average.
   - Unrealized across the three: **−$4.40**.
-- **Decision window (15:20-15:52 ET):** not run yet. That run decides from live prices and amends this section.
+- **Decision window (15:31 ET run, prices at 20:31Z):** `sleeves.py decide` (sleeve money $3,536.59) turned on three new SWING_M names, each sized $100.79 (3% of the $3,359.76 base): **MRNA** and **PANW** on the IBS leg (each closed near its low of the day), **VLO** on the RSI2 leg (RSI(2) 7.0, above its 200-day). All three filled within 4 seconds. TGT and CRWD stay on the IBS leg; MPC now has both the RSI2 and IBS legs on; all three are kept. MU, DELL, WDC and AMD are off and not held. QLD stays out (QQQ 644.82, under its 200-day). Six SWING_M names are now held, $604.74 of the $1,007.93 SWING_M target.
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through the 20:00Z candle. Nothing is held.
@@ -42,5 +45,6 @@
 
 ## 7. Next session (Thursday 2026-12-10)
 - The turn-of-month leg stays off until 2026-12-31.
-- TGT's IBS leg ends by 12-11 at the latest, and CRWD's by 12-14. MPC exits on a close above its 5-day average.
+- TGT's IBS leg ends by 12-11 at the latest, and CRWD's by 12-14. MPC exits when both legs are off (a close above its 5-day average and IBS > 0.8 or 5 sessions).
+- MRNA and PANW (IBS leg) exit at IBS > 0.8 or by 12-16; VLO (RSI2 leg) exits on a close above its 5-day average.
 - The next half day is 2026-12-24.
