@@ -13257,6 +13257,47 @@
       ],
       "why_flat": "BBW: bbw_nvdl none (20:15Z candle). LEVX: day phase 15:30 check, TQQQ out, SOXL 0, nothing held.",
       "duties": "Fill check done: all 3 filled by 15:32 ET. Daily report amended. LEVX NIGHT decision at 15:46 ET."
+    },
+    {
+      "run_utc": "2026-12-09T20:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-09",
+      "headline": "15:46 ET decision-window re-run + LEVX NIGHT (prompt v21): decide() on 20:46Z prices turned PANW (IBS 0.248) and VLO (RSI2 15.7) off, so both 15:31 buys were sold; MRNA/MPC/TGT/CRWD kept; QLD out. LEVX NIGHT target 0 (QQQ/SOXX under 200d). BBW 20:30Z candle none.",
+      "reconciliation": "ZERO DRIFT vs broker before orders: 0 options; 6 SWING_M names match ledger; no sibling orders since 20:32Z. Cash/UBP 3025.90, total 3539.03, user value 0.",
+      "capital": "sleeve money 3539.03, base 3362.08, reserve 176.95, deployable 2848.95. Drawdown index 0.945958, -7.44% vs HWM, action none; U -2.57, R 142.92.",
+      "decide": {
+        "QLD": "out (QQQ 648.965 < 200d 685.85)",
+        "MRNA": "IBS on (0.098) keep",
+        "MPC": "RSI2 on (30.4, px<sma5) keep; IBS now 0.833 off",
+        "TGT": "IBS on keep",
+        "CRWD": "IBS on keep",
+        "PANW": "off (ibs 0.248, rsi2 40.2) SELL",
+        "VLO": "off (rsi2 15.7, ibs 0.671) SELL",
+        "MU/DELL/WDC/AMD": "off, not held"
+      },
+      "orders": [
+        {
+          "sym": "PANW",
+          "side": "sell",
+          "id": "6b19be36-d112-4e07-835c-dab73bb570d8",
+          "qty": 0.22196,
+          "avg": 454.4254,
+          "pnl": 0.07,
+          "filled": "20:46:46Z"
+        },
+        {
+          "sym": "VLO",
+          "side": "sell",
+          "id": "6b19be38-593b-4d12-8e24-02412db46839",
+          "qty": 0.29296,
+          "avg": 346.54,
+          "pnl": 0.73,
+          "filled": "20:46:48Z"
+        }
+      ],
+      "levx": "NIGHT: TQQQ usd 0 (QQQ 648.965 vs sma200 685.85), SOXL usd 0 (SOXX 132.57 vs 162.04); nothing held, no order.",
+      "why_flat": "BBW bbw_nvdl none (20:30Z candle). LEVX flat overnight.",
+      "duties": "Fill check: both sells filled by 20:46:48Z. Trade approvals not re-read (sells only; prior run read OFF). Daily report amended."
     }
   ]
 }
