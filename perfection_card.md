@@ -1,17 +1,28 @@
-# Put watch Mon Dec 7: weekly watch list
+# Put watch Thu Dec 10: BUY AAPL put
+
+## Buy tomorrow, after 9:45 am ET (not at the open)
+
+**AAPL** closed $341.39, below its line $345.64.
+- Buy: **AAPL Mar 19 2027 $330 put**. Limit about $13.72 (bid $13.60 / ask $13.85). 1 contract = $1,372, the most it can lose.
+- Sell it on the FIRST of:
+  - AAPL closes above $358.54 (wrong: get out)
+  - AAPL closes at or below $308.29 (target: take the gain)
+  - Feb 17 2027 (time is up)
+
+- Earnings Feb 4 2027 fall inside the put's life: the put loses value after the report even if the stock does not move.
 
 ## Watch: buy only after a CLOSE below the line
 
 | Stock | Close | Line (50-day) | Drop to the line | Put if it breaks (if liquid) |
 |---|---|---|---|---|
-| AAPL | $349.46 | $344.70 | 1.4% | strike near $327, ~90 days out |
-| LIN | $522.18 | $505.80 | 3.1% | strike near $481, ~90 days out |
-| WMT | $125.78 | $120.44 | 4.2% | strike near $114, ~90 days out |
-| HON | $230.21 | $218.92 | 4.9% | strike near $208, ~90 days out |
-| SBUX | $109.24 | $102.19 | 6.5% | strike near $97, ~90 days out |
-| MAR | $425.76 | $397.73 | 6.6% | strike near $378, ~90 days out |
-| COST | $1,096.83 | $1,021.12 | 6.9% | strike near $970, ~90 days out |
-| MMM | $191.08 | $176.42 | 7.7% | strike near $168, ~90 days out |
+| SBUX | $104.20 | $102.99 | 1.2% | strike near $98, ~90 days out |
+| WMT | $124.63 | $121.54 | 2.5% | strike near $115, ~90 days out |
+| COST | $1,067.20 | $1,030.99 | 3.4% | strike near $979, ~90 days out |
+| MMM | $184.49 | $177.77 | 3.6% | strike near $169, ~90 days out |
+| MAR | $421.19 | $401.97 | 4.6% | strike near $382, ~90 days out |
+| AMGN | $471.68 | $448.81 | 4.8% | strike near $426, ~90 days out |
+| GE | $335.05 | $317.45 | 5.3% | strike near $302, ~90 days out |
+| TTWO | $225.90 | $213.14 | 5.6% | strike near $202, ~90 days out |
 
 Also priced for perfection but already held long: MRNA (the agent's sleeves). No put on these (it would only hedge the shares). A close below the line is a reason to re-check them.
 
