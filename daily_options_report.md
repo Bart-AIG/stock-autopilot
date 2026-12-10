@@ -1,10 +1,10 @@
 # Daily report: trading day 2026-12-10 (Thursday, session 8 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. The decision-window run (15:20-15:52 ET) amends it with today's sleeve orders.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. Amended by the 15:31 ET decision-window run (20:34Z) with today's sleeve order.*
 
 **Today in one line:** a broad selloff. QQQ **−2.97%** at 634.26 (prior close 653.69), still under its 200-day average (about 685.8). SOXX **−3.88%** at 130.29 (200-day about 162.0). NVDL 9.52 (**−10.1%**). TQQQ 44.70 (−9.0%), SOXL 31.81 (−11.8%). QQQ rose into the first 15 minutes (TQQQ high 49.91 at 09:55 ET), then fell most of the day.
 
-**Agent orders today:** none so far (through 20:17Z). The decision window has not run yet.
+**Agent orders today:** one. **BUY PANW $100.52** (SWING_M), filled 0.228912 sh @ 439.1206 at 20:31:49Z (order 6b1b0c34).
 
 **Your own trades today:** none. No option orders, and no option is open in the account.
 
@@ -16,7 +16,7 @@
   - **MPC** 0.141636 sh, avg 369.68, now 358.32 (**−$1.61**). RSI2 leg; exits on a close above its 5-day average.
   - **MRNA** 0.403208 sh, avg 249.97, now 236.58 (**−$5.40**). IBS leg, bought 12-09; ends by 12-16.
   - Unrealized across the four: **−$16.34**.
-- **Decision window:** not run yet at this writing. The 15:31 ET run decides on prices at that time and amends this section.
+- **Decision window (15:31 ET, prices 20:31Z):** `sleeves.py decide` kept all four (MRNA RSI2+IBS, MPC RSI2, TGT RSI2+IBS, CRWD IBS) and turned PANW's IBS leg on (IBS 0.083, price 439.29 above its 200-day 298.15). **Bought PANW $100.52**: 0.228912 sh @ 439.1206, filled. QLD stays out (QQQ under its 200-day). MU, DELL, WDC and AMD are under their 200-day averages; VLO's IBS was 0.72. SWING_M now holds five names. Order sent and filled at 15:31 ET, inside the window.
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through the 20:00Z candle (15:00-15:15 ET). Nothing is held.
