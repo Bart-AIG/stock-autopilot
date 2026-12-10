@@ -13600,6 +13600,38 @@
       "reconciliation": "Broker 20:19Z: 4 equity positions (CRWD, TGT, MRNA, MPC), no equity orders today; matches master.",
       "why_flat": "Swing sleeves: run started 15:18 ET, before the 15:20 window. BBW: 20:00Z candle already handled by the sibling. LEVX: catch-up slot, already handled.",
       "duties": "No drawdown write (sibling read it 2 min ago, nothing traded since); daily report already written; growth mark done at 20:01Z."
+    },
+    {
+      "run_utc": "2026-12-10T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-10",
+      "headline": "15:31 ET decision-window run (prompt v21): BUY PANW $100.52 (SWING_M, IBS leg on); keep MRNA/MPC/TGT/CRWD; SWING_Q flat; BBW no signal; LEVX DAY 15:30 check TQQQ not in.",
+      "reconciliation": "Broker 20:31Z pre-trade: 4 swing_m (TGT/CRWD/MPC/MRNA), 0 options, 0 orders today; cash 3228.28 / total 3526.99; sleeve money 3526.99, base 3350.64, deployable 3051.93. Sibling re-read 20:31:45Z: no orders.",
+      "tape": "QQQ 635.145 (-2.84%), SOXX 130.73, TQQQ 44.9026, SOXL 32.165, NVDL 9.5885.",
+      "decide": {
+        "QLD": "out (QQQ 635.15 < 200d 685.97)",
+        "MRNA": "keep, RSI2+IBS (rsi2 8.0, ibs 0.155)",
+        "MPC": "keep, RSI2 (rsi2 17.2, px < sma5 366.66)",
+        "TGT": "keep, RSI2+IBS (rsi2 4.4)",
+        "CRWD": "keep, IBS (ibs 0.07)",
+        "PANW": "BUY 100.52, IBS (ibs 0.083, above 200d 298.15)",
+        "MU/DELL/WDC/AMD": "out, below 200d",
+        "VLO": "out (ibs 0.717, rsi2 19.4)"
+      },
+      "orders": [
+        {
+          "symbol": "PANW",
+          "side": "buy",
+          "dollar": 100.52,
+          "order_id": "6b1b0c34-1f43-4b17-b9d7-9dd5762ed901",
+          "state": "filled",
+          "qty": 0.228912,
+          "avg": 439.1206,
+          "filled_utc": "2026-12-10T20:31:49.175Z"
+        }
+      ],
+      "why_flat": "BBW: 20:15Z candle no signal. LEVX: phase day, 15:30 check TQQQ not in (ref 49.12, 72 bars), targets 0, nothing held.",
+      "duties": "capital.py drawdown written before the order: index 0.942745, -7.76% vs HWM, action none (U -15.39, R 143.72). Trade approvals off; PANW tradable/fractional. Fill check: filled. Daily report amended."
     }
   ]
 }
