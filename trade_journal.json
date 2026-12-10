@@ -13591,6 +13591,15 @@
       "tape": "QQQ 634.26 (-2.97%), SOXX 130.29 (-3.88%), TQQQ 44.695, SOXL 31.81, NVDL 9.516.",
       "why_flat": "Swing sleeves: outside decision window (opens 15:20 ET). BBW: no signal. LEVX: phase day, TQQQ not in (last check 15:00, ref 49.12, 69 bars), targets 0, nothing held.",
       "duties": "capital.py drawdown written: index 0.942491, -7.78% vs HWM, action none (U -16.34, R 143.72). Daily report written (first run >= 15:15 ET); decision-window run to amend."
+    },
+    {
+      "run_utc": "2026-12-10T20:18Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-10",
+      "headline": "Duplicate firing of the 15:16 ET slot (prompt v21); the 20:16Z sibling run already did every duty for this slot (PR #4266). Stand-down, no orders.",
+      "reconciliation": "Broker 20:19Z: 4 equity positions (CRWD, TGT, MRNA, MPC), no equity orders today; matches master.",
+      "why_flat": "Swing sleeves: run started 15:18 ET, before the 15:20 window. BBW: 20:00Z candle already handled by the sibling. LEVX: catch-up slot, already handled.",
+      "duties": "No drawdown write (sibling read it 2 min ago, nothing traded since); daily report already written; growth mark done at 20:01Z."
     }
   ]
 }
