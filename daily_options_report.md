@@ -25,7 +25,7 @@
 ## 3. LEVX (10%, live, sleeve $334.98)
 - **Morning:** nothing was held overnight, so there was nothing to sell.
 - **DAY leg (TQQQ):** not entered at any check from 10:00 through 15:00 ET (the reference price is yesterday's close, 49.12, and TQQQ has been under it since 10:00).
-- **NIGHT decision:** due at 15:46 ET. Both indexes are under their 200-day averages, so the target is 0 for TQQQ and SOXL unless that changes.
+- **NIGHT decision (15:46 ET run, confirmed):** QQQ 634.88 vs its 200-day 685.97 and SOXX 130.50 vs 162.09, both below, so TQQQ and SOXL targets are $0. Nothing held tonight. The 15:46 ET decision-window re-run matched the 15:31 run: keep MRNA, MPC, TGT, CRWD, PANW; no orders.
 
 ## 4. Legacy book and options
 - The legacy run-off has been closed since 2026-10-14. No option is open, agentic or yours.
