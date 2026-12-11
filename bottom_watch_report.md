@@ -1,29 +1,29 @@
-Bottom watch: chance the low is in, QQQ 50%, SPY 51%
+Bottom watch: chance the low is in, QQQ 49%, SPY 49%
 
-**1:07 pm CT Fri Dec 11, intraday (provisional: the after-close run confirms it).**
+**2:07 pm CT Fri Dec 11, intraday (provisional: the after-close run confirms it).**
 
-QQQ $642.30: 50% chance the low is in. More likely not in than in.
-  Rebounding: up 5.6% from the $608.45 low close of Nov 20 (14 sessions ago), best 10.5%. 15.4% under the Oct 6 high close of $759.66, session 47 of the selloff.
-SPY $708.59: 51% chance the low is in (51% at the last push). Toss-up, leaning in.
-  Rebounding: up 2.7% from the $689.81 low close of Nov 20 (14 sessions ago), best 7.2%. 9.0% under the Oct 6 high close of $779.09, session 47 of the selloff.
-VIX 23.2, 35% under its peak close of 35.9 on Nov 20.
+QQQ $639.68: 49% chance the low is in (50% at the last push). More likely not in than in.
+  Rebounding: up 5.1% from the $608.45 low close of Nov 20 (14 sessions ago), best 10.5%. 15.8% under the Oct 6 high close of $759.66, session 47 of the selloff.
+SPY $705.99: 49% chance the low is in (51% at the last push). More likely not in than in.
+  Retesting the low: up 2.3% from the $689.81 low close of Nov 20 (14 sessions ago), best 7.2%. 9.4% under the Oct 6 high close of $779.09, session 47 of the selloff.
+VIX 24.0, 33% under its peak close of 35.9 on Nov 20.
 
 | | QQQ | SPY |
 |---|---|---|
-| Chance the low is in | **50%** | **51%** |
-| Stage | Rebounding | Rebounding |
-| Price | $642.30 | $708.59 |
+| Chance the low is in | **49%** | **49%** |
+| Stage | Rebounding | Retesting the low |
+| Price | $639.68 | $705.99 |
 | High close | $759.66 (Oct 6) | $779.09 (Oct 6) |
-| From the high | -15.4% | -9.0% |
+| From the high | -15.8% | -9.4% |
 | Lowest close | $608.45 (Nov 20) | $689.81 (Nov 20) |
-| Up from the low | 5.6% in 14 sessions | 2.7% in 14 sessions |
+| Up from the low | 5.1% in 14 sessions | 2.3% in 14 sessions |
 | Best rebound, failed rebounds | 10.5%, 0 | 7.2%, 0 |
-| Close vs the 200-day | -6.4% ($686.12) | -3.6% ($735.35) |
-| Share of the drop retraced | 22% | 21% |
-| Close that would read 50% | $642.78 | $707.53 |
+| Close vs the 200-day | -6.8% ($686.11) | -4.0% ($735.34) |
+| Share of the drop retraced | 21% | 18% |
+| Close that would read 50% | $642.78 | $707.52 |
 | Close that would read 70% | $658.27 | $717.57 |
-| RSI(14) | 44 | 39 |
-| VIX vs its peak close | -35% (23.2 vs 35.9) | -35% (23.2 vs 35.9) |
+| RSI(14) | 43 | 37 |
+| VIX vs its peak close | -33% (24.0 vs 35.9) | -33% (24.0 vs 35.9) |
 
 **Rebound checkpoints.** "Past odds" is how often the low was already in on days when the checkpoint was met.
 
@@ -31,21 +31,21 @@ VIX 23.2, 35% under its peak close of 35.9 on Nov 20.
 |---|---|---|---|
 | VIX 20% under its peak close | 72% | yes | yes |
 | VIX 40% under its peak close | 84% | no: VIX at or under 21.5 | no: VIX at or under 21.5 |
-| Close above the 20-day average | 82% | no: close above $651.46 | no: close above $725.46 |
-| Close above the 50-day average | 86% | no: close above $688.73 | no: close above $748.99 |
-| RSI(14) at 50 or more | 85% | no: RSI(14) at 50 or more (now 44) | no: RSI(14) at 50 or more (now 39) |
+| Close above the 20-day average | 82% | no: close above $651.32 | no: close above $725.33 |
+| Close above the 50-day average | 86% | no: close above $688.68 | no: close above $748.93 |
+| RSI(14) at 50 or more | 85% | no: RSI(14) at 50 or more (now 43) | no: RSI(14) at 50 or more (now 37) |
 | Half of the drop retraced | 96% | no: close at or above $684.06 | no: close at or above $734.45 |
-| Close above the 200-day average | 87% | no: close above $686.12 | no: close above $735.35 |
+| Close above the 200-day average | 87% | no: close above $686.11 | no: close above $735.34 |
 | 10 sessions without a new closing low | 74% | yes | yes |
 
 **Chance by day (closing readings, today's is live until the close):**
-- QQQ: Dec 2 78%, Dec 3 82%, Dec 4 63%, Dec 7 51%, Dec 8 53%, Dec 9 61%, Dec 10 43%, Dec 11 50%
-- SPY: Dec 2 90%, Dec 3 90%, Dec 4 83%, Dec 7 75%, Dec 8 79%, Dec 9 80%, Dec 10 46%, Dec 11 51%
+- QQQ: Dec 2 78%, Dec 3 82%, Dec 4 63%, Dec 7 51%, Dec 8 53%, Dec 9 61%, Dec 10 43%, Dec 11 49%
+- SPY: Dec 2 90%, Dec 3 90%, Dec 4 83%, Dec 7 75%, Dec 8 79%, Dec 9 80%, Dec 10 46%, Dec 11 49%
 
 **Your buy-back levels** (advisory; you place the orders):
-- Buy step 1 (QQQ $590 or SPY $675): not reached (QQQ is 8.9% above its level, SPY is 5.0% above its level).
-- Buy step 2 (QQQ $575 or SPY $665): not reached (QQQ is 11.7% above its level, SPY is 6.6% above its level).
-- Buy step 3 (QQQ $556 or SPY $630): not reached (QQQ is 15.5% above its level, SPY is 12.5% above its level).
+- Buy step 1 (QQQ $590 or SPY $675): not reached (QQQ is 8.4% above its level, SPY is 4.6% above its level).
+- Buy step 2 (QQQ $575 or SPY $665): not reached (QQQ is 11.2% above its level, SPY is 6.2% above its level).
+- Buy step 3 (QQQ $556 or SPY $630): not reached (QQQ is 15.1% above its level, SPY is 12.1% above its level).
 - Turn trigger (QQQ closes above $648 or SPY closes above $716, with VIX closing under 26): conditions met at the Nov 27 close.
 - Trend repaired (QQQ closes above its 200-day ($686) or SPY closes above its 200-day ($735), with VIX closing under 22): conditions met at the Dec 1 close.
 
