@@ -27,7 +27,7 @@
 ## 3. LEVX (10%, live, sleeve $334.69)
 - **Morning:** nothing was held overnight, so there was nothing to sell.
 - **DAY leg (TQQQ):** on at the 11:00 check (bar close 45.87 above the line; the reference is the larger of today's open, 44.51, and yesterday's close, 44.38). Bought $335.30 at 16:01Z. Held through the 11:30-14:30 checks. Off at the 15:00 check (close 46.07 below the hold line), sold at 20:02Z. **+$0.42.** The 15:16 ET catch-up run (this one) re-ran `levx.py decide`: TQQQ out, target $0; SOXL target $0.
-- **NIGHT decision (15:46 ET run):** pending. QQQ (639.34) and SOXX (132.91) are both still under their 200-day averages at 20:16Z, so the night targets will be $0 unless that changes.
+- **NIGHT decision (15:46 ET run, 20:46Z):** no position tonight. QQQ 640.82 against its 200-day 686.11, SOXX 133.60 against 162.16: both under, so TQQQ and SOXL targets are $0 (sleeve $334.79). Nothing held, nothing placed.
 
 ## 4. Legacy book and options
 - The legacy run-off has been closed since 2026-10-14. No option is open, agentic or yours.
@@ -42,6 +42,7 @@
 - **Realized P/L on the agentic account:** +$144.14 all-time on equities.
 
 ## 7. Friday review: week of 2026-12-07 (PROVISIONAL, broker figures at 20:16Z)
+- *Amended 20:48Z: the 15:46 ET re-decide (prices at 20:46Z) printed the same six holds (MRNA, PANW, VLO, MPC, TGT, CRWD at $100.44 each; SWING_Q flat) and placed nothing. LEVX NIGHT $0 on both funds. Drawdown −7.83%. The week's closed-trade figures stand; the first post-bell run confirms them from the broker.*
 - *Amended 20:33Z: the 15:31 ET window ran on time and bought VLO $100.42 exactly as `decide()` printed. No position closed, so the closed-trade figures below are unchanged. Drawdown at 20:32Z −7.85%.*
 - **Agent trades closed this week (broker):** 5, net **−$2.89**. SWING_M: VLO −$0.69 (12-08), VLO +$0.73 and PANW +$0.07 (12-09, bought at 15:31 and sold at 15:46 when the re-decide turned their legs off). LEVX DAY: TQQQ −$3.42 (12-09), +$0.42 (12-11).
 - **Your option trades closed this week (broker):** QQQ +$158 (12-07), ANT −$151 (12-08), APP −$370 (12-08, 2 contracts). Net **−$363**. None open now.
