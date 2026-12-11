@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-10T20:35Z",
+  "asof_utc": "2026-12-11T20:30Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -138,12 +138,6 @@
       "sales": 4,
       "clear": "2026-12-26"
     },
-    "RBRK": {
-      "loss_usd": -738.35,
-      "last_loss_sale": "2026-11-25",
-      "sales": 1,
-      "clear": "2026-12-26"
-    },
     "KTOS": {
       "loss_usd": -5.75,
       "last_loss_sale": "2026-11-27",
@@ -158,12 +152,6 @@
     },
     "ANT": {
       "loss_usd": -530.88,
-      "last_loss_sale": "2026-12-04",
-      "sales": 2,
-      "clear": "2027-01-04"
-    },
-    "CDNS": {
-      "loss_usd": -677.72,
       "last_loss_sale": "2026-12-04",
       "sales": 2,
       "clear": "2027-01-04"
@@ -227,6 +215,24 @@
       "last_loss_sale": "2026-12-10",
       "sales": 2,
       "clear": "2027-01-10"
+    },
+    "ANET": {
+      "loss_usd": -284.7,
+      "last_loss_sale": "2026-12-11",
+      "sales": 1,
+      "clear": "2027-01-11"
+    },
+    "CDNS": {
+      "loss_usd": -934.97,
+      "last_loss_sale": "2026-12-11",
+      "sales": 3,
+      "clear": "2027-01-11"
+    },
+    "RBRK": {
+      "loss_usd": -1402.85,
+      "last_loss_sale": "2026-12-11",
+      "sales": 2,
+      "clear": "2027-01-11"
     }
   },
   "buys_in_window": [
@@ -593,8 +599,8 @@
     {
       "symbol": "NVDA",
       "account": "116713985343",
-      "buy_date": "2026-12-08",
-      "shares": 84.0,
+      "buy_date": "2026-12-11",
+      "shares": 109.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -623,11 +629,11 @@
     {
       "symbol": "QQQI",
       "account": "116713985343",
-      "buy_date": "2026-12-10",
-      "shares": 698.5736,
+      "buy_date": "2026-12-11",
+      "shares": 823.677,
       "after_sale": true,
       "permanent": false,
-      "recurring": true,
+      "recurring": false,
       "managed": false
     },
     {
@@ -713,8 +719,8 @@
     {
       "symbol": "TQQQ",
       "account": "718757339",
-      "buy_date": "2026-12-09",
-      "shares": 17.9904,
+      "buy_date": "2026-12-11",
+      "shares": 25.2962,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -723,41 +729,43 @@
   ],
   "sell_traps": {
     "AMZN": "2027-01-10",
-    "ANET": "2027-01-04",
     "ANT": "2027-01-10",
-    "CDNS": "2027-01-04",
     "GOOGL": "2027-01-10",
     "HTEC": "2026-12-24",
     "META": "2027-01-04",
-    "NVDA": "2027-01-08",
-    "QQQ": "2027-01-10",
-    "QQQI": "2027-01-10",
-    "RBRK": "2027-01-07"
+    "NVDA": "2027-01-11",
+    "QQQ": "2027-01-11",
+    "QQQI": "2027-01-11"
   },
   "last_events": {
     "locked": [
-      "GEV",
-      "MELI",
-      "NU"
+      "ANET"
     ],
     "cleared": [],
     "extended": [
-      "MU",
-      "MUU",
-      "NOW",
-      "SOXL",
-      "SOXX"
+      "CDNS",
+      "RBRK"
     ]
   },
   "lots_cache": {
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "data": {
+      "NVDA": {
+        "shares": 69.0,
+        "st_shares": 69.0,
+        "lt_shares": 0.0,
+        "loss_shares": 44.0,
+        "loss_usd": -263.67,
+        "gain_usd": 0.0,
+        "recent_shares": 69.0,
+        "next_lt": "2027-12-08"
+      },
       "META": {
         "shares": 20.0,
         "st_shares": 20.0,
         "lt_shares": 0.0,
         "loss_shares": 20.0,
-        "loss_usd": -5171.0,
+        "loss_usd": -4440.4,
         "gain_usd": 0.0,
         "recent_shares": 20.0,
         "next_lt": "2027-12-05"
@@ -766,73 +774,33 @@
         "shares": 17.0,
         "st_shares": 17.0,
         "lt_shares": 0.0,
-        "loss_shares": 9.0,
-        "loss_usd": -172.89,
+        "loss_shares": 17.0,
+        "loss_usd": -300.05,
         "gain_usd": 0.0,
         "recent_shares": 17.0,
-        "next_lt": "2027-12-08"
-      },
-      "NVDA": {
-        "shares": 44.0,
-        "st_shares": 44.0,
-        "lt_shares": 0.0,
-        "loss_shares": 44.0,
-        "loss_usd": -317.57,
-        "gain_usd": 0.0,
-        "recent_shares": 44.0,
         "next_lt": "2027-12-08"
       },
       "AMZN": {
         "shares": 106.9167,
         "st_shares": 106.9167,
         "lt_shares": 0.0,
-        "loss_shares": 75.0,
-        "loss_usd": -355.4,
-        "gain_usd": 717.58,
+        "loss_shares": 45.0,
+        "loss_usd": -259.9,
+        "gain_usd": 854.86,
         "recent_shares": 20.0,
         "next_lt": "2027-02-07"
-      },
-      "RBRK": {
-        "shares": 50.0,
-        "st_shares": 50.0,
-        "lt_shares": 0.0,
-        "loss_shares": 50.0,
-        "loss_usd": -1183.5,
-        "gain_usd": 0.0,
-        "recent_shares": 50.0,
-        "next_lt": "2027-12-05"
-      },
-      "CDNS": {
-        "shares": 25.0,
-        "st_shares": 25.0,
-        "lt_shares": 0.0,
-        "loss_shares": 25.0,
-        "loss_usd": -846.5,
-        "gain_usd": 0.0,
-        "recent_shares": 25.0,
-        "next_lt": "2027-12-05"
       },
       "ANT": {
         "shares": 65.0,
         "st_shares": 65.0,
         "lt_shares": 0.0,
         "loss_shares": 60.0,
-        "loss_usd": -867.2,
-        "gain_usd": 0.0,
+        "loss_usd": -615.2,
+        "gain_usd": 15.78,
         "recent_shares": 65.0,
-        "next_lt": "2027-12-05"
-      },
-      "ANET": {
-        "shares": 30.0,
-        "st_shares": 30.0,
-        "lt_shares": 0.0,
-        "loss_shares": 30.0,
-        "loss_usd": -172.65,
-        "gain_usd": 0.0,
-        "recent_shares": 30.0,
         "next_lt": "2027-12-05"
       }
     }
   },
-  "_run_note_2026-12-10": "The broker's 'month' P&L span on 2026-12-10 began 2026-11-16; loss sales from 11-10..11-15 still inside the 30-day window were carried from the 2026-12-09 lockouts and today's loss sales added. Orders were pulled incrementally (all accounts since 12-09 20:00Z, plus GEV/MELI/NU since 10-10)."
+  "_run_note_2026-12-11": "Incremental run: lockouts carried from 2026-12-10 (still-open windows) plus the joint loss sales after that run (ANET, CDNS, RBRK, all 2026-12-11 UTC overnight fills). Orders pulled for all 7 accounts since 2026-12-10T20:00Z and merged into buys_in_window. NVDA's 2026-12-11 lot shows no cost basis yet (pending), so its lot line omits it."
 }
