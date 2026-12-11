@@ -14049,6 +14049,39 @@
       "tape": "CRWD 230.62, PANW 440.97, TGT 164.83, MRNA 235.00, MPC 341.97.",
       "why_flat": "Swing: started 15:18 ET, before the 15:20 window. BBW: decide none, candle 20:00Z (bbw_state last_candle brought up to it). LEVX: catch-up slot, nothing held, no exit due. Options/legacy: none.",
       "duties": "Daily report and provisional Friday review already written by the sibling run; not rewritten. Decision-window runs amend them."
+    },
+    {
+      "run_utc": "2026-12-11T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-11",
+      "headline": "15:31 ET decision-window run (prompt v21): SWING_M BUY VLO $100.42 (0.302324 @ 332.16, RSI2 leg on). Keep MRNA/PANW/MPC/TGT/CRWD. SWING_Q flat (QQQ under 200d). LEVX 15:30 check TQQQ out; BBW no signal.",
+      "reconciliation": "ZERO DRIFT vs broker before orders: swing_m CRWD/PANW/TGT/MRNA/MPC; 0 options; no BBW/LEVX position; no fill since 20:02Z. total $3,523.37, cash/ubp $3,128.18, user $0; sleeve money $3,523.37, base $3,347.20, deployable $2,952.01. Drawdown index 0.941772, -7.85%, action none (U -19.45, R 144.14).",
+      "decide": {
+        "QLD": "out (px 639.765 < sma200 686.11)",
+        "MRNA": "in RSI2+IBS",
+        "PANW": "in IBS",
+        "MPC": "in RSI2",
+        "TGT": "in RSI2 (IBS leg ended, rsi2 3.7)",
+        "CRWD": "in IBS",
+        "VLO": "in RSI2 (rsi2 3.0), new",
+        "MU/DELL/WDC/AMD": "out (under 200d)",
+        "target_usd_each": 100.42
+      },
+      "orders": [
+        {
+          "symbol": "VLO",
+          "side": "buy",
+          "usd": 100.42,
+          "qty": 0.302324,
+          "avg": 332.16,
+          "id": "6b1c5db7-302f-4d99-b53a-62d58a5a1180",
+          "state": "filled",
+          "filled_utc": "2026-12-11T20:31:51.494Z",
+          "sleeve": "swing_m"
+        }
+      ],
+      "checks": "trade approvals OFF; VLO tradable, fractional; broker re-read before send clean; fill confirmed.",
+      "why_flat_otherwise": "LEVX: decide day phase, 15:30 check TQQQ in=false, SOXL 0. BBW: decide none (candle 20:15Z). Options/legacy: none."
     }
   ]
 }

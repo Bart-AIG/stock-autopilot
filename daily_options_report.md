@@ -4,7 +4,7 @@
 
 **Today in one line:** a rebound. QQQ **+1.07%** at 639.34 (prior close 632.60), still under its 200-day average. SOXX **+3.24%** at 132.91. NVDL 9.74 (**+3.5%**). TQQQ 45.70 (+3.0%), SOXL 33.48 (+9.6%).
 
-**Agent orders today (so far):** two, both LEVX. **BUY TQQQ $335.30** at 11:01 ET (7.305806 sh @ 45.895, order 6b1c1e74), and **SELL 7.305806 TQQQ @ 45.953** at 15:02 ET (order 6b1c56b8). Result: **+$0.42 (+0.13%)**.
+**Agent orders today (so far):** three: **BUY VLO $100.42** (SWING_M, 15:31 ET, 0.302324 sh @ 332.16, order 6b1c5db7) and two LEVX: **BUY TQQQ $335.30** at 11:01 ET (7.305806 sh @ 45.895, order 6b1c1e74), and **SELL 7.305806 TQQQ @ 45.953** at 15:02 ET (order 6b1c56b8). Result: **+$0.42 (+0.13%)**.
 
 **Your own trades today:** none. No option is open in the account.
 
@@ -17,7 +17,8 @@
   - **MRNA** 0.403208 sh, avg 249.97, now 235.82 (**−$5.71**). IBS leg, bought 12-09; ends by 12-16.
   - **PANW** 0.228912 sh, avg 439.12, now 441.35 (**+$0.51**). IBS leg, bought 12-10; ends by 12-17.
   - Unrealized across the five: **−$19.74**.
-- **Decision window:** not yet run at the time of writing (15:20-15:52 ET). See the amendment below.
+  - **VLO** 0.302324 sh @ 332.16, bought 12-11 at 15:31 ET. RSI2 leg; exits on a close above its 5-day average (344.42).
+- **Decision window (15:31 ET run, amended 20:33Z):** `decide()` on prices at 20:31Z kept all five and turned **VLO** on (RSI(2) 3.0, above its 200-day). **BUY VLO $100.42**, filled 0.302324 sh @ 332.16 (order 6b1c5db7). TGT's IBS leg ended today but its RSI2 leg is on (RSI(2) 3.7), so it stays. MU, DELL, WDC and AMD are under their 200-day averages and stay out. SWING_Q stays flat (QQQ 639.77 against a 200-day of 686.11). The 15:46 ET run re-decides on fresher prices and corrects any difference.
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through the 20:00Z candle (15:00-15:15 ET). Nothing is held. No BBW trade this week.
@@ -40,7 +41,8 @@
 - **Drawdown:** **−7.86%** from the high-water mark set 2026-10-09. A further **$464.17** of sleeve loss reaches the −20% notice, and **$655.35** reaches the −25% halt. The check's action is none.
 - **Realized P/L on the agentic account:** +$144.14 all-time on equities.
 
-## 7. Friday review: week of 2026-12-07 (PROVISIONAL, broker figures at 20:16Z; the decision-window runs have not run yet)
+## 7. Friday review: week of 2026-12-07 (PROVISIONAL, broker figures at 20:16Z)
+- *Amended 20:33Z: the 15:31 ET window ran on time and bought VLO $100.42 exactly as `decide()` printed. No position closed, so the closed-trade figures below are unchanged. Drawdown at 20:32Z −7.85%.*
 - **Agent trades closed this week (broker):** 5, net **−$2.89**. SWING_M: VLO −$0.69 (12-08), VLO +$0.73 and PANW +$0.07 (12-09, bought at 15:31 and sold at 15:46 when the re-decide turned their legs off). LEVX DAY: TQQQ −$3.42 (12-09), +$0.42 (12-11).
 - **Your option trades closed this week (broker):** QQQ +$158 (12-07), ANT −$151 (12-08), APP −$370 (12-08, 2 contracts). Net **−$363**. None open now.
 - **Sleeves vs QQQ, week:** sleeves about **−0.5%** (index 0.946728 at the 12-04 reading to 0.941695 now). QQQ **−2.3%** (654.27 to 639.34).

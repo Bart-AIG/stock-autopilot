@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-11T20:03:00Z",
+  "updated_utc": "2026-12-11T20:33:00Z",
   "positions": [
     {
       "symbol": "TGT",
@@ -87,6 +87,23 @@
       "order_id": "6b1b0c34-1f43-4b17-b9d7-9dd5762ed901",
       "filled_utc": "2026-12-10T20:31:49.175Z",
       "cost_usd": 100.52
+    },
+    {
+      "symbol": "VLO",
+      "sleeve": "swing_m",
+      "signal_symbol": "VLO",
+      "entry_date": "2026-12-11",
+      "entry_price": 332.16,
+      "shares": 0.302324,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "RSI2"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b1c5db7-302f-4d99-b53a-62d58a5a1180",
+      "filled_utc": "2026-12-11T20:31:51.494Z",
+      "cost_usd": 100.42
     }
   ],
   "_resolved_flags": [
@@ -3541,21 +3558,21 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9415880241699938,
+      "index": 0.9417724595438569,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.87,
+      "drawdown_pct": -7.85,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-11T20:18:59Z",
-        "sleeve_pnl": 124.0,
+        "utc": "2026-12-11T20:32:00Z",
+        "sleeve_pnl": 124.69,
         "realized": 144.14,
-        "unrealized": -20.14,
-        "sleeve_money": 3522.62,
-        "total_value": 3522.62,
+        "unrealized": -19.45,
+        "sleeve_money": 3523.37,
+        "total_value": 3523.37,
         "user_value": 0.0
       },
       "marks": {
