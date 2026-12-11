@@ -13722,6 +13722,46 @@
       "tape": "QQQ 638.32 (+0.90%), SOXX 131.45 (+2.11%), TQQQ 45.48, SOXL 32.45, NVDL 9.41.",
       "why_flat": "LEVX: day phase, TQQQ not in (ref 44.51, last check 10:30), targets 0, nothing held. BBW NVDL: no signal, flat. Swing sleeves: outside 15:20-15:52 ET window.",
       "duties": "capital.py drawdown written: index 0.943173, -7.72% from HWM, action none (U -13.79, R 143.72); $469.70 to notify, $660.88 to halt. Heartbeat stamped 14:31Z. Friday review deferred to the daily-report run."
+    },
+    {
+      "run_utc": "2026-12-11T16:01Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-11",
+      "headline": "11:01 ET run (prompt v21): LEVX DAY leg ON at the 11:00 check (TQQQ 45.87 > ref 44.51); BOUGHT $335.30 TQQQ (7.305806 sh @ 45.895, order 6b1c1e74, filled 16:01:57Z). BBW NVDL 15:45Z candle no signal.",
+      "reconciliation": "ZERO DRIFT vs broker 16:01Z before the order: 5 swing_m fractional (TGT/CRWD/MPC/MRNA/PANW), 0 options, 0 orders today; cash 3127.76 / total 3529.51; sleeve money 3529.51 (user $0), base 3353.03, deployable 2951.28.",
+      "tape": "QQQ 640.17 (+1.20%), SOXX 131.95 (+2.49%), TQQQ 45.867, SOXL 32.81, NVDL 9.41.",
+      "orders": [
+        {
+          "fund": "TQQQ",
+          "sleeve": "levx",
+          "leg": "day",
+          "side": "buy",
+          "usd": 335.3,
+          "shares": 7.305806,
+          "avg": 45.895,
+          "mid_in": 45.865,
+          "slip_in_bp": 6.54,
+          "order_id": "6b1c1e74-f051-4dac-b50c-ac84c6d7319e",
+          "state": "filled"
+        }
+      ],
+      "levx_decide": {
+        "phase": "day",
+        "TQQQ": {
+          "usd": 335.3,
+          "buy_ok": true,
+          "entered_at": "11:00",
+          "ref": 44.51
+        },
+        "SOXL": {
+          "usd": 0.0
+        },
+        "mode": "live",
+        "sleeve_usd": 335.3,
+        "stale_inputs": false
+      },
+      "why_flat": "BBW NVDL: no signal, flat. Swing sleeves: outside 15:20-15:52 ET window. Approvals off, TQQQ tradable/fractional, no sibling orders.",
+      "duties": "capital.py drawdown written before the order: index 0.943427, -7.69% from HWM, action none (U -12.84, R 143.72); $470.65 to notify, $661.83 to halt. Heartbeat stamped 14:31Z. Friday review deferred to the daily-report run."
     }
   ]
 }
