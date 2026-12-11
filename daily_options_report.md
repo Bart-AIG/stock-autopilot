@@ -41,7 +41,8 @@
 - **Drawdown:** **−7.86%** from the high-water mark set 2026-10-09. A further **$464.17** of sleeve loss reaches the −20% notice, and **$655.35** reaches the −25% halt. The check's action is none.
 - **Realized P/L on the agentic account:** +$144.14 all-time on equities.
 
-## 7. Friday review: week of 2026-12-07 (PROVISIONAL, broker figures at 20:16Z)
+## 7. Friday review: week of 2026-12-07 (CONFIRMED after the bell, broker figures at 21:03Z)
+- *Confirmed 21:04Z by the first post-bell run: the broker's week trade history (get_pnl_trade_history) lists the same 8 closes as below, nothing after the 15:02 ET TQQQ sale, and realized P/L all-time is unchanged at +$144.14. Closes: QQQ 640.39 (week −2.1%, since 2026-09-30 −13.4%). Sleeves at the close: today −0.09%, week −0.53% (index 0.946728 to 0.941724), month to date +3.24%, since 2026-09-30 −5.83%. Drawdown −7.86% (action none; $464.22 of further sleeve loss to the −20% notice, $655.37 to the −25% halt). BBW's last candle (20:45Z) gave no signal. The week's execution record stands with every slot through 15:46 ET run; the post-bell slot ran at 16:01 ET.*
 - *Amended 20:48Z: the 15:46 ET re-decide (prices at 20:46Z) printed the same six holds (MRNA, PANW, VLO, MPC, TGT, CRWD at $100.44 each; SWING_Q flat) and placed nothing. LEVX NIGHT $0 on both funds. Drawdown −7.83%. The week's closed-trade figures stand; the first post-bell run confirms them from the broker.*
 - *Amended 20:33Z: the 15:31 ET window ran on time and bought VLO $100.42 exactly as `decide()` printed. No position closed, so the closed-trade figures below are unchanged. Drawdown at 20:32Z −7.85%.*
 - **Agent trades closed this week (broker):** 5, net **−$2.89**. SWING_M: VLO −$0.69 (12-08), VLO +$0.73 and PANW +$0.07 (12-09, bought at 15:31 and sold at 15:46 when the re-decide turned their legs off). LEVX DAY: TQQQ −$3.42 (12-09), +$0.42 (12-11).
