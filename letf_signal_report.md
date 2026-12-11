@@ -1,27 +1,19 @@
-# Joint leveraged-ETF signal: 2:08 pm CT Fri Dec 11
+# Joint leveraged-ETF signal: 3:21 pm CT Fri Dec 11
 
-Reading during the session (live prices stand in for today's close). Session 2026-12-11. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
+Reading after the close. Session 2026-12-11. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
 Advisory only. Ryan places every joint trade himself.
-
-## Live, if it closed now
-
-| Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
-|---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 706.04 | 735.34 | -4.0% | OFF since 2026-11-19 | 750.05 | 720.63 | 28% | 60% |
-| QQQ (TQQQ) | 639.84 | 686.11 | -6.7% | OFF since 2026-11-05 | 699.83 | 672.39 | 42% | 40% |
-| SOXX (SOXL) | 133.03 | 162.16 | -18.0% | OFF since 2026-11-02 | 165.40 | 158.91 | 89% | 19% |
 
 ## On the last completed close
 
 | Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
 |---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 703.50 | 735.26 | -4.3% | OFF since 2026-11-19 | 749.96 | 720.55 | 28% | 60% |
-| QQQ (TQQQ) | 632.60 | 685.95 | -7.8% | OFF since 2026-11-05 | 699.67 | 672.24 | 41% | 40% |
-| SOXX (SOXL) | 128.74 | 162.09 | -20.6% | OFF since 2026-11-02 | 165.33 | 158.84 | 88% | 19% |
+| SPY (UPRO) | 705.32 | 735.34 | -4.1% | OFF since 2026-11-19 | 750.04 | 720.63 | 28% | 60% |
+| QQQ (TQQQ) | 640.34 | 686.11 | -6.7% | OFF since 2026-11-05 | 699.83 | 672.39 | 42% | 40% |
+| SOXX (SOXL) | 133.75 | 162.16 | -17.5% | OFF since 2026-11-02 | 165.40 | 158.92 | 89% | 19% |
 
 ## What the rule says
 
-- **UPRO** (core): hold no UPRO; turns ON above 750.05
+- **UPRO** (core): hold no UPRO; turns ON above 750.04
 - **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 699.83
 - **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 165.40
 
