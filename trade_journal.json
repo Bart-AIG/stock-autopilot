@@ -13972,6 +13972,50 @@
       "reconciliation": "ZERO DRIFT vs broker: equities CRWD/PANW/TGT/MRNA/MPC (swing_m) + TQQQ 7.305806 (levx day); 0 options. total $3,528.34, cash $2,792.46, ubp $2,792.46, user value $0. capital.py: sleeve money $3,528.34, base $3,351.92, deployable $2,616.04. Drawdown index 0.943101, -7.72% vs HWM, action none (U -14.06, R 143.72).",
       "why_flat": "Swing: outside 15:20-15:52 ET window. BBW: decide() none (no signal, candle 19:30Z). LEVX: TQQQ held within 10% of target, buy_ok false; SOXL target 0 not held. Options: none open. Legacy: none.",
       "duties": "Heartbeat stamped earlier today. Daily report and Friday review deferred to the first run at/after 14:15 CT (15:15 ET). levx inputs not stale."
+    },
+    {
+      "run_utc": "2026-12-11T20:02Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-11",
+      "headline": "15:01 ET run (prompt v21): LEVX DAY check on the 15:00 bar: TQQQ day leg OFF (close 46.07 below the hold line). SOLD 7.305806 TQQQ @ 45.953 (+0.13%, +$0.42). BBW NVDL 19:45Z candle no signal. Growth paper marked.",
+      "reconciliation": "ZERO DRIFT vs broker before orders: swing_m CRWD/PANW/TGT/MRNA/MPC + TQQQ 7.305806 (levx day); 0 options. total $3,524.03, cash $2,792.46, ubp $2,792.46, user value $0. capital.py: sleeve money $3,524.03, base $3,347.83, deployable $2,616.26. Drawdown index 0.941944, -7.84% vs HWM, action none (U -18.39, R 143.72 read before the sale).",
+      "orders": [
+        {
+          "symbol": "TQQQ",
+          "side": "sell",
+          "qty": 7.305806,
+          "avg": 45.953,
+          "id": "6b1c56b8-6e8e-478a-8bdc-3afc0233ab0e",
+          "state": "filled",
+          "filled_utc": "2026-12-11T20:02:00.659Z",
+          "sleeve": "levx",
+          "leg": "day",
+          "why": "levx.decide day check 15:00: TQQQ in=false, target $0 (log 11:00 buy 45.87 / 15:00 sell 46.07)",
+          "slip_out_bp": 4.79,
+          "late": false
+        }
+      ],
+      "levx_decide": {
+        "phase": "day",
+        "sleeve_usd": 334.78,
+        "TQQQ": {
+          "usd": 0.0,
+          "buy_ok": false
+        },
+        "SOXL": {
+          "usd": 0.0,
+          "buy_ok": false
+        },
+        "stale_inputs": false,
+        "quotes": {
+          "QQQ": 640.62,
+          "SOXX": 133.44,
+          "TQQQ": 45.97,
+          "SOXL": 33.8669
+        }
+      },
+      "why_flat_otherwise": "Swing: outside 15:20-15:52 ET window. BBW: decide() none (no signal, candle 19:45Z). Options: none open. Legacy: none.",
+      "duties": "Growth paper daily mark written (book -8.86%, $229.83 vs $252.17 cost). Daily report and Friday review deferred to the first run at/after 14:15 CT (15:15 ET) / decision window."
     }
   ]
 }
