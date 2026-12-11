@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-10T21:20Z",
+ "updated_utc": "2026-12-11T15:08Z",
  "state": {
   "set": "2026-11-21",
   "stage": 0,
@@ -8,12 +8,12 @@
    "wait:1": "2026-12-02",
    "trim:MPWR:2026-11-23": "2026-12-02"
   },
-  "session": "2026-12-10",
-  "final": true
+  "session": "2026-12-11",
+  "final": false
  },
  "status": {
-  "session": "2026-12-10",
-  "final": true,
+  "session": "2026-12-11",
+  "final": false,
   "stage": 0,
   "limit": 0,
   "max_limit": 60000,
@@ -21,29 +21,29 @@
   "cooling": false,
   "market": {
    "QQQ": {
-    "date": "2026-12-10",
-    "close": 632.38,
-    "sma50": 690.72,
-    "sma200": 685.95,
-    "sma200_20ago": 681.71,
+    "date": "2026-12-11",
+    "close": 634.5,
+    "sma50": 688.58,
+    "sma200": 686.08,
+    "sma200_20ago": 681.99,
     "high252": 759.66,
     "low": 608.45,
     "low_date": "2026-11-20",
-    "since_low": 13
+    "since_low": 14
    },
    "SPY": {
-    "date": "2026-12-10",
-    "close": 703.58,
-    "sma50": 750.09,
-    "sma200": 735.26,
-    "sma200_20ago": 731.31,
+    "date": "2026-12-11",
+    "close": 703.15,
+    "sma50": 748.88,
+    "sma200": 735.33,
+    "sma200_20ago": 731.62,
     "high252": 779.09,
     "low": 689.81,
     "low_date": "2026-11-20",
-    "since_low": 13
+    "since_low": 14
    }
   },
-  "vix": 26.34,
+  "vix": 25.6,
   "vix_spike_high": 40.03,
   "stages": [
    {
@@ -63,12 +63,12 @@
     "confirm_text": "QQQ closes above $648 or SPY above $716, with the VIX closing under 26",
     "confirm_parts": [
      {
-      "text": "QQQ $632.38 vs $648 or SPY $703.58 vs $716",
+      "text": "QQQ $634.50 vs $648 or SPY $703.15 vs $716",
       "ok": false
      },
      {
-      "text": "VIX close 26.34 under 26",
-      "ok": false
+      "text": "VIX close 25.60 under 26",
+      "ok": true
      }
     ],
     "confirm_ok": false,
@@ -90,11 +90,11 @@
     "confirm_text": "QQQ or SPY closes above its 200-day average, with the VIX closing under 22",
     "confirm_parts": [
      {
-      "text": "QQQ $632.38 vs its 200-day $685.95 or SPY $703.58 vs its 200-day $735.26",
+      "text": "QQQ $634.50 vs its 200-day $686.08 or SPY $703.15 vs its 200-day $735.33",
       "ok": false
      },
      {
-      "text": "VIX close 26.34 under 22",
+      "text": "VIX close 25.60 under 22",
       "ok": false
      }
     ],
@@ -119,19 +119,19 @@
     "confirm_text": "QQQ and SPY both close above their 50-day averages, the VIX closes under 20, and QQQ has gone 10 sessions without a new closing low",
     "confirm_parts": [
      {
-      "text": "QQQ $632.38 vs its 50-day $690.72",
+      "text": "QQQ $634.50 vs its 50-day $688.58",
       "ok": false
      },
      {
-      "text": "SPY $703.58 vs its 50-day $750.09",
+      "text": "SPY $703.15 vs its 50-day $748.88",
       "ok": false
      },
      {
-      "text": "VIX close 26.34 under 20",
+      "text": "VIX close 25.60 under 20",
       "ok": false
      },
      {
-      "text": "QQQ 13 sessions without a new closing low (needs 10)",
+      "text": "QQQ 14 sessions without a new closing low (needs 10)",
       "ok": true
      }
     ],
@@ -159,19 +159,19 @@
     "confirm_text": "QQQ and SPY both close within 3% of their 1-year closing highs (about QQQ $737 / SPY $756), the VIX closes under 18, and QQQ's 200-day average is rising",
     "confirm_parts": [
      {
-      "text": "QQQ $632.38 vs $736.87 (3% under its high $759.66)",
+      "text": "QQQ $634.50 vs $736.87 (3% under its high $759.66)",
       "ok": false
      },
      {
-      "text": "SPY $703.58 vs $755.72 (3% under its high $779.09)",
+      "text": "SPY $703.15 vs $755.72 (3% under its high $779.09)",
       "ok": false
      },
      {
-      "text": "VIX close 26.34 under 18",
+      "text": "VIX close 25.60 under 18",
       "ok": false
      },
      {
-      "text": "QQQ 200-day rising ($681.71 20 sessions ago, $685.95 now)",
+      "text": "QQQ 200-day rising ($681.99 20 sessions ago, $686.08 now)",
       "ok": true
      }
     ],
