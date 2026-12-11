@@ -1,4 +1,4 @@
-# Strategy report - INTRADAY  (2026-12-11 17:06 UTC)
+# Strategy report - INTRADAY  (2026-12-11 18:07 UTC)
 
 ## >>> ACTION <<<
 
@@ -10,82 +10,82 @@ Top 10% of the universe by quality grade (>= 9/12 traits, beating SPY over 3 mon
 
 | Ticker | Grade | Q | Rank | Trigger | Theme | Spec | Held | Earnings | Price | RSI2 | Entry | Stop | Target | Stop% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| LLY | A+ | 12/12 | #5 | 21 EMA pullback | Other |  |  |  | 1384.04 | 39.6 | 1384.04 | 1328.67 | 1443.5 | -4.0% |
-| MA | A+ | 12/12 | #8 | 21 EMA pullback | Other |  |  |  | 665.42 | 30.0 | 665.42 | 643.79 | 677.43 | -3.3% |
-| CME | A+ | 12/12 | #10 | RSI2 dip | Other |  |  |  | 315.94 | 9.9 | 315.94 | 307.04 | 323.63 | -2.8% |
-| CL | A+ | 12/12 | #12 | 21 EMA pullback | Other |  |  |  | 98.28 | 28.9 | 98.28 | 95.46 | 100.99 | -2.9% |
-| MO | A+ | 12/12 | #13 | RSI2 dip | Other |  |  |  | 76.32 | 4.4 | 76.32 | 73.69 | 79.28 | -3.5% |
-| COST | A+ | 11/12 | #20 | RSI2 dip | Other |  |  |  | 1061.44 | 3.1 | 1061.44 | 1038.64 | 1095.64 | -2.1% |
-| WMT | A+ | 11/12 | #21 | 21 EMA pullback | Other |  |  |  | 125.34 | 47.0 | 125.34 | 121.73 | 130.75 | -2.9% |
-| UPS | A+ | 11/12 | #23 | 21 EMA pullback | Other |  |  |  | 111.39 | 43.7 | 111.39 | 106.41 | 118.86 | -4.5% |
+| MAR | A+ | 12/12 | #4 | 21 EMA pullback | Other |  |  |  | 422.01 | 29.7 | 422.01 | 409.55 | 432.09 | -3.0% |
+| LLY | A+ | 12/12 | #5 | 21 EMA pullback | Other |  |  |  | 1380.64 | 33.9 | 1380.64 | 1325.69 | 1443.5 | -4.0% |
+| MA | A+ | 12/12 | #8 | 21 EMA pullback | Other |  |  |  | 664.16 | 19.8 | 664.16 | 642.59 | 677.43 | -3.2% |
+| CME | A+ | 12/12 | #10 | RSI2 dip | Other |  |  |  | 315.55 | 9.4 | 315.55 | 306.59 | 323.63 | -2.8% |
+| MO | A+ | 12/12 | #12 | RSI2 dip | Other |  |  |  | 76.46 | 4.8 | 76.46 | 73.83 | 79.28 | -3.4% |
+| COST | A+ | 11/12 | #19 | RSI2 dip | Other |  |  |  | 1062.84 | 3.4 | 1062.84 | 1040.06 | 1097.01 | -2.1% |
+| UPS | A+ | 11/12 | #22 | 21 EMA pullback | Other |  |  |  | 111.0 | 39.0 | 111.0 | 106.09 | 118.38 | -4.4% |
+| KO | A+ | 11/12 | #23 | 21 EMA pullback | Other |  |  |  | 94.65 | 11.7 | 94.65 | 92.02 | 98.59 | -2.8% |
 
 ### How to read this (concentration & sizing)
 - ✅ **Discipline:** take the highest-ranked, least-correlated names. Per-name cap 30% of account value; target 3-4 concurrent positions, minimum entry ~$600. Equity capital excludes the 20% options bucket and the 5% reserve. The agent places NO stop (HARD RULE 5): exits are the RSI2>=70 take-profit on a green position, the GRADE EXIT (rank leaves the top 25%), and Ryan's native trail once green enough.
 
-**Excluded — RSI2 dips on names that are NOT leaders** (the old screen would have bought these; the grade filters them out): CVX (C 6/12), HPQ (C 3/12), COP (C 7/12), VLO (C 3/12), PSX (C 3/12), MPC (C 3/12), TMO (B 9/12), SNOW (C 3/12), AAPL (C 7/12)
+**Excluded — RSI2 dips on names that are NOT leaders** (the old screen would have bought these; the grade filters them out): CVX (C 6/12), HPQ (C 3/12), COP (C 7/12), VLO (C 3/12), GILD (B 9/12), PSX (C 3/12), PFE (C 5/12), MPC (C 3/12), NUE (B 8/12), SNOW (C 3/12)
 
 ## Quality ranking — top 25 of 235 (A = buyable, B = holdable)
 Value = valuation grade vs the name's own 10-yr multiples; Disruption = is the business being disrupted or doing the disrupting (legends under the joint section). Display only: neither changes the grade.
 
 | # | Ticker | Grade | Q | RS vs SPY 3M | Off 52W hi | Value | Disruption | Traits firing |
 |---|---|---|---|---|---|---|---|---|
-| 1 | MRNA | A+ | 12/12 | +73.2% | -9.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 2 | REGN | A+ | 12/12 | +39.2% | -0.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 3 | MAR | A+ | 12/12 | +31.8% | -1.5% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 4 | DLTR | A+ | 12/12 | +31.8% | -3.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 5 | LLY | A+ | 12/12 | +28.4% | -4.1% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 6 | PG | A+ | 12/12 | +26.4% | -1.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 7 | MMM | A+ | 12/12 | +23.7% | -2.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 8 | MA | A+ | 12/12 | +22.6% | -1.8% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 9 | V | A+ | 12/12 | +22.0% | -1.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 10 | CME | A+ | 12/12 | +19.4% | -3.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 11 | ABBV | A+ | 12/12 | +18.9% | -2.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 12 | CL | A+ | 12/12 | +18.6% | -2.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 13 | MO | A+ | 12/12 | +14.9% | -3.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 14 | ROKU | A+ | 12/12 | +12.5% | -1.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 15 | ASND | A+ | 12/12 | +9.7% | -3.1% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 16 | DIS | A+ | 11/12 | +29.1% | -0.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 17 | PANW | A+ | 11/12 | +29.0% | -3.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
-| 18 | LMT | A+ | 11/12 | +22.8% | -9.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 19 | SPOT | A+ | 11/12 | +22.5% | -0.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 20 | COST | A+ | 11/12 | +22.3% | -4.7% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 21 | WMT | A+ | 11/12 | +21.7% | -6.6% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 22 | CSCO | A+ | 11/12 | +15.7% | -7.8% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
-| 23 | UPS | A+ | 11/12 | +15.5% | -7.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 24 | KO | B | 11/12 | +12.8% | -4.8% | FAIR -3% (HIGH) | STABLE | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 25 | MDLZ | B | 11/12 | +12.1% | -3.1% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 1 | MRNA | A+ | 12/12 | +73.8% | -8.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 2 | REGN | A+ | 12/12 | +38.6% | -1.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 3 | DLTR | A+ | 12/12 | +32.2% | -3.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 4 | MAR | A+ | 12/12 | +30.7% | -2.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 5 | LLY | A+ | 12/12 | +28.0% | -4.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 6 | PG | A+ | 12/12 | +26.2% | -1.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 7 | MMM | A+ | 12/12 | +23.5% | -2.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 8 | MA | A+ | 12/12 | +22.4% | -1.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 9 | V | A+ | 12/12 | +21.7% | -1.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 10 | CME | A+ | 12/12 | +19.2% | -3.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 11 | ABBV | A+ | 12/12 | +18.5% | -2.5% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 12 | MO | A+ | 12/12 | +14.9% | -3.6% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 13 | ROKU | A+ | 12/12 | +12.4% | -1.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 14 | ASND | A+ | 12/12 | +9.2% | -3.5% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 15 | DIS | A+ | 11/12 | +29.6% | 0.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 16 | PANW | A+ | 11/12 | +27.8% | -3.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 17 | SPOT | A+ | 11/12 | +23.8% | 0.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 18 | LMT | A+ | 11/12 | +22.7% | -9.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 19 | COST | A+ | 11/12 | +22.5% | -4.5% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 20 | WMT | A+ | 11/12 | +21.9% | -6.4% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 21 | CSCO | A+ | 11/12 | +15.2% | -8.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 22 | UPS | A+ | 11/12 | +15.1% | -7.5% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 23 | KO | A+ | 11/12 | +12.7% | -4.8% | FAIR -3% (HIGH) | STABLE | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 24 | MDLZ | B | 11/12 | +12.1% | -3.0% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 25 | ZS | B | 10/12 | +42.9% | -13.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 
 ## 12-1 momentum ranking (top decile = 22 of 220)
 Multi-week / monthly trend holds. Rebalance on a monthly cadence, not daily.
 
 | # | Ticker | mom12-1% | RSI14 | >200MA |
 |---|---|---|---|---|
-| 1 **TOP** | MRNA | 841.7 | 54.4 | T |
-| 2 **TOP** | SNDK | 260.0 | 39.3 | F |
-| 3 **TOP** | MU | 236.5 | 51.7 | F |
-| 4 **TOP** | DELL | 169.3 | 40.8 | F |
-| 5 **TOP** | LITE | 156.7 | 46.3 | F |
-| 6 **TOP** | AAOI | 135.2 | 35.1 | F |
-| 7 **TOP** | AMD | 132.8 | 43.2 | F |
-| 8 **TOP** | MPC | 101.3 | 33.6 | T |
-| 9 **TOP** | VLO | 101.1 | 37.2 | T |
-| 10 **TOP** | TXN | 94.0 | 47.8 | T |
-| 11 **TOP** | MRVL | 89.0 | 45.2 | F |
-| 12 **TOP** | VIAV | 84.3 | 50.7 | F |
+| 1 **TOP** | MRNA | 841.7 | 54.7 | T |
+| 2 **TOP** | SNDK | 260.0 | 39.2 | F |
+| 3 **TOP** | MU | 236.5 | 52.2 | F |
+| 4 **TOP** | DELL | 169.3 | 40.5 | F |
+| 5 **TOP** | LITE | 156.7 | 46.2 | F |
+| 6 **TOP** | AAOI | 135.2 | 34.7 | F |
+| 7 **TOP** | AMD | 132.8 | 43.8 | F |
+| 8 **TOP** | MPC | 101.3 | 33.8 | T |
+| 9 **TOP** | VLO | 101.1 | 37.6 | T |
+| 10 **TOP** | TXN | 94.0 | 47.9 | T |
+| 11 **TOP** | MRVL | 89.0 | 44.9 | F |
+| 12 **TOP** | VIAV | 84.3 | 51.0 | F |
 | 13 **TOP** | PSX | 83.7 | 35.6 | T |
-| 14 **TOP** | NUE | 81.5 | 45.6 | T |
-| 15 **TOP** | TGT | 77.7 | 49.1 | T |
-| 16 **TOP** | ADI | 75.3 | 43.3 | F |
-| 17 **TOP** | AMAT | 72.8 | 41.7 | F |
-| 18 **TOP** | INTC | 65.0 | 41.0 | F |
-| 19 **TOP** | CRWD | 64.6 | 49.2 | T |
-| 20 **TOP** | MRK | 61.8 | 46.0 | T |
-| 21 **TOP** | SOXL | 57.9 | 39.7 | F |
-| 22 **TOP** | MPWR | 54.9 | 52.2 | T |
-| 23  | PANW | 53.2 | 64.9 | T |
-| 24  | ON | 52.0 | 44.6 | F |
-| 25  | COP | 52.0 | 34.7 | T |
-| 26  | FCX | 51.3 | 40.0 | F |
+| 14 **TOP** | NUE | 81.5 | 44.1 | T |
+| 15 **TOP** | TGT | 77.7 | 48.0 | T |
+| 16 **TOP** | ADI | 75.3 | 43.8 | F |
+| 17 **TOP** | AMAT | 72.8 | 42.3 | F |
+| 18 **TOP** | INTC | 65.0 | 41.3 | F |
+| 19 **TOP** | CRWD | 64.6 | 48.3 | T |
+| 20 **TOP** | MRK | 61.8 | 45.1 | T |
+| 21 **TOP** | SOXL | 57.9 | 40.1 | F |
+| 22 **TOP** | MPWR | 54.9 | 52.9 | T |
+| 23  | PANW | 53.2 | 64.2 | T |
+| 24  | ON | 52.0 | 44.9 | F |
+| 25  | COP | 52.0 | 34.8 | T |
+| 26  | FCX | 51.3 | 39.9 | F |
 | 27  | NBIS | 51.3 | 38.1 | F |
 
 ## Joint long-term port — accumulate signals (oversold within an uptrend)
@@ -94,21 +94,21 @@ Watch-only — the agent can't trade the joint account, so this surfaces BUY/ADD
 **Held in the joint port — ADD / average-in candidates (oversold within their uptrend):**
 | Signal | Ticker | Theme | Price | RSI14 | RSI2 | vs 20d | vs 50d | mom12-1% | Value | Fair | Analysts | Disruption | Basis |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟡 dip | AMZN | Other | 253.71 | 47.7 | 49.6 | -1.1% | -1.1% | 6.9 | DEEP VALUE +100% (LOW) | 499.78 | +32% | DISRUPTOR (quant INNOVATING) [research: innovating] | steady: business changed (margin 32% vs 13% 10-yr median): its own history is a weak yardstick; far from its own history: the market has re-rated it, find out why; analysts agree | disruption: revenue +12%/yr over 3 yrs; gross margin up 6 pts (50%); research 2026-10-12: AWS grew 28% last quarter and Trainium is reported at a ~$20B annual pace with large Anthropic/OpenAI commitments; Amazon gains from the AI-compute shift rather than being displaced by it. |
+| 🟡 dip | AMZN | Other | 253.23 | 47.4 | 46.7 | -1.3% | -1.3% | 6.9 | DEEP VALUE +100% (LOW) | 499.78 | +32% | DISRUPTOR (quant INNOVATING) [research: innovating] | steady: business changed (margin 32% vs 13% 10-yr median): its own history is a weak yardstick; far from its own history: the market has re-rated it, find out why; analysts agree | disruption: revenue +12%/yr over 3 yrs; gross margin up 6 pts (50%); research 2026-10-12: AWS grew 28% last quarter and Trainium is reported at a ~$20B annual pace with large Anthropic/OpenAI commitments; Amazon gains from the AI-compute shift rather than being displaced by it. |
 
 **New long-term ideas you don't hold (oversold uptrends):**
 | Signal | Ticker | Theme | Price | RSI14 | RSI2 | vs 20d | vs 50d | mom12-1% | Value | Fair | Analysts | Disruption | Basis |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟢 oversold | COP | Energy | 129.27 | 34.7 | 1.6 | -5.4% | -7.1% | 52.0 | FAIR -6% (HIGH) | 126.45 | +15% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Pure upstream producer, most exposed to a post-2030 oil demand peak (IEA ~2029); demand still rising this decade, so the EV threat is not visible in its volumes yet. |
-| 🟢 oversold | PSX | Energy | 235.92 | 35.6 | 5.4 | -4.6% | -10.5% | 83.7 | EXPENSIVE -26% (LOW) | 182.77 | +22% | STABLE [research: neutral] | cyclical: PEAK-CYCLE margins (12% vs 6% normal): earnings multiples ignored; analysts disagree | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-06: Refiner + midstream; refining margins held up by tight supply (96% utilization Q2 2026) and midstream EBITDA targeted at $4.5B run rate by 2027. EV-driven gasoline decline is a long-run risk not yet visible in demand or results. |
-| 🟢 oversold | SNOW | AI-software | 265.18 | 40.8 | 8.7 | -5.6% | -12.9% | 11.0 | DEEP VALUE +32% (LOW) | 368.25 | +54% | INNOVATING (quant DISRUPTOR) [research: threatened] | preprofit: analysts agree | disruption: revenue +31%/yr over 3 yrs; analysts see revenue +38% next year; research 2026-10-21: Databricks is pulling ahead in the AI data-platform race (~$6.9B ARR +80% vs Snowflake ~$5.3B +34%, mid-2026, Tunguz), with ~25% of Databricks ARR from AI; Snowflake product revenue still +31% (Q2 FY27) and its AI layer (Cortex, Snowflake Intelligence) is small. Share loss, not yet shrinking. |
-| 🟢 oversold | CVX | Energy | 199.53 | 30.8 | 0.7 | -5.5% | -7.7% | 36.5 | RICH -13% (HIGH) | 183.53 | +11% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Same oil-demand-peak risk as the majors (IEA peak ~2029, EVs displacing ~5.4 mb/d by 2030); slower US EV adoption pushes it out. A risk, not yet showing in demand or pricing. |
-| 🟢 oversold | AAPL | Other | 340.33 | 41.9 | 9.9 | -2.9% | -1.6% | 29.2 | EXPENSIVE -29% (HIGH) | 242.68 | +4% | STABLE [research: neutral] | growth | disruption: gross margin up 5 pts (49%); research 2026-12-03: AI-device risk is talk, not yet share loss: Needham (Laura Martin) calls Meta's Muse assistant + glasses the biggest threat to the iPhone, and Eddy Cue testified AI wearables could replace phones within ~10 years; OpenAI plans a device in 2H26. No measured iPhone share loss yet and early AI gadgets (Humane Pin, Rabbit R1) flopped; Apple lags in AI models but still owns the wallet/identity layer. |
-| 🟢 oversold | HPQ | Other | 28.82 | 42.3 | 0.8 | -3.7% | -5.3% | 17.1 | FAIR +7% (HIGH) | 31.33 | +5% | AT RISK (quant STABLE) [research: threatened] | growth | disruption: research 2026-10-30: Printing (its high-margin profit pool) is in structural decline (supplies and hardware volumes falling); the AI-PC refresh helps the PC side but memory costs have roughly doubled in the bill of materials. Not yet collapsing: tank printers +42%. |
-| 🟢 oversold | VLO | Energy | 332.3 | 37.2 | 3.1 | -4.0% | -13.1% | 101.1 | EXPENSIVE -42% (LOW) | 200.46 | +28% | AT RISK (quant STABLE) [research: threatened] | cyclical: PEAK-CYCLE margins (14% vs 6% normal): earnings multiples ignored; analysts disagree | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-28: Refining margins very strong in 2026 (Q2 refining op income $4.5B vs $1.3B; $23.62/bbl), and Diamond Green Diesel renewable diesel/SAF swung to $717M profit. Long-run EV adoption erodes gasoline demand; not visible in current numbers. Oil sector is de-emphasized for new entries per Ryan's steer. |
-| 🟢 oversold | TMO | Other | 673.02 | 43.6 | 7.5 | -2.6% | -2.1% | 22.4 | RICH -16% (HIGH) | 564.5 | +10% | AT RISK | steady | disruption: revenue shrinking -0%/yr over 3 yrs |
-| 🟡 dip | KO | Other | 94.74 | 46.2 | 13.0 | -1.9% | +0.7% | 36.3 | FAIR -3% (HIGH) | 91.98 | +4% | STABLE | steady |
-| 🟡 dip | BLK | Other | 1098.77 | 38.2 | 26.1 | -4.5% | -3.8% | 12.9 | RICH -14% (LOW) | 933.28 | +23% | DISRUPTOR (quant INNOVATING) [research: innovating] | steady: its multiples disagree with each other; analysts disagree | disruption: revenue +11%/yr over 3 yrs; analysts see revenue +22% next year; research 2026-12-07: Leads the tokenization push (forecasts a $20T tokenized-asset market by 2030) and is digitizing private-markets processes; the risk is fee compression, not obsolescence, and AI is framed by management as a wealth-access theme it sells into. |
+| 🟢 oversold | COP | Energy | 129.3 | 34.8 | 1.7 | -5.4% | -7.1% | 52.0 | FAIR -6% (HIGH) | 126.45 | +15% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Pure upstream producer, most exposed to a post-2030 oil demand peak (IEA ~2029); demand still rising this decade, so the EV threat is not visible in its volumes yet. |
+| 🟢 oversold | PSX | Energy | 235.91 | 35.6 | 5.4 | -4.6% | -10.5% | 83.7 | EXPENSIVE -26% (LOW) | 182.77 | +22% | STABLE [research: neutral] | cyclical: PEAK-CYCLE margins (12% vs 6% normal): earnings multiples ignored; analysts disagree | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-06: Refiner + midstream; refining margins held up by tight supply (96% utilization Q2 2026) and midstream EBITDA targeted at $4.5B run rate by 2027. EV-driven gasoline decline is a long-run risk not yet visible in demand or results. |
+| 🟢 oversold | SNOW | AI-software | 265.68 | 40.9 | 9.3 | -5.4% | -12.8% | 11.0 | DEEP VALUE +32% (LOW) | 368.25 | +54% | INNOVATING (quant DISRUPTOR) [research: threatened] | preprofit: analysts agree | disruption: revenue +31%/yr over 3 yrs; analysts see revenue +38% next year; research 2026-10-21: Databricks is pulling ahead in the AI data-platform race (~$6.9B ARR +80% vs Snowflake ~$5.3B +34%, mid-2026, Tunguz), with ~25% of Databricks ARR from AI; Snowflake product revenue still +31% (Q2 FY27) and its AI layer (Cortex, Snowflake Intelligence) is small. Share loss, not yet shrinking. |
+| 🟢 oversold | CVX | Energy | 199.45 | 30.7 | 0.7 | -5.6% | -7.8% | 36.5 | RICH -13% (HIGH) | 183.53 | +11% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Same oil-demand-peak risk as the majors (IEA peak ~2029, EVs displacing ~5.4 mb/d by 2030); slower US EV adoption pushes it out. A risk, not yet showing in demand or pricing. |
+| 🟢 oversold | NUE | Other | 249.47 | 44.1 | 8.6 | -2.5% | -3.1% | 81.5 | EXPENSIVE -31% (MED) | 174.55 | +20% | STABLE | cyclical: analysts disagree | disruption: commodity producer: revenue and margins follow the commodity price, not competitors |
+| 🟢 oversold | HPQ | Other | 28.7 | 41.8 | 0.8 | -4.1% | -5.6% | 17.1 | FAIR +7% (HIGH) | 31.33 | +5% | AT RISK (quant STABLE) [research: threatened] | growth | disruption: research 2026-10-30: Printing (its high-margin profit pool) is in structural decline (supplies and hardware volumes falling); the AI-PC refresh helps the PC side but memory costs have roughly doubled in the bill of materials. Not yet collapsing: tank printers +42%. |
+| 🟢 oversold | VLO | Energy | 333.36 | 37.6 | 3.2 | -3.7% | -12.8% | 101.1 | EXPENSIVE -42% (LOW) | 200.46 | +28% | AT RISK (quant STABLE) [research: threatened] | cyclical: PEAK-CYCLE margins (14% vs 6% normal): earnings multiples ignored; analysts disagree | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-10-28: Refining margins very strong in 2026 (Q2 refining op income $4.5B vs $1.3B; $23.62/bbl), and Diamond Green Diesel renewable diesel/SAF swung to $717M profit. Long-run EV adoption erodes gasoline demand; not visible in current numbers. Oil sector is de-emphasized for new entries per Ryan's steer. |
+| 🟢 oversold | PFE | Other | 28.05 | 42.4 | 5.9 | -1.0% | -3.0% | 15.4 | EXPENSIVE -26% (MED) | 20.85 | +18% | AT RISK [research: neutral] | steady: its multiples disagree with each other | disruption: revenue shrinking -15%/yr over 3 yrs; gross margin up 8 pts (74%); research 2026-11-10: Revenue pressure is a patent cliff, not a technology making it obsolete: loss of exclusivity ~$1.5B headwind in 2026, ~$4.5B in 2027 (Eliquis key patent expires Nov 2026); the bet is the $10B Metsera obesity buy (Phase III, MET097 launch targeted 2028), unproven so far. |
+| 🟡 dip | KO | Other | 94.74 | 46.2 | 11.7 | -1.9% | +0.7% | 36.3 | FAIR -3% (HIGH) | 91.98 | +4% | STABLE | steady |
+| 🟡 dip | BLK | Other | 1097.6 | 37.8 | 20.8 | -4.6% | -3.9% | 12.9 | RICH -14% (LOW) | 933.28 | +23% | DISRUPTOR (quant INNOVATING) [research: innovating] | steady: its multiples disagree with each other; analysts disagree | disruption: revenue +11%/yr over 3 yrs; analysts see revenue +22% next year; research 2026-12-07: Leads the tokenization push (forecasts a $20T tokenized-asset market by 2030) and is digitizing private-markets processes; the risk is fee compression, not obsolescence, and AI is framed by management as a wealth-access theme it sells into. |
 
 _The technical screen is the SIGNAL (oversold within an uptrend); the valuation grade says whether the price is cheap for that business, and the disruption grade says whether the business itself is under threat. Confirm each with the news/thesis (HARD RULE 7) before buying: a name can sit below its own history because its future really is worse._
 
@@ -138,20 +138,20 @@ Underlyings only, drawn from the quality grade: CALLS on top-graded leaders, PUT
 **Calls (bullish — strong uptrend > 200MA):**
 | Ticker | mom12-1% | RSI14 | Spec |
 |---|---|---|---|
-| MRNA | 756.7 | 54.4 |  |
-| REGN | 32.1 | 69.1 |  |
-| MAR | 49.6 | 57.0 |  |
-| DLTR | 15.0 | 56.7 |  |
-| LLY | 44.6 | 50.5 |  |
+| MRNA | 756.7 | 54.7 |  |
+| REGN | 32.1 | 68.6 |  |
+| DLTR | 15.0 | 57.3 |  |
+| MAR | 49.6 | 54.3 |  |
+| LLY | 44.6 | 49.9 |  |
 
 **Puts (bearish — downtrend < 200MA):**
 | Ticker | mom12-1% | RSI14 | Spec |
 |---|---|---|---|
-| IREN | -52.6 | 35.1 | SPEC |
-| ASTS | -53.7 | 34.8 | SPEC |
-| UUUU | -53.4 | 35.0 | SPEC |
-| NNE | -68.2 | 28.8 | SPEC |
-| APLD | -42.2 | 35.3 | SPEC |
+| IREN | -52.6 | 34.8 | SPEC |
+| ASTS | -53.7 | 34.7 | SPEC |
+| UUUU | -53.4 | 35.7 | SPEC |
+| APLD | -42.2 | 34.9 | SPEC |
+| NNE | -68.2 | 29.4 | SPEC |
 
 ---
 _Read-only. No positions checked, no trades placed. Bring this into a session to act with live quotes and per-order approval._
