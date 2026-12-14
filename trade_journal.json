@@ -14196,6 +14196,29 @@
       "tape": "QQQ 646.89, SOXX 135.43, TQQQ 47.31, SOXL 35.35, NVDL 9.766.",
       "why_flat": "LEVX: day phase, TQQQ in since 10:00 (ref 46.16), target $344.24 vs held $343.55, inside band; SOXL $0. BBW: no signal. Swing: outside the 15:20 window. Options/legacy: none.",
       "duties": "Monday weekly check, BBW search and growth check already done by the 15:31Z run."
+    },
+    {
+      "run_utc": "2026-12-14T16:01Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-14",
+      "headline": "11:01 ET LEVX DAY 11:00 check (prompt v21): TQQQ DAY exit, SOLD 7.261703 @ 46.865 (entry 47.42, -1.17%, -$4.03). BBW NVDL 15:45Z candle no signal.",
+      "reconciliation": "ZERO DRIFT vs broker before the order: swing_m CRWD/PANW/TGT/VLO/MRNA/MPC; LEVX TQQQ 7.261703 (day); 0 options. total $3,618.86, cash/ubp $2,783.41 (pending deposit 100), user $0; sleeve money $3,618.86, base $3,437.92, deployable $2,602.47. Drawdown index 0.940632, -7.96%, action none (U -23.89, R 144.14); usd_to_notify 473.25, usd_to_halt 669.85.",
+      "tape": "QQQ 645.02, SOXX 134.64, TQQQ 46.905, SOXL 34.767, NVDL 9.72.",
+      "orders": [
+        {
+          "symbol": "TQQQ",
+          "side": "sell",
+          "qty": 7.261703,
+          "id": "6b2012ee-cf92-41c9-bf91-5415c614c66b",
+          "state": "filled",
+          "avg": 46.865,
+          "filled_utc": "2026-12-14T16:01:50Z",
+          "mid_before": 46.885,
+          "why": "levx decide: 11:00 bar close 47.00 below the DAY hold line (ref 46.16 since 10:00), target $0"
+        }
+      ],
+      "why_flat": "LEVX: TQQQ DAY leg off at 11:00, SOXL $0 (no NIGHT target in day phase). BBW: no signal. Swing: outside the 15:20 window. Options/legacy: none.",
+      "duties": "levx_state trade_log + position removed, holdings.json TQQQ row removed, bbw last_candle 15:45Z, drawdown reading written. Weekly check/BBW search/growth done by 15:31Z run. No notification."
     }
   ]
 }
