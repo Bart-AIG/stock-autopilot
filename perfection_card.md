@@ -1,28 +1,21 @@
-# Put watch Thu Dec 10: BUY AAPL put
+# Put watch Mon Dec 14: weekly watch list
 
-## Buy tomorrow, after 9:45 am ET (not at the open)
+## Earlier buy signals you have not taken
 
-**AAPL** closed $341.39, below its line $345.64.
-- Buy: **AAPL Mar 19 2027 $330 put**. Limit about $13.72 (bid $13.60 / ask $13.85). 1 contract = $1,372, the most it can lose.
-- Sell it on the FIRST of:
-  - AAPL closes above $358.54 (wrong: get out)
-  - AAPL closes at or below $308.29 (target: take the gain)
-  - Feb 17 2027 (time is up)
+- AAPL (signal Dec 10 2026): Mar 19 2027 $330 put; still valid while AAPL stays under $358.54. Drops off after 3 sessions.
 
-- Earnings Feb 4 2027 fall inside the put's life: the put loses value after the report even if the stock does not move.
+## Your puts
+
+- QQQ Dec 18 2026 $636 put x1: not on the watch list, no sell rules from here.
 
 ## Watch: buy only after a CLOSE below the line
 
 | Stock | Close | Line (50-day) | Drop to the line | Put if it breaks (if liquid) |
 |---|---|---|---|---|
-| SBUX | $104.20 | $102.99 | 1.2% | strike near $98, ~90 days out |
-| WMT | $124.63 | $121.54 | 2.5% | strike near $115, ~90 days out |
-| COST | $1,067.20 | $1,030.99 | 3.4% | strike near $979, ~90 days out |
-| MMM | $184.49 | $177.77 | 3.6% | strike near $169, ~90 days out |
-| MAR | $421.19 | $401.97 | 4.6% | strike near $382, ~90 days out |
-| AMGN | $471.68 | $448.81 | 4.8% | strike near $426, ~90 days out |
-| GE | $335.05 | $317.45 | 5.3% | strike near $302, ~90 days out |
-| TTWO | $225.90 | $213.14 | 5.6% | strike near $202, ~90 days out |
+| WMT | $122.61 | $122.35 | 0.2% | strike near $116, ~90 days out |
+| MAR | $409.25 | $404.55 | 1.1% | strike near $384, ~90 days out |
+| MMM | $181.51 | $178.65 | 1.6% | strike near $170, ~90 days out |
+| AMGN | $474.91 | $451.12 | 5.0% | strike near $429, ~90 days out |
 
 Also priced for perfection but already held long: MRNA (the agent's sleeves). No put on these (it would only hedge the shares). A close below the line is a reason to re-check them.
 
