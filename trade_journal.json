@@ -14438,6 +14438,28 @@
       "reconciliation": "Equities ZERO DRIFT: swing_m CRWD/PANW/TGT/VLO/MRNA/MPC; no LEVX/BBW position; no new orders since the 16:01Z TQQQ sell. Options: Ryan's QQQ 12/18 put x1 only (options_value $914). total $3,557.29, ubp $2,153.71; sleeve money $2,643.29, base $2,511.13, deployable $2,021.55. U -25.42, R 140.11; drawdown -8.10% (action none).",
       "why_flat": "LEVX: catch-up slot, nothing held, last check in=false. BBW: 20:00Z candle already processed by sibling; 20:15Z candle not closed. Swing: run started before the 15:20 window; the 15:31 run decides. Options: Ryan's put only.",
       "duties": "drawdown reading written; daily report already written by sibling. No notification."
+    },
+    {
+      "run_utc": "2026-12-14T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-14",
+      "headline": "15:31 ET decision window (prompt v21): SELL CRWD 0.214175 @ 228.57 (-$3.40), the IBS leg ended. Other SWING_M names kept; no buys. LEVX flat, BBW no signal.",
+      "reconciliation": "Equities ZERO DRIFT before orders (CRWD/PANW/TGT/VLO/MRNA/MPC). Options: Ryan's QQQ 12/18 636P x1 only ($923). total $3,566.29, ubp $2,153.71; sleeve money $2,643.29, base $2,511.13, deployable $2,021.55. U -25.41, R 140.11; drawdown -8.10% (action none). Approvals off.",
+      "tape": "QQQ 635.94, SOXX 131.51, TQQQ 44.94, SOXL 32.36, NVDL 9.345.",
+      "decide": "swing_q QLD false (QQQ < 200d 686.25). swing_m: MRNA true RSI2+IBS; PANW true IBS; VLO true RSI2; MPC true RSI2+IBS; TGT true RSI2+IBS; CRWD false (was in, RSI2 10.1, IBS leg 5 sessions); MU/DELL/WDC/AMD false (< 200d). Targets $75.33.",
+      "orders": [
+        {
+          "symbol": "CRWD",
+          "side": "sell",
+          "qty": 0.214175,
+          "order_id": "6b205235-49c6-47bf-919f-f28fd0157923",
+          "state": "filled",
+          "avg": 228.57,
+          "pnl_usd": -3.4
+        }
+      ],
+      "why_flat": "LEVX: day phase 15:30 check in=false (ref 46.16), targets $0, nothing held. BBW NVDL 20:15Z candle no signal. Options: Ryan's put only. Legacy: none.",
+      "duties": "bbw last_candle 20:15Z; drawdown written; daily report amended; holdings CRWD moved to _closed_positions. No notification."
     }
   ]
 }

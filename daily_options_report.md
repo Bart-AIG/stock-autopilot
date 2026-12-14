@@ -1,10 +1,10 @@
 # Daily report: trading day 2026-12-14 (Monday, session 10 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. The 15:31 / 15:46 ET decision-window runs amend it with today's sleeve orders, if there are any. Every figure below is as of 20:16Z.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), broker figures at about 20:16Z. **Amended by the 15:31 ET decision-window run (20:31Z)** with the sleeve order below; the 15:46 ET run re-checks. Other figures are as of 20:16Z.*
 
 **Today in one line:** a down day. QQQ **−0.71%** at 636.05 (prior close 640.57), still under its 200-day average (about 686.3). SOXX **−1.60%** at 131.61. NVDL 9.385 (**−3.1%**). TQQQ 44.96 (−2.1%), SOXL 32.43 (−3.9%).
 
-**Agent orders today (so far):** two, both LEVX: **BUY TQQQ $344.35** at 10:01 ET (7.261703 sh @ 47.42, order 6b2004dc) and **SELL 7.261703 TQQQ @ 46.865** at 11:01 ET (order 6b2012ee). Result: **−$4.03 (−1.17%)**.
+**Agent orders today (so far):** three. Swing decision window: **SELL 0.214175 CRWD @ 228.57** at 15:31 ET (order 6b205235), **−$3.40**. LEVX: **BUY TQQQ $344.35** at 10:01 ET (7.261703 sh @ 47.42, order 6b2004dc) and **SELL 7.261703 TQQQ @ 46.865** at 11:01 ET (order 6b2012ee). Result: **−$4.03 (−1.17%)**.
 
 **Your own trades today:** you bought **1 QQQ 2026-12-18 636 put** in the app at 12:19 ET for **$970**. At 20:16Z it is worth **$912 (−$58, −6.0%)**. It is yours: the agent records it and never closes it. It is subtracted from sleeve money (section 6).
 
@@ -18,7 +18,11 @@
   - **PANW** 0.228912 sh, avg 439.12, now 430.66 (**−$1.94**). IBS leg, bought 12-10; ends by 12-17.
   - **VLO** 0.302324 sh, avg 332.16, now 330.12 (**−$0.62**). RSI2 leg, bought 12-11.
   - Unrealized across the six: **−$25.71**.
-- **Decision window:** the 15:31 ET run runs `sleeves.py decide` on live prices and places any sell or buy; the 15:46 ET run re-checks. This section is amended with what they do.
+- **Decision window, 15:31 ET run (prices 20:31Z):** `sleeves.py decide` (sleeve money $2,643.29):
+  - **CRWD: SOLD** 0.214175 sh @ 228.57 (order 6b205235, filled 20:31:49Z), proceeds $48.95, **−$3.40**. Its IBS leg ended at its 5th session and RSI(2) was 10.1, just above the 10 entry line, so no leg was on.
+  - **Kept** (a leg on, each target $75.33): MRNA (RSI2 3.9 + IBS), MPC (RSI2 5.1 + IBS), TGT (RSI2 2.0 + IBS), VLO (RSI2 2.4), PANW (IBS 0.209 carried, day 3).
+  - **No buys:** MU, DELL, WDC and AMD are under their 200-day averages; QQQ (QLD) too, so SWING_Q stays flat.
+  - The 15:46 ET run re-runs the decision on fresher prices.
 
 ## 2. BBW (NVDL, 20%)
 - No signal on any candle through the 20:00Z candle (15:00-15:15 ET). Nothing is held.
