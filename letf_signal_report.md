@@ -1,28 +1,20 @@
-# Joint leveraged-ETF signal: 2:08 pm CT Mon Dec 14
+# Joint leveraged-ETF signal: 3:21 pm CT Mon Dec 14
 
-Reading during the session (live prices stand in for today's close). Session 2026-12-14. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
+Reading after the close. Session 2026-12-14. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
 Advisory only. Ryan places every joint trade himself.
-
-## Live, if it closed now
-
-| Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
-|---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 701.46 | 735.41 | -4.6% | OFF since 2026-11-19 | 750.12 | 720.71 | 28% | 60% |
-| QQQ (TQQQ) | 636.71 | 686.26 | -7.2% | OFF since 2026-11-05 | 699.98 | 672.53 | 42% | 40% |
-| SOXX (SOXL) | 131.95 | 162.23 | -18.7% | OFF since 2026-11-02 | 165.48 | 158.99 | 89% | 19% |
 
 ## On the last completed close
 
 | Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
 |---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 705.29 | 735.34 | -4.1% | OFF since 2026-11-19 | 750.04 | 720.63 | 28% | 60% |
-| QQQ (TQQQ) | 640.57 | 686.11 | -6.6% | OFF since 2026-11-05 | 699.83 | 672.39 | 42% | 40% |
-| SOXX (SOXL) | 133.75 | 162.16 | -17.5% | OFF since 2026-11-02 | 165.40 | 158.92 | 89% | 19% |
+| SPY (UPRO) | 697.37 | 735.39 | -5.2% | OFF since 2026-11-19 | 750.10 | 720.69 | 28% | 60% |
+| QQQ (TQQQ) | 631.80 | 686.23 | -7.9% | OFF since 2026-11-05 | 699.96 | 672.51 | 42% | 40% |
+| SOXX (SOXL) | 129.36 | 162.22 | -20.3% | OFF since 2026-11-02 | 165.46 | 158.98 | 89% | 19% |
 
 ## What the rule says
 
-- **UPRO** (core): hold no UPRO; turns ON above 750.12
-- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 699.98
-- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 165.48
+- **UPRO** (core): hold no UPRO; turns ON above 750.10
+- **TQQQ** (optional, at most half the sleeve): hold no TQQQ; turns ON above 699.96
+- **SOXL** (satellite, a quarter of the sleeve or less): hold no SOXL; turns ON above 165.46
 
 The signal is the close: a live price past a line is a heads-up, decided at about 2:45 pm CT or on the close. Size = share of that fund's part of the sleeve held in the 3x fund, the rest in cash. Never fund it with margin.
