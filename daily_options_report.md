@@ -31,7 +31,7 @@
 ## 3. LEVX (10%, live, sleeve $251.09)
 - **Morning:** nothing was held overnight.
 - **DAY leg (TQQQ):** on at the 10:00 check (bar close 47.31 above the line; reference = the larger of today's open, 46.16, and Friday's close, 45.92). Bought $344.35 at 15:01Z. Off at the 11:00 check (close 47.00 below the hold line), sold at 16:01Z. **−$4.03.** No re-entry at any check through 15:00 (TQQQ fell to about 44.9). The 15:16 ET run (this one) re-ran `levx.py decide`: TQQQ and SOXL targets $0.
-- **NIGHT decision (15:46 ET run):** at 20:16Z both indexes are under their 200-day averages (QQQ 636.05 against about 686.3, SOXX 131.61 against about 162.2), so tonight's targets would be $0. The 15:46 ET run decides on its own prices.
+- **NIGHT decision (15:46 ET run, 20:47Z):** QQQ 635.70 against its 200-day 686.25 and SOXX 131.39 against 162.23, both below, so tonight's TQQQ and SOXL targets are $0. No night position; nothing to sell tomorrow morning.
 - `levx.py score` (09:31 ET): live DAY leg 5 round trips counting today; the cost check needs 20.
 
 ## 4. Legacy book and options
@@ -49,7 +49,7 @@
 - Last week (12-08..12-11): SWING_M 3 closes, 2 wins, +$0.11. SWING_Q no trade. BBW no trade. LEVX 2 DAY round trips (−$3.42, +$0.42). Realized −$2.89. Under 3 months of the current split, so no escalation test applies.
 
 ## 8. Tomorrow and what is due
-- LEVX morning: nothing to sell unless the 15:46 ET run opens a night position.
+- LEVX morning: nothing to sell (no night position was opened).
 - MRNA's IBS leg ends by 12-16, PANW's by 12-17.
 - **Early close 2026-12-24:** the swing decision window that day is 12:20-12:52 ET.
 - Turn of the month: the TOM leg turns on at the 12-31 window.
