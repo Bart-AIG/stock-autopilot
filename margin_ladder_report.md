@@ -1,17 +1,17 @@
 Margin ladder: stage 0 of 4, borrowing limit $0
 
-**2:08 pm CT Tue Dec 15 (provisional, the close decides).** Joint account, advisory: you raise the limit and place the orders.
+**3:20 pm CT Tue Dec 15.** Joint account, advisory: you raise the limit and place the orders.
 
-QQQ $633.05 (50-day $683.88, 200-day $686.36, high $759.66). SPY $693.94 (50-day $745.86, 200-day $735.43, high $779.09). VIX 24.26.
+QQQ $626.53 (50-day $683.75, 200-day $686.33, high $759.66). SPY $688.69 (50-day $745.75, 200-day $735.41, high $779.09). VIX 25.23.
 
 No margin stage can unlock before **2026-12-21** (wash-sale locks).
 
 | Stage | Limit | Status | Dip trigger | Confirmation trigger | Buys |
 |---|---|---|---|---|---|
-| 1 | $10,000 | NEXT | not met | no: QQQ $633.05 vs $648 or SPY $693.94 vs $716; yes: VIX close 24.26 under 26 | NVDA $6,000, META $6,000, QQQI $6,000, SOXX $2,000, MU $2,000, RBRK $1,200 |
-| 2 | $25,000 | later | not met | no: QQQ $633.05 vs its 200-day $686.36 or SPY $693.94 vs its 200-day $735.43; no: VIX close 24.26 under 22 | NVDA $2,500, META $2,500, QQQI $5,000, SPCX $3,000, COHR $2,000 |
-| 3 | $40,000 | later | none | no: QQQ $633.05 vs its 50-day $683.88; no: SPY $693.94 vs its 50-day $745.86; no: VIX close 24.26 under 20; yes: QQQ 16 sessions without a new closing low (needs 10) | QQQI $5,000, SPCX $2,500, SOXX $2,000, MU $2,000, BE $1,500, NBIS $1,500, RBRK $500 |
-| 4 | $60,000 | later | none | no: QQQ $633.05 vs $736.87 (3% under its high $759.66); no: SPY $693.94 vs $755.72 (3% under its high $779.09); no: VIX close 24.26 under 18; yes: QQQ 200-day rising ($682.44 20 sessions ago, $686.36 now) | NVDA $2,420, META $2,420, QQQI $3,980, SPCX $1,450, SOXX $1,960, MU $1,960, COHR $1,970, RBRK $1,420, BE $1,480, NBIS $1,480 |
+| 1 | $10,000 | NEXT | not met | no: QQQ $626.53 vs $648 or SPY $688.69 vs $716; yes: VIX close 25.23 under 26 | NVDA $6,000, META $6,000, QQQI $6,000, SOXX $2,000, MU $2,000, RBRK $1,200 |
+| 2 | $25,000 | later | not met | no: QQQ $626.53 vs its 200-day $686.33 or SPY $688.69 vs its 200-day $735.41; no: VIX close 25.23 under 22 | NVDA $2,500, META $2,500, QQQI $5,000, SPCX $3,000, COHR $2,000 |
+| 3 | $40,000 | later | none | no: QQQ $626.53 vs its 50-day $683.75; no: SPY $688.69 vs its 50-day $745.75; no: VIX close 25.23 under 20; yes: QQQ 16 sessions without a new closing low (needs 10) | QQQI $5,000, SPCX $2,500, SOXX $2,000, MU $2,000, BE $1,500, NBIS $1,500, RBRK $500 |
+| 4 | $60,000 | later | none | no: QQQ $626.53 vs $736.87 (3% under its high $759.66); no: SPY $688.69 vs $755.72 (3% under its high $779.09); no: VIX close 25.23 under 18; yes: QQQ 200-day rising ($682.44 20 sessions ago, $686.33 now) | NVDA $2,420, META $2,420, QQQI $3,980, SPCX $1,450, SOXX $1,960, MU $1,960, COHR $1,970, RBRK $1,420, BE $1,480, NBIS $1,480 |
 
 **De-lever rules** (they apply from the stage shown):
 
