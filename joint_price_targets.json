@@ -1,73 +1,99 @@
 {
   "_comment": "Joint price targets (set 2026-10-09, Ryan live turn). Three methods per joint holding: 1 fundamental (valuation.json fwd target, else history fair value at MED/HIGH), 2 Robinhood mean analyst target, 3 median of dated named-analyst targets (price_target_research.json). Final = median of three / average of two / one alone (LOW). One price_above alert per holding at the final target, managed by price_targets.plan_alerts(). ONLY alerts listed in managed_alerts may be created, moved or deleted by the routine; risk_watch.grade() skips them. reached = targets already hit (not re-armed until the target rises >3%). Advisory only: the agent never trades the joint account.",
-  "asof_utc": "2026-12-11T20:30Z",
+  "asof_utc": "2026-12-15T20:29Z",
   "rows": {
     "META": {
-      "price": 681.71,
+      "price": 663.765,
       "methods": {
-        "fundamental": 984.25,
-        "robinhood": 842.85,
+        "fundamental": 983.52,
+        "robinhood": 840.55,
         "analysts": 840.0
       },
-      "final": 842.85,
+      "final": 840.55,
       "agreement": "MED",
-      "upside_pct": 23.6,
+      "upside_pct": 26.6,
       "status": "BELOW TARGET",
       "spread_pct": 17.1,
       "alert": "set"
     },
-    "GOOGL": {
-      "price": 268.28,
+    "APLD": {
+      "price": 10.455,
       "methods": {
-        "fundamental": 364.01,
-        "robinhood": 387.55,
-        "analysts": 425.0
+        "robinhood": 52.84,
+        "analysts": 55.0
       },
-      "final": 387.55,
+      "final": 53.92,
       "agreement": "MED",
-      "upside_pct": 44.5,
+      "upside_pct": 415.7,
       "status": "BELOW TARGET",
-      "spread_pct": 15.7,
+      "spread_pct": 4.0,
       "alert": "set"
     },
     "NVDA": {
-      "price": 127.72,
+      "price": 120.0951,
       "methods": {
         "fundamental": 223.07,
-        "robinhood": 230.0,
+        "robinhood": 226.25,
         "analysts": 200.0
       },
       "final": 223.07,
       "agreement": "HIGH",
-      "upside_pct": 74.7,
+      "upside_pct": 85.7,
       "status": "BELOW TARGET",
-      "spread_pct": 13.4,
+      "spread_pct": 11.8,
       "alert": "set"
     },
     "AMZN": {
-      "price": 252.19,
+      "price": 252.91,
       "methods": {
-        "fundamental": 444.39,
-        "robinhood": 328.65,
+        "fundamental": 444.15,
+        "robinhood": 329.19,
         "analysts": 350.0
       },
       "final": 350.0,
       "agreement": "MED",
-      "upside_pct": 38.8,
+      "upside_pct": 38.4,
       "status": "BELOW TARGET",
-      "spread_pct": 33.1,
+      "spread_pct": 32.8,
       "alert": "set"
     },
-    "ANT": {
-      "price": 119.855,
+    "IREN": {
+      "price": 11.7967,
       "methods": {
-        "robinhood": 143.11
+        "robinhood": 51.05,
+        "analysts": 51.0
       },
-      "final": 143.11,
-      "agreement": "LOW",
-      "upside_pct": 19.4,
+      "final": 51.02,
+      "agreement": "MED",
+      "upside_pct": 332.5,
       "status": "BELOW TARGET",
-      "spread_pct": null,
+      "spread_pct": 0.1,
+      "alert": "set"
+    },
+    "NBIS": {
+      "price": 85.48,
+      "methods": {
+        "robinhood": 216.25,
+        "analysts": 232.5
+      },
+      "final": 224.38,
+      "agreement": "MED",
+      "upside_pct": 162.5,
+      "status": "BELOW TARGET",
+      "spread_pct": 7.2,
+      "alert": "set"
+    },
+    "SKHY": {
+      "price": 118.525,
+      "methods": {
+        "robinhood": 249.82,
+        "analysts": 325.0
+      },
+      "final": 287.41,
+      "agreement": "MED",
+      "upside_pct": 142.5,
+      "status": "BELOW TARGET",
+      "spread_pct": 26.2,
       "alert": "set"
     }
   },
@@ -83,20 +109,30 @@
       "created_utc": "2026-10-09T21:40Z",
       "updated_utc": "2026-11-24T20:31Z"
     },
-    "ANT": {
-      "alert_id": "cf178af6-a471-44b7-aa10-45aae3d386cb",
-      "level": 140.79,
-      "created_utc": "2026-12-07T20:29Z"
-    },
-    "GOOGL": {
-      "alert_id": "d967d9a2-37a4-4817-a196-90ab6791c339",
-      "level": 388.98,
-      "created_utc": "2026-12-07T20:29Z"
-    },
     "NVDA": {
       "alert_id": "39004c8a-22ef-4459-90d1-15072ed50109",
       "level": 223.07,
       "created_utc": "2026-12-07T20:29Z"
+    },
+    "APLD": {
+      "alert_id": "8c818aa4-5ffe-4b87-abed-03344bfa8bae",
+      "level": 53.92,
+      "created_utc": "2026-12-15T20:29Z"
+    },
+    "IREN": {
+      "alert_id": "aa20f316-f844-4fef-9891-1682c4fac8e1",
+      "level": 51.02,
+      "created_utc": "2026-12-15T20:29Z"
+    },
+    "NBIS": {
+      "alert_id": "b0dde103-8d1d-4666-a074-578404932200",
+      "level": 224.38,
+      "created_utc": "2026-12-15T20:29Z"
+    },
+    "SKHY": {
+      "alert_id": "d25cffb1-06c8-402a-adab-ace756640bd0",
+      "level": 287.41,
+      "created_utc": "2026-12-15T20:29Z"
     }
   },
   "reached": {
