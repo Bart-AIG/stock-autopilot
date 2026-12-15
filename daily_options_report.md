@@ -1,10 +1,10 @@
 # Daily report: trading day 2026-12-15 (Tuesday, session 11 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), using broker figures from about 20:16Z. The 15:31 ET decision-window run amends this report with any sleeve orders, and the 15:46 ET run checks again.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), using broker figures from about 20:16Z. Amended by the 15:31 ET decision-window run (20:34Z) with the sleeve decision and its order. The 15:46 ET run checks again.*
 
 **Today in one line:** QQQ was flat at **631.89**, up 0.01% from its prior close of 631.80, and is still under its 200-day average (about 686). SOXX rose **+0.84%** to 130.25. NVDL is 8.62 (**−5.1%**). TQQQ is 44.04 (−0.05%) and SOXL 31.47 (+2.5%).
 
-**Agent orders today (so far):** none.
+**Agent orders today (so far):** one. The decision window **bought CRWD for $103.65** (SWING_M): 0.442863 sh at **234.0451**, filled 20:31:51Z, order 6b21a3b7.
 
 **Your own trades today:** you sold your **QQQ 2026-12-18 636 put** in the app at **10.00**. It filled at 15:00:07Z. On the $970 basis that is **+$30.00**. The agent did not touch it. Because it is closed, sleeve money now equals total value (section 6).
 
@@ -17,7 +17,11 @@
   - **VLO** 0.302324 sh, avg 332.16, now 327.83 (**−$1.31**). RSI2 leg, bought 12-11.
   - **PANW** 0.228912 sh, avg 439.12, now 441.42 (**+$0.53**). Its IBS leg ends by 12-17.
   - Together the five are down **$28.89** unrealized.
-- **Decision window (15:20-15:52 ET):** the 15:31 ET run will run `sleeves.py decide` on fresh prices and amend this section. The state file is fresh (decision_session 2026-12-15, built 15:15Z).
+- **Decision window (15:31 ET run, prices at 20:31Z):** `sleeves.py decide` on a fresh state file (decision_session 2026-12-15). Targets $103.65 each (3% of the $3,454.94 base).
+  - **BUY CRWD $103.65.** CRWD's RSI(2) closed under 10 on 12-14 (the live reading at yesterday's window was 10.1, which is why it was sold then when its IBS leg ended). The RSI2 leg turned on at that close and is still on: 233.98 is under its 5-day average of 234.73. Filled 0.442863 sh at 234.0451.
+  - **KEEP** MRNA (RSI2 + IBS), TGT (RSI2 + IBS), MPC (RSI2 + IBS), VLO (RSI2), PANW (IBS). Not the first session of the month, so no resizing.
+  - **Off:** SWING_Q (QQQ 631.81 under its 200-day 686.35); MU, DELL, WDC and AMD (each under its 200-day).
+  - Trade approvals are off; CRWD was tradable and fractional. No sells were due.
 
 ## 2. BBW (NVDL, 20%)
 - No candle through the 20:00Z candle (15:00-15:15 ET) gave a signal, and nothing is held.
