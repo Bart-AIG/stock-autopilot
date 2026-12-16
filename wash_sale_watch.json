@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-15T20:35Z",
+  "asof_utc": "2026-12-16T20:30Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -315,9 +315,9 @@
     {
       "symbol": "CBRS",
       "account": "116713985343",
-      "buy_date": "2026-11-13",
-      "shares": 10.0,
-      "after_sale": false,
+      "buy_date": "2026-12-16",
+      "shares": 50.0,
+      "after_sale": true,
       "permanent": false,
       "recurring": false,
       "managed": false
@@ -415,8 +415,8 @@
     {
       "symbol": "CRWD",
       "account": "718757339",
-      "buy_date": "2026-12-07",
-      "shares": 0.4821,
+      "buy_date": "2026-12-15",
+      "shares": 0.925,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -465,8 +465,8 @@
     {
       "symbol": "META",
       "account": "116713985343",
-      "buy_date": "2026-12-15",
-      "shares": 149.0,
+      "buy_date": "2026-12-16",
+      "shares": 164.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -605,8 +605,8 @@
     {
       "symbol": "NVDA",
       "account": "116713985343",
-      "buy_date": "2026-12-11",
-      "shares": 109.0,
+      "buy_date": "2026-12-16",
+      "shares": 159.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -635,11 +635,11 @@
     {
       "symbol": "QQQI",
       "account": "116713985343",
-      "buy_date": "2026-12-15",
-      "shares": 823.8862,
+      "buy_date": "2026-12-16",
+      "shares": 823.9922,
       "after_sale": true,
       "permanent": false,
-      "recurring": false,
+      "recurring": true,
       "managed": false
     },
     {
@@ -734,76 +734,74 @@
     }
   ],
   "sell_traps": {
-    "AMZN": "2027-01-15",
+    "AMZN": "2027-01-16",
     "APLD": "2027-01-14",
+    "CBRS": "2027-01-16",
     "HTEC": "2026-12-24",
     "IREN": "2027-01-14",
-    "META": "2027-01-15",
+    "META": "2027-01-16",
     "NBIS": "2027-01-14",
-    "NVDA": "2027-01-11",
-    "QQQ": "2027-01-15",
-    "QQQI": "2027-01-15",
-    "SKHY": "2027-01-14"
+    "NVDA": "2027-01-16",
+    "QQQ": "2027-01-16",
+    "QQQI": "2027-01-16",
+    "SKHY": "2027-01-14",
+    "SPY": "2027-01-16"
   },
   "last_events": {
-    "locked": [
-      "GOOGL"
-    ],
+    "locked": [],
     "cleared": [],
-    "extended": [
-      "QQQI"
-    ]
+    "extended": []
   },
   "lots_cache": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "data": {
       "META": {
-        "shares": 5.0,
-        "st_shares": 5.0,
+        "shares": 20.0,
+        "st_shares": 20.0,
         "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
+        "loss_shares": 5.0,
+        "loss_usd": -359.04,
         "gain_usd": 0.0,
-        "recent_shares": 5.0,
+        "recent_shares": 20.0,
         "next_lt": "2027-12-16"
       },
       "APLD": {
         "shares": 100.0,
         "st_shares": 100.0,
         "lt_shares": 0.0,
-        "loss_shares": 100.0,
-        "loss_usd": -48.1,
-        "gain_usd": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 9.4,
         "recent_shares": 100.0,
         "next_lt": "2027-12-15"
       },
       "NVDA": {
-        "shares": 69.0,
-        "st_shares": 69.0,
+        "shares": 119.0,
+        "st_shares": 119.0,
         "lt_shares": 0.0,
         "loss_shares": 69.0,
-        "loss_usd": -801.29,
+        "loss_usd": -551.86,
         "gain_usd": 0.0,
-        "recent_shares": 69.0,
+        "recent_shares": 119.0,
         "next_lt": "2027-12-08"
       },
       "AMZN": {
-        "shares": 131.9167,
-        "st_shares": 131.9167,
+        "shares": 136.9167,
+        "st_shares": 136.9167,
         "lt_shares": 0.0,
-        "loss_shares": 45.0,
-        "loss_usd": -227.5,
-        "gain_usd": 899.44,
-        "recent_shares": 45.0,
+        "loss_shares": 90.0,
+        "loss_usd": -474.65,
+        "gain_usd": 723.3,
+        "recent_shares": 50.0,
         "next_lt": "2027-02-07"
       },
       "IREN": {
         "shares": 100.0,
         "st_shares": 100.0,
         "lt_shares": 0.0,
-        "loss_shares": 100.0,
-        "loss_usd": -33.33,
-        "gain_usd": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 25.5,
         "recent_shares": 100.0,
         "next_lt": "2027-12-15"
       },
@@ -812,7 +810,7 @@
         "st_shares": 12.0,
         "lt_shares": 0.0,
         "loss_shares": 12.0,
-        "loss_usd": -611.16,
+        "loss_usd": -514.5,
         "gain_usd": 0.0,
         "recent_shares": 12.0,
         "next_lt": "2027-12-15"
@@ -822,10 +820,20 @@
         "st_shares": 8.0,
         "lt_shares": 0.0,
         "loss_shares": 8.0,
-        "loss_usd": -101.56,
+        "loss_usd": -16.96,
         "gain_usd": 0.0,
         "recent_shares": 8.0,
         "next_lt": "2027-12-15"
+      },
+      "CBRS": {
+        "shares": 15.0,
+        "st_shares": 15.0,
+        "lt_shares": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 0.0,
+        "recent_shares": 15.0,
+        "next_lt": "2027-12-17"
       }
     }
   }
