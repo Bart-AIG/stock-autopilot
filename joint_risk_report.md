@@ -1,48 +1,42 @@
-RISK RED (16) - KRE < 65.25 fired (regional banks): RED 14 -> 16, margin still $29,853
+RISK RED (21) - $24,759 of margin now in use after today's buys; CBRS back in the book and WEAK
 
-**Joint risk watch, 2026-12-08 15:41Z (10:41 am ET).** Advisory only; nothing was placed. Any sale is for you to place in-app.
+**Joint risk watch, 2026-12-16 17:40Z (12:40 pm ET).** Advisory only. Nothing was placed; every trade is for you to place in-app.
 
-## What fired / what changed since 14:41Z
-- **KRE < 65.25 fired at 14:45Z (65.23)** and is still under it at 65.16 (-0.9% on the day). Regional banks breaking is a funding/credit-stress signal: +2, score 14 -> 16.
-- Credit is not confirming it yet: HYG 76.18 is flat on the day, LQD is up (103.44), and both credit ratios were GREEN this morning. Read it as a bank-sector move for now, not a credit crack.
-- The morning bounce faded: QQQ 646.04 (+0.3%, was 648.55), SPY 721.27 (flat), VIX 22.83 (up from 22.16).
-- Margin unchanged at $29,853 (53% of net equity $56,128; buying power $147). No new trades since the morning run.
+## What changed since the 14:40Z notice
+- **Cash is -$24,759, so about $24.8k of margin is in use.** It was -$161 at 14:40Z and +$2,853 at 16:40Z. Since 16:40Z the account added **+15 META, +5 SPY, +10 QQQ, +50 NVDA, and 15 CBRS** (rebought after the earlier sale). Account value is $53,417 against $78,172 of holdings, so leverage is about 1.46x.
+- **Your own margin ladder (set 2026-11-21) is still at stage 0, and it opens no earlier than Dec 21.** Its stage 2 limit is $25k. Today's balance is about the stage 2 amount, reached before stage 1 unlocked. It is your call; this note only measures it.
+- **Wash sales:** META, NVDA and CBRS are on the Wash-Sale Lockout list (sold at a loss in the last 30 days). Today's buys move those losses into the new shares' cost basis rather than letting you book them in 2026.
+- **CBRS is WEAK** (under its 50-day and 200-day, -65% off its 1-yr high). This is what triggered the notice.
+- Nothing new fired on the benchmarks. The score is unchanged at **21, RED**. (A TXN alert from the Quality @ 200-day watch fired at 17:04Z; it is not a risk benchmark.)
 
-## Benchmarks (live, 15:41Z)
+## Benchmarks (live, 17:40Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| QQQ < 666 / 704.88 / 733 | | 646.04 | broken (3 + 2 + 1) |
-| QQQ < 20-day / 50-day | 659.17 / 696.29 | 646.04 | broken (1 + 1) |
-| SPY < 729 / < 50-day | 729 / 752.89 | 721.27 | broken (2 + 1) |
-| HYG < 76.35 | | 76.18 | broken (2), 0.2% under |
-| **KRE < 65.25** | | 65.16 | **broken (2), new** |
-| VIX | 22 / 26 | 22.83 | 1 pt |
-| IEF > 91.10 | | 91.05 | 0.06% below |
-| TIP < 102.85 / IEF < 88.95 | | 104.40 / 91.05 | 1.5% / 2.4% away |
-| VIXY > 21.15 | | 20.33 | 3.9% below |
-| SPY < 693.26 | | 721.27 | 4.0% away |
+| SPY < 693.26 | 693.26 | 692.71 | broken by 0.08% (3) |
+| QQQ < 666 / 704.88 / 733 | | 633.04 | broken (3+2+1) |
+| QQQ < 20-day / 50-day | 647.20 / 683.75 | 633.04 | broken (1+1) |
+| SPY < 729 / < 50-day | 729 / 745.75 | 692.71 | broken (2+1) |
+| HYG < 76.35 | | 75.90 | broken (2) |
+| KRE < 65.25 | | 60.35 | broken (2) |
+| IEF > 91.10 | | 91.74 | on (1) |
+| VIXY > 21.15 (VIX shares the slot) | | 21.67 (VIX 24.11) | on (2) |
+| TIP < 102.85 / IEF < 88.95 | | 104.80 / 91.74 | 1.9% / 3.0% away |
 
-Crack watch: 0 RED (from 14:41Z: LQD/IEF and HYG/IEF GREEN, 10-yr about 5.0% CAUTION). Rally check: OK.
+**Crack watch: 0 RED, off.** Recomputed live: LQD/IEF 20-day -0.77% (CAUTION), HYG/IEF 20-day -2.39% (CAUTION, just inside the -2.5% RED line; it was -2.44% at 14:40Z). LQD is -0.6% today and IEF -0.5%, so yields are up today. The 10-year is CAUTION (about 4.9%). The news check is the 14:40Z one: no hyperscaler deal pulled, downsized or thinly covered. **Rally check: OK.**
 
 ## The ladder
-**Stage 4: clear the margin first.** Tranche 1 (QQQ < 666) is reached, but the plan buys nothing until margin is zero. Next reinvest level QQQ 633 (2.0% below). Your 661 Step 2 trigger (sell CDNS and half of ANET) is still open.
+- **Stage 4 (QQQ < 700): margin to zero.** Margin is now about $24.8k, the largest balance since the stage was reached.
+- **Tranche 2 still stands** (latched on the Dec 10 close at 632.60). The next tranche is QQQ 600.
+- **The quickest ways down from RED:** SPY back above 693.26 (-3, it is 0.55 away), HYG back above 76.35 (-2), a QQQ close above 647.20 (-1).
 
-## Holdings health (unchanged from 14:41Z)
-- **WEAK:** NVDA, NOW, CDNS, AMD, GOOGL, MELI, GEV, NU
-- **WATCH:** RBRK, SPCX, QQQ, QQQI
-- OK: AMZN, ANT, ANET, HTEC, META
+## What the model says (for you to place in-app)
+At RED the model wants margin cleared plus 15% cash: about $48k to raise. It is a measure of risk, not an order.
+1. **Clear the $24,759 of margin.** The cheapest ways in model order are below.
+2. **AMZN: $34,024, 44% of holdings, +3.7%.** The model would trim about $24.6k. You chose to keep AMZN overweight; this note does not override that. Reports around Feb 4.
+3. **NVDA: 119 shares, $14,272, -4.9%, WEAK.** The model would sell it all. The 50 shares bought today are a wash-sale trap: a loss sale before Jan 15 is washed. The thesis rating (weakened, Dec 15) is carried over, not re-checked today.
+4. **META: $13,333 (17%), +0.1%.** The model would trim about $3,950 (30%). OK on health.
+5. **APLD / IREN / NBIS / CBRS: about $5,085 together, WEAK.** APLD -4.5%, IREN -2.8%, NBIS -1.3%, CBRS +0.1%. APLD reports around Jan 6 (not confirmed).
 
-No holding reports inside 14 days.
+**Holdings health:** NVDA, APLD, IREN, NBIS and CBRS are WEAK. AMZN, SPY, QQQ, QQQI and SKHY are WATCH (under the 50-day and 200-day; SKHY -37% off its high). META and HTEC are OK. No holding reports inside 14 days.
 
-## Sell list (for you to place in-app), repriced
-Margin to clear: **$29,853**. Items 1-5 come to about $20,450. Thesis verdicts carried from the Dec 7 check; no new research this run.
-1. **CDNS: all 25 (~$7,450), -2.3%.** WEAK, on your Step 2 list. Thesis weakened.
-2. **NOW: half, 50 sh (~$4,270), -2.9%.** WEAK, core, so half. Thesis weakened.
-3. **ANET: half, 15 sh (~$2,860), -2.2%.** Step 2 list. Thesis intact.
-4. **AMD: all 5 (~$2,090), -7.3%.** WEAK. Business intact, chart broken.
-5. **Last night's NVDA 29 sh (~$3,780).** Bought on margin while the plan says de-lever. Selling only part of a loss position you just added to washes the loss.
-6. **META: trim 4-5 sh (~$2,970), +4.3%.** 15.3% of equity, over the 12% RED cap. Thesis intact. Short-term gain.
-
-## What would move the tier down
-- KRE back over 65.25 (-2), HYG over 76.35 (-2), SPY over 729 (-2), VIX under 22 (-1): 9, still RED.
-- Then QQQ over its 20-day 659.17 (-1) and a close over 666 (-3) takes it to ORANGE.
+Nothing was placed. Every trade is for you to place in-app.

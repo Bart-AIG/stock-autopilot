@@ -1,43 +1,54 @@
-# Daily report: trading day 2026-12-07 (Monday, session 5 of December)
+# Daily report: trading day 2026-12-16 (Wednesday, session 12 of December)
 
-*Written by the 15:16 ET run (20:18Z, prompt v21), broker figures at about 20:16Z. Amended by the 15:31 ET decision-window run (20:31Z) with the sleeve orders, and by the 15:46 ET run (20:46Z) with the MPC buy and the LEVX night decision.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), using broker figures from about 20:16Z. **Amended by the 15:31 ET decision-window run (20:32Z)** with the sleeve decision and orders, and **again by the 15:46 ET run (20:47Z)**, whose window re-run sold TGT and re-bought PANW, and which made the LEVX NIGHT decision.*
 
-**Today in one line:** another risk-off day. QQQ **−1.66%** at 643.52 (prior close 654.41), still under its 200-day average (about 685). SOXX **−4.10%** at 131.96. NVDL **−12.1%** at 10.18. TQQQ −5.1% at 46.87, SOXL −12.5% at 33.43.
+**Today in one line:** QQQ is up **+2.27%** at **640.75** (prior close 626.53), still under its 200-day average (about 686.5). SOXX is up **+6.85%** at 137.20, also under its 200-day (about 162.4). NVDL is 8.96 (**+6.4%**). TQQQ is 45.82 (+6.7%) and SOXL 36.35 (+20.6%).
 
-**Agent orders today:** SWING_M bought **VLO $52.35** (0.149295 sh at 350.65) and **CRWD $52.35** (0.214175 sh at 244.43) at 20:31Z, both on the IBS leg (IBS 0.19 and 0.04, above their 200-day). The 15:46 ET re-decision added **MPC $52.36** (0.141636 sh at 369.68, IBS 0.17) at 20:46Z. BBW flat, LEVX flat.
-
-**Your own trades today (agentic account):**
-- **QQQ 12-18 652P ×1 sold at 16.22** at 13:18Z (pre-market), bought Friday at 14.64: about **+$158**.
-- **ANT 12-18 122C:** you added a 2nd contract at 6.60 (14:44Z) and a **3rd at 6.00 (20:08Z)**. You now hold **3, average 7.43 ($2,230 cost)**. The mark is 6.00 (bid 5.90 / ask 6.10), so about **−$430** unrealized. Your sell order for 2 at 10.00 is still open. The agent never closes it.
-- The two ANT buys took **$1,260 of cash** out of the pool the sleeves use. Sleeve money is now **$1,836.63**, down from $2,437 this morning, so every sleeve target is about a quarter smaller.
+**Agent orders today:** two SWING_M sells at 15:31 ET: **PANW** 0.228912 sh @ 455.64 (+$3.78) and **CRWD** 0.442863 sh @ 236.2614 (+$0.98), both filled. Then at 15:46 ET the window re-run **sold TGT** 0.612243 sh @ 162.68 (−$8.96) and **re-bought PANW** $103.88 (0.228301 sh @ 455.0127), both filled. **Your own trades today:** none. You hold no positions of your own, so sleeve money equals total value.
 
 ## 1. Sleeves (SWING_Q 40% / SWING_M 30%)
-- **SWING_Q:** flat. QQQ is under its 200-day, so neither the RSI2 nor the IBS leg can turn on. The turn-of-month leg is off until 12-31.
-- **SWING_M:** holds **TGT** 0.612243 sh (avg 177.32, now 176.87) on its IBS leg (IBS 0.09 today, kept), bought Friday; it exits on IBS > 0.8 or after 5 sessions (by 12-11). **Bought VLO and CRWD** ($52.35 each, IBS leg) in the 15:31 ET window, and **MPC** ($52.36, IBS leg) at 15:46 ET once its IBS fell to 0.17. The other 6 picks were off: MU, DELL, WDC and AMD under their 200-day; MRNA and PANW above it with no leg on.
+- **SWING_Q** holds nothing. QQQ is under its 200-day average, so neither the RSI2 leg nor the IBS leg can turn on. The turn-of-month leg stays off until the 12-31 window.
+- **SWING_M** holds six names. Prices are as of 20:16Z:
+  - **TGT** 0.612243 sh, avg 177.32, now 162.72 (**−$8.94**).
+  - **MRNA** 0.403208 sh, avg 249.97, now 221.08 (**−$11.65**). Its IBS leg reaches 5 sessions today.
+  - **MPC** 0.141636 sh, avg 369.68, now 338.25 (**−$4.45**).
+  - **VLO** 0.302324 sh, avg 332.16, now 332.37 (**+$0.06**).
+  - **PANW** 0.228912 sh, avg 439.12, now 456.42 (**+$3.96**). Its IBS leg ends by 12-17.
+  - **CRWD** 0.442863 sh, avg 234.05, now 237.52 (**+$1.54**). Bought yesterday on its RSI2 leg, which exits on a close above the 5-day average.
+  - Together the six are down **$19.48** unrealized.
+- **Decision window (15:31 ET run, prices at 20:31Z, `sleeves.py decide` on sleeve money $3,645.16):**
+  - **SOLD PANW** (legs off: IBS 0.823 above 0.8; RSI2 84.1). 0.228912 sh @ **455.64**, proceeds $104.30, **+$3.78**. Order 6b22f530, filled 20:31:44Z.
+  - **SOLD CRWD** (RSI2 leg off: 236.22 above its 5-day average 232.26). 0.442863 sh @ **236.2614**, proceeds $104.63, **+$0.98**. Order 6b22f532, filled 20:31:46Z.
+  - **KEEP MRNA** (RSI2 leg, 220.93 under 5-day 228.11), **VLO** (RSI2, 332.94 under 333.75), **MPC** (RSI2 + IBS), **TGT** (RSI2 + IBS).
+  - **No buys.** MU, DELL, WDC and AMD had no leg on (DELL and WDC are under their 200-day; MU and AMD are overbought after today's rally). SWING_Q stays flat: QQQ 640.55 is under its 200-day 686.52.
+  - Both orders filled within a second; none pending at 15:57 ET. Trade approvals are off.
+- **Window re-run (15:46 ET run, prices at 20:46Z, sleeve money $3,644.76).** The window's later runs re-decide on fresher prices and correct any difference, and two names had crossed their lines in 15 minutes:
+  - **SOLD TGT** (both legs off: it closed at 162.70 against its 5-day average 162.694, six tenths of a cent above, which ends the RSI2 leg; IBS 0.833 above 0.8 ends the IBS leg). 0.612243 sh @ **162.68**, proceeds $99.60, **−$8.96**. Order 6b22f8b8, filled 20:46:48Z.
+  - **RE-BOUGHT PANW** (IBS leg still on: IBS fell back to 0.783, not above 0.8). **$103.88**, 0.228301 sh @ **455.0127**. Order 6b22f8ba, filled 20:46:50Z. The round trip cost about $0.14 against the 15:31 sale at 455.64; the exit is decided on the close, so whichever run is last in the window is the one that matches the tested rule.
+  - **KEEP MRNA, VLO, MPC** (RSI2 leg each). Still no leg on MU, DELL, WDC, AMD, CRWD. SWING_Q flat (QQQ 640.48 under 686.52).
+  - SWING_M now holds **MRNA, VLO, MPC, PANW**. Both orders filled within a second; nothing pending.
 
 ## 2. BBW (NVDL, 20%)
-- No signal on any candle through 20:30Z. Nothing held.
-- **NVDU and NVDA are still proposed and waiting for your decision** (since 2026-11-02). This morning's weekly search found nothing new.
+- No candle through the 20:30Z candle (15:30-15:45 ET) gave a signal, and nothing is held.
+- **NVDU and NVDA are still waiting for your decision.** They have been proposed since 2026-11-02.
 
-## 3. LEVX (10%, live)
-- Morning: nothing held overnight.
-- DAY leg (TQQQ): not in at any check through 15:00. TQQQ opened under Friday's close (49.39, the trigger reference) and stayed under it.
-- NIGHT decision at 15:46 ET: QQQ (643.52 vs about 685) and SOXX (131.96 vs about 161) are under their 200-day averages, so **no night position was taken** (decided 15:46 ET: QQQ 643.53 vs 685.40, SOXX 131.73 vs 161.92).
+## 3. LEVX (10%, live, sleeve $346.35)
+- **Morning:** nothing was held overnight, so there was nothing to sell.
+- **DAY leg (TQQQ):** off at every check from 10:00 to 15:00 (reference price 44.73, today's open). TQQQ rallied from about 43.2 to 45.96 in the afternoon but did not close a check above its hold line. No DAY trade today.
+- **NIGHT decision (15:47 ET):** **$0 for both funds, nothing bought.** QQQ 640.48 is under its 200-day 686.52 and SOXX 137.71 under its 162.41, so neither TQQQ nor SOXL is held tonight (sleeve $346.25).
 
 ## 4. Legacy book and options
-- Legacy run-off: closed since 2026-10-14. No agentic option is open.
+- The legacy run-off closed on 2026-10-14. No open options in the account.
 
-## 5. Growth paper book (marked 20:01Z)
-- Value **$246.07** on $252.17 cost (**−2.42%**). This morning's research kept NET, CRWD, LLY and ANET and filled the empty slot with **SNOW** ($55.71 at 295.16). The book is full.
+## 5. Growth paper book (marked 20:16Z)
+- It is worth **$241.78** against $252.17 of cost (**−4.12%**). ANET +13.3%, NET −4.0%, LLY −3.5%, SNOW −4.6%, CRWD −12.7%. Paper only: no orders.
 
-## 6. Money and drawdown (20:17Z)
-- Total **$3,666.63**. Your options **$1,830** (ANT 122C ×3). **Sleeve money $1,836.63**; base $1,744.80; reserve $91.83; deployable **$1,636.56**. ($100 deposit pending.)
-- Sleeves: **+0.02% today**, **+3.80% month to date**, **−5.32% since 2026-09-30** (QQQ 643.52, **−13.0%** from its 739.71 close that day).
-- Drawdown **−7.36%** from the high-water mark (2026-10-09). **$250.66** more sleeve loss to the −20% notice, **$349.79** to the −25% halt. (Both distances shrank because sleeve money shrank with your ANT buys.)
+## 6. Money and drawdown (20:17Z; re-read 20:48Z: total $3,644.76, index 0.939347, drawdown −8.09%, sleeves −6.07% since 2026-09-30, action none)
+- **Total $3,645.80**, of which $3,098.96 is cash. **Your own positions: $0.** **Sleeve money is $3,645.80**: base $3,463.51, reserve $182.29, deployable **$2,916.67**.
+- **Sleeves:** **+0.33% today**, **+3.00% month to date** and **−6.04% since 2026-09-30**. QQQ over the same periods: today **+2.27%**, month to date **−2.64%** (640.75 against 658.15 on 11-30), and **−13.38%** since 2026-09-30 (739.71 that day).
+- **Drawdown −8.06%** from the 2026-10-09 high. Another **$473** of sleeve loss would reach the −20% notice and **$672** the −25% halt. Action: none.
 
-## 7. Weekly check (Monday, broker figures for 11-30..12-04)
-- SWING_Q: 2 closes, **+$40.75**. SWING_M: 19 closes, 19 wins, **+$77.14**. BBW: 1 trade, **−$1.59**. LEVX: 2 DAY round trips, **+$0.12** (cost check needs 20 trades per fund; 2 so far). Week realized **+$120.67**.
-- Sleeves −5.3% since 2026-09-30 against QQQ −12.6% at the time of the check. Under 3 months live, so no escalation test applies. A scorecard only; nothing tuned.
-
-## 8. Next session (Tuesday 2026-12-08)
-- Turn-of-month leg off until 2026-12-31. TGT exits by 12-11 at the latest. Next half day: 2026-12-24.
+## 7. Tomorrow and what is due
+- LEVX morning: nothing to sell (no NIGHT position tonight).
+- **Early close 2026-12-24:** that day's swing decision window is 12:20-12:52 ET.
+- Turn of the month: the TOM leg turns on at the 12-31 window.
