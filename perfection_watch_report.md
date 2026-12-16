@@ -1,6 +1,6 @@
-# Perfection watch: 3:27 pm CT Tue Dec 15
+# Perfection watch: 12:34 am CT Wed Dec 16
 
-11 names priced for perfection or beyond, 37 stretched, out of 218 graded. Prices at the close. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
+11 names priced for perfection or beyond, 37 stretched, out of 218 graded. Prices live. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
 
 Checks: H history (25%+ above its own 10-yr valuation), I implied growth (price needs more growth than shown or expected), F forward (10%+ above next year's numbers at its own multiples), S Street (at or above the consensus target), R run-up. `.` = no, `?` = not measurable.
 
@@ -26,7 +26,7 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 | DE | PRICED FOR PERFECTION | 612.11 | 650.93 | 617.03 | 670.16 (+9%) | own-history fair value 399.85 (-35%); forward target 386.38 (-37%) |  |
 | CCJ | PRICED FOR PERFECTION | 63.81 | 72.94 | 96.04 | 68.07 (+7%) | own-history fair value 35.34 (-45%) | ERN 2027-02-12 |
 | HON | PRICED FOR PERFECTION | 217.28 | 221.06 | 227.81 | 237.32 (+9%) | forward target 117.33 (-46%) | ERN 2027-02-04 |
-| TSLA | PRICED FOR PERFECTION | 366.225 | 381.62 | 379.43 | 424.76 (+16%) | own-history fair value 225.36 (-38%) | ERN 2027-01-27 |
+| TSLA | PRICED FOR PERFECTION | 366.18 | 381.62 | 379.43 | 424.76 (+16%) | own-history fair value 225.36 (-38%) | ERN 2027-01-27 |
 
 ## Priced for perfection or beyond
 
@@ -42,7 +42,7 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 | LASR | PRICED FOR PERFECTION | `H . F . .` | 38% above its own 10-yr valuation history; 42% above next year's numbers at its own 5-yr multiples | 38.76 | BROKEN | 37.88 (-2%) | 32.28 (-17%) | 42.93 | own-history fair value 24.11 (-38%); forward target 22.4 (-42%) |  |
 | MMM | PRICED FOR PERFECTION | `H I . . .` | 39% above its own 10-yr valuation history; price needs 12%/yr FCF growth for 10 yrs vs 2% shown/expected | 178.25 | CRACKING | 179.34 (+1%) | 177.99 (-0%) | 192.73 | 200-day 164.52 (-8%); forward target 161.37 (-10%); own-history fair value 108.18 (-39%) | ERN 2027-01-19 |
 | NUE | PRICED FOR PERFECTION | `H . F . .` | 28% above its own 10-yr valuation history; 16% above next year's numbers at its own 5-yr multiples | 240.9 | CRACKING | 257.25 (+7%) | 239.66 (-1%) | 274.16 | 200-day 235.57 (-2%); forward target 203.29 (-16%); own-history fair value 174.55 (-28%) | ERN 2027-01-25 |
-| TSLA | PRICED FOR PERFECTION | `H I . . .` | 38% above its own 10-yr valuation history; price needs 48%/yr FCF growth for 10 yrs vs 25% shown/expected | 366.225 | BROKEN | 381.62 (+4%) | 345.82 (-6%) | 424.76 | own-history fair value 225.36 (-38%) | ERN 2027-01-27 |
+| TSLA | PRICED FOR PERFECTION | `H I . . .` | 38% above its own 10-yr valuation history; price needs 48%/yr FCF growth for 10 yrs vs 25% shown/expected | 366.18 | BROKEN | 381.62 (+4%) | 345.82 (-6%) | 424.76 | own-history fair value 225.36 (-38%) | ERN 2027-01-27 |
 
 ## Stretched (one valuation check only)
 
