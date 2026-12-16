@@ -10,10 +10,11 @@ premium-selling income guide. Spec and evidence: `docs/pcs-sleeve.md`. Code `pcs
 
 **What changed from v21, in full:**
 1. Line-1 stamp: v22.
-2. **THE PCS SLEEVE**, a new section: one SPY $5-wide put credit spread a month at 13% of the base (from SWING_Q,
-   40% to 27%, already set in `sleeves.py` and `pcs.py`), opened and closed only in the decision window. It is the only
+2. **THE PCS SLEEVE**, a new section: one SPY $5-wide put credit spread a month at 13% of the base (from SWING_Q
+   40% to 33% and SWING_M 30% to 24%, already set in `sleeves.py` and `pcs.py`), opened and closed only in the decision window. It is the only
    option position the routine may open. Its legs never go through `options_grade.exit_check()`.
-3. SCOPE, THE OPTIONS BOOK, CAPITAL laws 2, 3 and 4, EACH RUN steps 1-3 and 6-7 and the FRIDAY REVIEW name the
+3. THE SLEEVES: SWING_Q 33%, SWING_M 2.4% a pick (24% total).
+4. SCOPE, THE OPTIONS BOOK, CAPITAL laws 2, 3 and 4, EACH RUN steps 1-3 and 6-7 and the FRIDAY REVIEW name the
    sleeve. Law 4: the drawdown reading adds the spread's open and closed P/L (`pcs.py pnl`), and Ryan's options stay
    out of it.
 
@@ -21,11 +22,12 @@ Unchanged on purpose: every other sleeve's rules, LEVX's and BBW's pause rules, 
 ownership gate, HARD RULE 9, the daily report filename.
 
 **Two locks:** the sleeve trades real money only when `pcs_state.json` status is `"live"` (set by an interactive
-session on a live Ryan turn) AND the run is on v22. Status `"paper"` runs every step and places nothing. A run invoked
+session on a live Ryan turn; SET LIVE 2026-12-16, Ryan: *"Live Monday regardless"*) AND the run is on v22. Status
+`"paper"` runs every step and places nothing. A run invoked
 with v21 does not run PCS and reports v22 as paste-pending; it must never open a spread. If a v21 run finds an open
 PCS spread (sleeve "pcs" in holdings.json), it leaves it alone and notifies Ryan once.
-The weight change is in code, so from the merge the 13% sits in cash until v22 is pasted and the status is live
-(the same as BBW's 20% before v18).
+The weight change is in code, so from the merge the 13% sits in cash until a v22 run opens the first spread.
+**Paste before 15:20 ET on Monday 2026-12-21**, the first entry day; a later paste misses January's cycle.
 
 ---
 
@@ -86,12 +88,13 @@ MARKET CLOCK (v21): decide this FIRST, before any tool call beyond reading the c
 
 THE SLEEVES (canonical code: sleeves.py; tested: docs/process-audit-2026-09-29.md):
   SWING_Q  signals computed on QQQ, position held in QLD (2x QQQ). Its share of the base
-           is sleeves.W_SWING_Q: 27% since 2026-12-16 (40% from 2026-11-13; Ryan moved
-           13% to PCS). `sleeves.py decide` prints the dollars; use those. Do
+           is sleeves.W_SWING_Q: 33% since 2026-12-16 (40% from 2026-11-13; Ryan moved
+           7% of it to PCS). `sleeves.py decide` prints the dollars; use those. Do
            not resize a held QLD mid-month; the first-session-of-month resize rule applies
            as usual.
   SWING_M  the month's top-10 names by 12-month return, from the large-cap pool. Each
-           name trades its own signals at 1x, 3% of the base each (30% total).
+           name trades its own signals at 1x, 2.4% of the base each (24% total; 3% / 30% until
+           2026-12-16, when Ryan moved 6% to PCS). `sleeves.py decide` prints the dollars.
   Base = 95% of SLEEVE MONEY, recomputed at every decision. Sleeve money is total_value
   minus the market value of Ryan's own positions (CAPITAL, law 2). The 5% operational
   reserve stays untouchable.

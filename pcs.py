@@ -54,7 +54,7 @@ HERE = Path(__file__).resolve().parent
 STATE = HERE / "pcs_state.json"
 ET = ZoneInfo("America/New_York")
 
-W_PCS = 0.13          # share of the base. Set 2026-12-16 from SWING_Q (40 -> 27). Only a live Ryan turn changes it.
+W_PCS = 0.13          # share of the base. Set 2026-12-16 from SWING_Q (40 -> 33) and SWING_M (30 -> 24). Only a live Ryan turn changes it.
 INVEST_FRAC = 0.95    # same 5% operational reserve as sleeves.py
 WIDTH = 5             # dollars between the strikes
 Z = 0.5               # short strike: about 27 delta

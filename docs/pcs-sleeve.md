@@ -25,7 +25,8 @@ entry day is a missed month. The PCS legs are never passed to `options_grade.exi
 
 ## Funding
 
-13% of the base, taken from SWING_Q (40% to 27%), so `test_weights_fit_the_base` still sums to 100%. At $3,640 of
+13% of the base, taken from SWING_Q (40% to 33%) and SWING_M (30% to 24%, so 2.4% of the base per pick instead of
+3%), Ryan's choice on 2026-12-16. `test_weights_fit_the_base` still sums to 100%. At $3,640 of
 sleeve money the budget is $450, and one spread's max loss is about $395 to $415.
 
 ## Evidence and its limits
@@ -66,13 +67,19 @@ loses in the same selloffs.
 
 ## Go-live
 
-Two locks, as for every sleeve: `pcs_state.json` status `"live"` (with `pcs.W_PCS` above 0, set in this commit), and
-the routine running prompt v22. Status is `"paper"` at build: paper mode does every step and places nothing.
-Only an interactive session with a live Ryan turn sets `"live"`.
+Two locks, as for every sleeve: `pcs_state.json` status `"live"` (with `pcs.W_PCS` above 0), and the routine
+running prompt v22. Paper mode does every step and places nothing. Only an interactive session with a live Ryan
+turn changes the status.
+
+**Status: LIVE from the 2026-12-21 entry (Ryan, live turn 2026-12-16: *"Live Monday regardless"*).** He chose
+not to wait for the real-price check. The second lock still holds: no spread is opened until a run's own line-1
+stamp reads v22, so prompt v22 must be pasted before 15:20 ET on Monday 2026-12-21 or that month is missed.
 
 **The real-price check:** pull Robinhood's daily bars for the short and long legs of all 106 cycles (expired
 contracts, `get_option_historicals`), about 7 minutes and up to 1.2 million tokens. Run it only after the bell or
-on a weekend (CLAUDE.md, usage incident 2026-11-13). Then rerun the exit test on real marks.
+on a weekend (CLAUDE.md, usage incident 2026-11-13). Then rerun the exit test on real marks. Since the sleeve is
+live regardless, the result goes to Ryan as information: if real marks erase the exit rules' gain, he decides whether
+to set the sleeve back to paper.
 
 ## Automatic actions
 
