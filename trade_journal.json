@@ -15165,6 +15165,61 @@
       ],
       "why_flat": "LEVX: 15:31 DAY check TQQQ in=false, SOXL 0, nothing held. BBW: no signal.",
       "duties": "Drawdown reading written. bbw_nvdl last_candle -> 20:15Z. Ledger updated (2 closes). Daily report amended."
+    },
+    {
+      "run_utc": "2026-12-16T20:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-16",
+      "headline": "15:46 ET run (prompt v21): window re-run sold TGT (legs off) and re-bought PANW (IBS leg on); LEVX NIGHT $0 both funds; BBW NVDL 20:30Z no signal.",
+      "reconciliation": "ZERO DRIFT before orders: MRNA/VLO/MPC/TGT swing_m match ledger; no LEVX/BBW position; no options; today's PANW/CRWD sells as recorded. total $3,644.76, ubp $3,307.89; sleeve money $3,644.76 (user 0), base $3,462.52, deployable $3,125.65. U -25.24, R 141.47; index 0.939347, dd -8.09%, action none.",
+      "tape": "QQQ 640.48 (sma200 686.52), SOXX 137.71 (sma200 162.41), TQQQ 45.785, SOXL 36.67, NVDL 8.99 at 20:46Z.",
+      "decide": {
+        "swing_q": "QLD 0 (QQQ below 200d)",
+        "sell": {
+          "TGT": "RSI2 off 162.70 > sma5 162.694; IBS 0.833"
+        },
+        "buy": {
+          "PANW": "IBS leg on, ibs 0.783, target 103.88"
+        },
+        "keep": {
+          "MRNA": "RSI2",
+          "VLO": "RSI2",
+          "MPC": "RSI2"
+        },
+        "no_leg": [
+          "MU",
+          "DELL",
+          "WDC",
+          "AMD",
+          "CRWD"
+        ],
+        "levx_night": {
+          "TQQQ": 0,
+          "SOXL": 0
+        },
+        "bbw": "none 20:30Z"
+      },
+      "orders": [
+        {
+          "symbol": "TGT",
+          "side": "sell",
+          "qty": 0.612243,
+          "avg": 162.68,
+          "id": "6b22f8b8-341d-44b5-8270-bbacf85af0ca",
+          "state": "filled",
+          "pnl": -8.96
+        },
+        {
+          "symbol": "PANW",
+          "side": "buy",
+          "usd": 103.88,
+          "qty": 0.228301,
+          "avg": 455.0127,
+          "id": "6b22f8ba-b1be-4e1e-acc9-1d7f331e4c44",
+          "state": "filled"
+        }
+      ],
+      "duties": "Approvals off; PANW tradable/fractional. Drawdown written. bbw_nvdl last_candle -> 20:30Z. Ledger updated. Daily report amended."
     }
   ]
 }
