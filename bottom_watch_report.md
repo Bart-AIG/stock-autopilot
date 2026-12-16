@@ -1,30 +1,30 @@
 Bottom watch: chance the low is in, QQQ 44%, SPY 32%
 
-**11:07 am CT Wed Dec 16, intraday (provisional: the after-close run confirms it).**
+**12:08 pm CT Wed Dec 16, intraday (provisional: the after-close run confirms it).**
 
-QQQ $633.61: 44% chance the low is in (36% at the last push). More likely not in than in.
-  Rebounding: up 4.1% from the $608.45 low close of Nov 20 (17 sessions ago), best 10.5%. 16.6% under the Oct 6 high close of $759.66, session 50 of the selloff.
-SPY $692.91: 32% chance the low is in (26% at the last push). More likely not in than in.
-  Rebounding: up 0.6% from the $688.57 low close of Dec 15 (1 session ago), best 0.6%. 11.1% under the Oct 6 high close of $779.09, session 50 of the selloff.
+QQQ $633.75: 44% chance the low is in (36% at the last push). More likely not in than in.
+  Rebounding: up 4.2% from the $608.45 low close of Nov 20 (17 sessions ago), best 10.5%. 16.6% under the Oct 6 high close of $759.66, session 50 of the selloff.
+SPY $693.14: 32% chance the low is in (26% at the last push). More likely not in than in.
+  Rebounding: up 0.7% from the $688.57 low close of Dec 15 (1 session ago), best 0.7%. 11.0% under the Oct 6 high close of $779.09, session 50 of the selloff.
   Failed rebounds so far: 1.
-VIX 24.3, 32% under its peak close of 35.9 on Nov 20.
+VIX 24.1, 33% under its peak close of 35.9 on Nov 20.
 
 | | QQQ | SPY |
 |---|---|---|
 | Chance the low is in | **44%** | **32%** |
 | Stage | Rebounding | Rebounding |
-| Price | $633.61 | $692.91 |
+| Price | $633.75 | $693.14 |
 | High close | $759.66 (Oct 6) | $779.09 (Oct 6) |
-| From the high | -16.6% | -11.1% |
+| From the high | -16.6% | -11.0% |
 | Lowest close | $608.45 (Nov 20) | $688.57 (Dec 15) |
-| Up from the low | 4.1% in 17 sessions | 0.6% in 1 sessions |
-| Best rebound, failed rebounds | 10.5%, 0 | 0.6%, 1 |
+| Up from the low | 4.2% in 17 sessions | 0.7% in 1 sessions |
+| Best rebound, failed rebounds | 10.5%, 0 | 0.7%, 1 |
 | Close vs the 200-day | -7.7% ($686.49) | -5.8% ($735.47) |
 | Share of the drop retraced | 17% | 5% |
 | Close that would read 50% | $642.85 | $706.67 |
 | Close that would read 70% | $658.34 | $716.84 |
 | RSI(14) | 42 | 34 |
-| VIX vs its peak close | -32% (24.3 vs 35.9) | -32% (24.3 vs 35.9) |
+| VIX vs its peak close | -33% (24.1 vs 35.9) | -33% (24.1 vs 35.9) |
 
 **Rebound checkpoints.** "Past odds" is how often the low was already in on days when the checkpoint was met.
 
@@ -32,7 +32,7 @@ VIX 24.3, 32% under its peak close of 35.9 on Nov 20.
 |---|---|---|---|
 | VIX 20% under its peak close | 72% | yes | yes |
 | VIX 40% under its peak close | 84% | no: VIX at or under 21.5 | no: VIX at or under 21.5 |
-| Close above the 20-day average | 82% | no: close above $646.04 | no: close above $717.90 |
+| Close above the 20-day average | 82% | no: close above $646.04 | no: close above $717.91 |
 | Close above the 50-day average | 86% | no: close above $681.23 | no: close above $744.03 |
 | RSI(14) at 50 or more | 85% | no: RSI(14) at 50 or more (now 42) | no: RSI(14) at 50 or more (now 34) |
 | Half of the drop retraced | 96% | no: close at or above $684.06 | no: close at or above $733.83 |
