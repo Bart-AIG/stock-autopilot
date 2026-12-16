@@ -253,7 +253,8 @@ def test_weights_fit_the_base():
     import sleeves
     bw = json.load(open("bbw_state.json"))
     bbw_w = sum(float(s.get("weight", 0)) for s in bw.get("strategies", []) if s.get("status") in ("live", "paused"))
-    total = sleeves.W_SWING_Q + sleeves.W_SWING_M + bbw_w + levx.W_LEVX
+    import pcs
+    total = sleeves.W_SWING_Q + sleeves.W_SWING_M + bbw_w + levx.W_LEVX + pcs.W_PCS
     assert total <= 1.0 + 1e-9, f"sleeve weights sum to {total:.2f} of the base"
 
 
