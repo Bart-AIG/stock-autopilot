@@ -5,9 +5,18 @@ name: LEVX inputs build
 # session. Needs the FMP key, so it runs here. Read-only analysis: it never touches the
 # ledger or any account. Harmless while levx.W_LEVX is 0.0 (the sleeve is not live).
 #
-# Three scheduled attempts each weekday morning, like the sleeves build. Idempotent.
+# Triggers. The workflow_run line is the one that lands on time: it runs right after every
+# Sleeves state build on master, which is dispatched on time each weekday morning (GitHub's
+# own cron ran hours late in this repo; on 2026-12-03 no scheduled run had fired by 10:00 ET,
+# so the LEVX sleeve ran sell-only until the build was dispatched by hand at 15:03Z). The
+# schedule lines stay as late fallbacks. Idempotent: a second run the same day rewrites the
+# same file.
 
 on:
+  workflow_run:
+    workflows: ["Sleeves state build"]
+    types: [completed]
+    branches: [master]
   schedule:
     - cron: '45 12 * * 1-5'
     - cron: '45 13 * * 1-5'
