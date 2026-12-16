@@ -15116,6 +15116,55 @@
       "reconciliation": "ZERO DRIFT: CRWD/PANW/TGT/VLO/MRNA/MPC swing_m match ledger; no LEVX/BBW position; no options; no orders today. total $3,645.62, ubp $3,098.96; sleeve money $3,645.62 (user 0), base $3,463.34, deployable $2,916.68. U -19.64, R 136.71; index 0.939563, dd -8.07%, action none.",
       "why_flat": "Swing: run started 15:18 ET, outside the window; the 15:31 fire decides. BBW NVDL: 20:00Z candle already handled by sibling, 20:15Z candle not yet closed. LEVX: catch-up slot, nothing held.",
       "duties": "Heartbeat stamped; daily report already written by 20:17Z run."
+    },
+    {
+      "run_utc": "2026-12-16T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-16",
+      "headline": "15:31 ET decision-window run (prompt v21): SWING_M sold PANW and CRWD (legs off); kept MRNA/VLO/MPC/TGT; no buys; LEVX DAY TQQQ off at 15:30; BBW NVDL 20:15Z no signal.",
+      "reconciliation": "ZERO DRIFT before orders: 6 swing_m names matched ledger; no options; no orders today. total $3,645.16, ubp $3,098.96; sleeve money $3,645.16 (user 0), base $3,462.90, deployable $2,916.70. U -20.34, R 136.71; index 0.939383, dd -8.09%, action none.",
+      "tape": "QQQ 640.55 (sma200 686.52), SOXX 137.375, TQQQ 45.78, SOXL 36.46, NVDL 9.00 at 20:31Z.",
+      "decide": {
+        "swing_q": "QLD target 0 (QQQ below 200d)",
+        "sell": {
+          "PANW": "legs off, IBS 0.823, rsi2 84.1",
+          "CRWD": "RSI2 off, px 236.22 > sma5 232.26"
+        },
+        "keep": {
+          "MRNA": "RSI2",
+          "VLO": "RSI2",
+          "MPC": "RSI2+IBS",
+          "TGT": "RSI2+IBS"
+        },
+        "no_leg": [
+          "MU",
+          "DELL",
+          "WDC",
+          "AMD"
+        ]
+      },
+      "orders": [
+        {
+          "symbol": "PANW",
+          "side": "sell",
+          "qty": 0.228912,
+          "avg": 455.64,
+          "id": "6b22f530-46e4-432f-ac4f-1a7bf2aa1b2c",
+          "state": "filled",
+          "pnl": 3.78
+        },
+        {
+          "symbol": "CRWD",
+          "side": "sell",
+          "qty": 0.442863,
+          "avg": 236.2614,
+          "id": "6b22f532-a763-4370-a539-903028a87c34",
+          "state": "filled",
+          "pnl": 0.98
+        }
+      ],
+      "why_flat": "LEVX: 15:31 DAY check TQQQ in=false, SOXL 0, nothing held. BBW: no signal.",
+      "duties": "Drawdown reading written. bbw_nvdl last_candle -> 20:15Z. Ledger updated (2 closes). Daily report amended."
     }
   ]
 }

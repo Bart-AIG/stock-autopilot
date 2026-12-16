@@ -1,10 +1,10 @@
 # Daily report: trading day 2026-12-16 (Wednesday, session 12 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), using broker figures from about 20:16Z. The 15:20-15:52 ET decision-window run will add the sleeve decision and any orders below.*
+*Written by the 15:16 ET run (20:17Z, prompt v21), using broker figures from about 20:16Z. **Amended by the 15:31 ET decision-window run (20:32Z)** with the sleeve decision and orders.*
 
 **Today in one line:** QQQ is up **+2.27%** at **640.75** (prior close 626.53), still under its 200-day average (about 686.5). SOXX is up **+6.85%** at 137.20, also under its 200-day (about 162.4). NVDL is 8.96 (**+6.4%**). TQQQ is 45.82 (+6.7%) and SOXL 36.35 (+20.6%).
 
-**Agent orders today (so far):** none. **Your own trades today:** none. You hold no positions of your own, so sleeve money equals total value.
+**Agent orders today:** two SWING_M sells at 15:31 ET: **PANW** 0.228912 sh @ 455.64 (+$3.78) and **CRWD** 0.442863 sh @ 236.2614 (+$0.98), both filled. **Your own trades today:** none. You hold no positions of your own, so sleeve money equals total value.
 
 ## 1. Sleeves (SWING_Q 40% / SWING_M 30%)
 - **SWING_Q** holds nothing. QQQ is under its 200-day average, so neither the RSI2 leg nor the IBS leg can turn on. The turn-of-month leg stays off until the 12-31 window.
@@ -16,10 +16,15 @@
   - **PANW** 0.228912 sh, avg 439.12, now 456.42 (**+$3.96**). Its IBS leg ends by 12-17.
   - **CRWD** 0.442863 sh, avg 234.05, now 237.52 (**+$1.54**). Bought yesterday on its RSI2 leg, which exits on a close above the 5-day average.
   - Together the six are down **$19.48** unrealized.
-- **Decision window:** today's state file is fresh (decision_session 2026-12-16). With today's strong rally, several RSI2 legs may exit on a close above their 5-day averages. `sleeves.py decide` at 15:20-15:52 ET decides; this section is amended with what it did.
+- **Decision window (15:31 ET run, prices at 20:31Z, `sleeves.py decide` on sleeve money $3,645.16):**
+  - **SOLD PANW** (legs off: IBS 0.823 above 0.8; RSI2 84.1). 0.228912 sh @ **455.64**, proceeds $104.30, **+$3.78**. Order 6b22f530, filled 20:31:44Z.
+  - **SOLD CRWD** (RSI2 leg off: 236.22 above its 5-day average 232.26). 0.442863 sh @ **236.2614**, proceeds $104.63, **+$0.98**. Order 6b22f532, filled 20:31:46Z.
+  - **KEEP MRNA** (RSI2 leg, 220.93 under 5-day 228.11), **VLO** (RSI2, 332.94 under 333.75), **MPC** (RSI2 + IBS), **TGT** (RSI2 + IBS).
+  - **No buys.** MU, DELL, WDC and AMD had no leg on (DELL and WDC are under their 200-day; MU and AMD are overbought after today's rally). SWING_Q stays flat: QQQ 640.55 is under its 200-day 686.52.
+  - Both orders filled within a second; none pending at 15:57 ET. Trade approvals are off.
 
 ## 2. BBW (NVDL, 20%)
-- No candle through the 20:00Z candle (15:00-15:15 ET) gave a signal, and nothing is held.
+- No candle through the 20:15Z candle (15:15-15:30 ET) gave a signal, and nothing is held.
 - **NVDU and NVDA are still waiting for your decision.** They have been proposed since 2026-11-02.
 
 ## 3. LEVX (10%, live, sleeve $346.35)
@@ -40,6 +45,5 @@
 
 ## 7. Tomorrow and what is due
 - LEVX morning: whatever tonight's NIGHT decision sets (currently $0).
-- PANW's IBS leg ends by 12-17.
 - **Early close 2026-12-24:** that day's swing decision window is 12:20-12:52 ET.
 - Turn of the month: the TOM leg turns on at the 12-31 window.
