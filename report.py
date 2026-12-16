@@ -49,6 +49,7 @@ import valuation
 import watchlists
 import disruption
 import setups as chart_setups
+from session_clock import in_regular_session
 
 CACHE = LOGS / "history_cache.json"
 
@@ -58,12 +59,17 @@ STOP_SIGMA_MULT = 2.5    # stop distance = 2.5 * daily sigma (ATR proxy)
 
 
 def fmp_quote_price(sym: str, key: str) -> float | None:
-    """Live last price for the intraday overlay. None on paywall/empty."""
+    """Live last price for the intraday overlay. None on paywall/empty, and None for a quote
+    stamped outside the regular session (overnight or pre-market: session_clock.py), so the
+    report then works from the daily closes alone."""
     url = f"{BASE}/quote?symbol={sym}&apikey={key}"
     try:
         with urllib.request.urlopen(url, timeout=15) as resp:
             d = json.loads(resp.read().decode("utf-8"))
         if isinstance(d, list) and d and d[0].get("price"):
+            ts = d[0].get("timestamp")
+            if ts and not in_regular_session(ts):
+                return None
             return float(d[0]["price"])
     except (urllib.error.HTTPError, urllib.error.URLError, ValueError):
         return None

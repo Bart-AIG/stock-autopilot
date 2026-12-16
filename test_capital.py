@@ -33,8 +33,9 @@ def test_sleeve_money():
     assert C.money(100, 0, 2.0)["deployable"] == 0.0            # never negative
     # the four sleeve targets fit inside the money that exists
     import levx
+    import pcs
     import sleeves
-    w = sleeves.W_SWING_Q + 0.30 + 0.20 + levx.W_LEVX
+    w = sleeves.W_SWING_Q + sleeves.W_SWING_M + 0.20 + levx.W_LEVX + pcs.W_PCS
     assert approx(w, 1.0), w
     assert w * m["base"] <= m["sleeve_money"] - m["reserve"] + 0.01
     for bad in ((None, 0), (float("nan"), 0), (-1, 0), (100, -5), (100, 150), (True, 0)):

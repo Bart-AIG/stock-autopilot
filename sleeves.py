@@ -49,8 +49,8 @@ HERE = Path(__file__).resolve().parent
 STATE = HERE / "sleeves_state.json"
 
 INVEST_FRAC = 0.95                      # 5% operational reserve
-W_SWING_Q = 0.40                        # 70 -> 50 on 2026-11-01 (20% to BBW, bbw.py); 50 -> 40 on 2026-11-13 (10% to LEVX, levx.py). 0.30 once GROWTH is live
-W_SWING_M = 0.30
+W_SWING_Q = 0.33                        # 70 -> 50 on 2026-11-01 (20% to BBW, bbw.py); 50 -> 40 on 2026-11-13 (10% to LEVX, levx.py); 40 -> 33 on 2026-12-16 (7% to PCS, pcs.py). 0.23 once GROWTH is live
+W_SWING_M = 0.24                        # 30 -> 24 on 2026-12-16 (6% to PCS, pcs.py): 2.4% of the base per pick
 N_PICKS = 10
 Q_SIGNAL, Q_VEHICLE = "QQQ", "QLD"
 RSI_IN, IBS_IN, IBS_OUT, IBS_MAX = 10, 0.2, 0.8, 5

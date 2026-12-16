@@ -29,6 +29,7 @@ from zoneinfo import ZoneInfo
 
 import bottom_watch as bw
 import margin_ladder as ml
+from session_clock import in_regular_session
 
 HERE = Path(__file__).parent
 BASE = "https://financialmodelingprep.com/stable"
@@ -78,8 +79,13 @@ def quote(sym, key):
 
 def merge_live(B, q):
     """Make the live quote the last bar (replacing FMP's running bar for today, whose close lags).
-    Returns the time of the quote. A quote older than the last daily bar changes nothing."""
+    Returns the time of the quote. A quote older than the last daily bar changes nothing, and so
+    does a quote stamped outside the regular session (the overnight session from 2026-12-06,
+    pre-market, a weekend): see session_clock.py."""
     ts = datetime.fromtimestamp(float(q["timestamp"]), ET)
+    if not in_regular_session(ts):
+        print(f"quote {q.get('symbol', '')} at {ts:%a %H:%M} ET is outside the regular session: not used")
+        return ts
     day, px = ts.date().isoformat(), float(q["price"])
     hi = max(float(x) for x in (q.get("dayHigh"), px) if x)
     lo = min(float(x) for x in (q.get("dayLow"), px) if x)

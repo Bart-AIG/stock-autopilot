@@ -1,0 +1,44 @@
+name: Analyst target data
+
+# Fetches FMP estimates, 10 years of multiples and the Street price targets for the
+# names in target_fetch.py, plus FRED's 10-year Treasury yield, and commits them to
+# data/targets/ on the branch that triggered it. Read-only research input for
+# analyst_target.py: it never touches the ledger, the reports or any account.
+
+on:
+  push:
+    branches: ['claude/**', '!claude/joint-risk-watch**', '!claude/quality-watch**']
+    paths: ['target_fetch.py', '.github/workflows/target-data.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: target-data-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Fetch FMP inputs
+        env:
+          FMP_API_KEY: ${{ secrets.FMP_API_KEY }}
+        run: python target_fetch.py
+      - name: Fetch FRED 10-year Treasury
+        run: |
+          curl -sSL --retry 4 "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10" -o data/targets/DGS10.csv || echo "FRED failed"
+          tail -3 data/targets/DGS10.csv || true
+      - name: Commit data to the branch
+        run: |
+          git config user.name 'stock-autopilot-bot'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add data/targets
+          git commit -m "targets: analyst target inputs $(date -u +%Y-%m-%dT%H:%MZ)" || exit 0
+          for i in 1 2 3; do git pull --rebase --quiet && git push && break; sleep 5; done
