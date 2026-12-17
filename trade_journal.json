@@ -15577,6 +15577,33 @@
       ],
       "why_flat_other": "LEVX day: 15:30 check holds TQQQ, target $349.42 vs held ~$361 (1.03x, in band); SOXL 0. BBW: no signal. Options: none.",
       "duties": "Trade approvals off; TGT tradable/fractional. All orders filled by 20:32Z (fill check ok). Daily report amended. PCS: v22 paste-pending, no PCS action on v21."
+    },
+    {
+      "run_utc": "2026-12-17T20:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-17",
+      "headline": "15:46 ET run (prompt v21): LEVX NIGHT target $0 (QQQ/SOXX < 200d) -> sold TQQQ day position +$11.77; decision-window re-run turned TGT off (IBS 0.897) -> sold TGT +$0.18; kept MRNA; BBW NVDL 20:30Z candle no signal.",
+      "reconciliation": "Before orders: MRNA/TGT swing_m + TQQQ levx 7.051592 sh matched ledger; no options; sibling 15:31 run's PANW/VLO/MPC sells + TGT buy seen at broker. After: MRNA 0.403208 only; total $3,677.03, ubp $3,577.08, sleeve money $3,677.03 (user 0). Drawdown reading taken after the orders (time-critical window): U -0.84, R 149.32; index 0.947657, dd -7.28%, action none.",
+      "orders": [
+        {
+          "id": "6b244a2c-9dc7-4b9b-9d7c-b245e061b5e5",
+          "sym": "TQQQ",
+          "side": "sell",
+          "qty": 7.051592,
+          "avg": 51.015,
+          "why": "levx night target 0"
+        },
+        {
+          "id": "6b244a2e-2fd7-4369-b657-ee4e8a8fe651",
+          "sym": "TGT",
+          "side": "sell",
+          "qty": 0.5162,
+          "avg": 162.8,
+          "why": "swing_m hold_through_close false, IBS 0.897"
+        }
+      ],
+      "decide": "swing_q QLD target 0 (QQQ 665.21 < sma200 686.79); MRNA hold IBS 0.154 target 83.84; all other picks 0. levx phase night, TQQQ/SOXL frac 0, sleeve_usd 349.34.",
+      "duties": "Trade approvals not re-read (sells only, both filled instantly). Daily report amended. Note: TGT IBS whipsaw across 0.8 between 15:31 and 15:46 runs, 2nd session running; reported, no rule change. v22 (PCS) still paste-pending, PCS entry 12-21."
     }
   ]
 }
