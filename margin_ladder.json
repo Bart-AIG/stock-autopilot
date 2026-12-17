@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-16T21:20Z",
+ "updated_utc": "2026-12-17T15:16Z",
  "state": {
   "set": "2026-11-21",
   "stage": 0,
@@ -8,12 +8,12 @@
    "wait:1": "2026-12-02",
    "trim:MPWR:2026-11-23": "2026-12-02"
   },
-  "session": "2026-12-16",
-  "final": true
+  "session": "2026-12-17",
+  "final": false
  },
  "status": {
-  "session": "2026-12-16",
-  "final": true,
+  "session": "2026-12-17",
+  "final": false,
   "stage": 0,
   "limit": 0,
   "max_limit": 60000,
@@ -21,29 +21,29 @@
   "cooling": false,
   "market": {
    "QQQ": {
-    "date": "2026-12-16",
-    "close": 638.84,
-    "sma50": 681.33,
-    "sma200": 686.51,
-    "sma200_20ago": 682.59,
+    "date": "2026-12-17",
+    "close": 659.57,
+    "sma50": 679.37,
+    "sma200": 686.76,
+    "sma200_20ago": 682.81,
     "high252": 759.66,
     "low": 608.45,
     "low_date": "2026-11-20",
-    "since_low": 17
+    "since_low": 18
    },
    "SPY": {
-    "date": "2026-12-16",
-    "close": 696.1,
-    "sma50": 744.09,
-    "sma200": 735.48,
-    "sma200_20ago": 732.34,
+    "date": "2026-12-17",
+    "close": 712.19,
+    "sma50": 742.79,
+    "sma200": 735.62,
+    "sma200_20ago": 732.55,
     "high252": 779.09,
     "low": 688.57,
     "low_date": "2026-12-15",
-    "since_low": 1
+    "since_low": 2
    }
   },
-  "vix": 23.8,
+  "vix": 21.22,
   "vix_spike_high": 40.03,
   "stages": [
    {
@@ -63,15 +63,15 @@
     "confirm_text": "QQQ closes above $648 or SPY above $716, with the VIX closing under 26",
     "confirm_parts": [
      {
-      "text": "QQQ $638.84 vs $648 or SPY $696.10 vs $716",
-      "ok": false
+      "text": "QQQ $659.57 vs $648 or SPY $712.19 vs $716",
+      "ok": true
      },
      {
-      "text": "VIX close 23.80 under 26",
+      "text": "VIX close 21.22 under 26",
       "ok": true
      }
     ],
-    "confirm_ok": false,
+    "confirm_ok": true,
     "note": null
    },
    {
@@ -90,12 +90,12 @@
     "confirm_text": "QQQ or SPY closes above its 200-day average, with the VIX closing under 22",
     "confirm_parts": [
      {
-      "text": "QQQ $638.84 vs its 200-day $686.51 or SPY $696.10 vs its 200-day $735.48",
+      "text": "QQQ $659.57 vs its 200-day $686.76 or SPY $712.19 vs its 200-day $735.62",
       "ok": false
      },
      {
-      "text": "VIX close 23.80 under 22",
-      "ok": false
+      "text": "VIX close 21.22 under 22",
+      "ok": true
      }
     ],
     "confirm_ok": false,
@@ -119,19 +119,19 @@
     "confirm_text": "QQQ and SPY both close above their 50-day averages, the VIX closes under 20, and QQQ has gone 10 sessions without a new closing low",
     "confirm_parts": [
      {
-      "text": "QQQ $638.84 vs its 50-day $681.33",
+      "text": "QQQ $659.57 vs its 50-day $679.37",
       "ok": false
      },
      {
-      "text": "SPY $696.10 vs its 50-day $744.09",
+      "text": "SPY $712.19 vs its 50-day $742.79",
       "ok": false
      },
      {
-      "text": "VIX close 23.80 under 20",
+      "text": "VIX close 21.22 under 20",
       "ok": false
      },
      {
-      "text": "QQQ 17 sessions without a new closing low (needs 10)",
+      "text": "QQQ 18 sessions without a new closing low (needs 10)",
       "ok": true
      }
     ],
@@ -159,19 +159,19 @@
     "confirm_text": "QQQ and SPY both close within 3% of their 1-year closing highs (about QQQ $737 / SPY $756), the VIX closes under 18, and QQQ's 200-day average is rising",
     "confirm_parts": [
      {
-      "text": "QQQ $638.84 vs $736.87 (3% under its high $759.66)",
+      "text": "QQQ $659.57 vs $736.87 (3% under its high $759.66)",
       "ok": false
      },
      {
-      "text": "SPY $696.10 vs $755.72 (3% under its high $779.09)",
+      "text": "SPY $712.19 vs $755.72 (3% under its high $779.09)",
       "ok": false
      },
      {
-      "text": "VIX close 23.80 under 18",
+      "text": "VIX close 21.22 under 18",
       "ok": false
      },
      {
-      "text": "QQQ 200-day rising ($682.59 20 sessions ago, $686.51 now)",
+      "text": "QQQ 200-day rising ($682.81 20 sessions ago, $686.76 now)",
       "ok": true
      }
     ],
