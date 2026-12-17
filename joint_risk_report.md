@@ -1,46 +1,46 @@
-RISK RED (15) - margin up to $37.8k (from $24.8k) after new buys; score eased from 18 on today's rally
+RISK RED (15) - margin up to $49.8k after new SOXL/MUU/COHX buys; 3 new holdings WEAK
 
-**Joint risk watch, 2026-12-17 14:40Z (9:40 am ET).** This is the first check of the day, and the account is still RED, so this is the daily reminder. Advisory only: nothing was placed, and every trade is for you to place in-app.
+**Joint risk watch, 2026-12-17 16:40Z (11:40 am ET).** RED is unchanged at 15. This update is because three of today's new holdings read WEAK and margin rose another $12k in the last hour. Advisory only: nothing was placed, and every trade is for you to place in-app.
 
-## What changed since yesterday's close
-- **Cash is -$37,804, so about $37.8k of margin is in use.** At yesterday's 20:40Z check it was -$24,769. Account value is $58,509 against $96,312 of holdings, so leverage is about **1.65x** (1.46x yesterday).
-- **New or bigger positions:** COHR 15 sh, SPCX 14, CDNS 5, LIS 25 (bought today), CBRS now 30 (was 15), META 20.
-- **Wash sales:** COHR, CDNS and SPCX are on the Wash-Sale Lockout list. Buying them back moves those losses into the new shares' cost basis instead of letting you book them in 2026: COHR -$313, CDNS -$935, SPCX -$2,396. CBRS, META and NVDA were already flagged yesterday.
-- **Your margin ladder:** it opens no earlier than Dec 21, and its stage 3 limit is $40k. Today's balance is close to that limit while the ladder is still at stage 0. It is your call; this note only measures it.
-- **The tape is better:** QQQ is +2.4% and back above its 20-day. SPY is back above 693.26, and VIXY and the VIX have dropped below their lines. That takes the score from 18 to **15, still RED.**
-- No benchmark alert fired overnight. Your QQQ > 648 turn-trigger alert fired premarket at 651.04; it is a bottom-watch alert and is not scored here.
+## What changed since 15:40Z
+- **Margin is now $49,836** (cash -$49,835.50). It was $38,198 an hour ago and $24,769 at yesterday's close. Account value is $59,860 against $109,774 of holdings, so leverage is about **1.83x** (1.65x this morning). Buying power is $154.
+- **Your buys since 15:55Z:** ANT 12 sh, LIS +100 (175 total), IREN +50 (150), NBIS +10 (47), SOXL 50 (new), MUU 200 (new), COHX 15 (new), SPCX +7 (21). That adds up to about $14.3k.
+- **New holdings read WEAK:** SOXL (under its 50/200-day, -86% off its 1-yr high), MUU (under 50/200-day, -73%) and COHX (under its 200-day, -78%). ANT reads OK.
+- **Your QQQ 661 trigger fired at 16:15Z** (660.99, falling). QQQ is back at 663.19. Your Step 2 rule acts on a **close** under 661 (sell CDNS, half of MPWR and half of ANET), so for now this is a watch, not a trigger.
+- **Your margin ladder:** it opens on Dec 21, with a $40k limit at stage 3. Today's $49.8k is above the stage-4 path's $40k step while the ladder is still at stage 0. It is your call; this note only measures it.
+- **Wash sales:** these buys land inside lockout windows, so up to these 30-day losses move into the new shares' cost basis instead of counting in 2026: SOXL -$1,895 (clears Jan 10), MUU -$1,496 (Jan 10), COHX -$1,451 (Dec 21), ANT -$531 (Jan 4), SPCX -$2,396 (Dec 25), IREN -$81 and NBIS -$43 (Dec 26).
 
-## Benchmarks (live, 14:40Z)
+## Benchmarks (live, 16:40Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| QQQ < 666 / 704.88 / 733 | | 653.97 | broken (3+2+1) |
-| QQQ < 50-day | 681.33 | 653.97 | broken (1) |
-| QQQ < 20-day | 646.30 | 653.97 | **cleared, 1.2% above** |
-| SPY < 729 / < 50-day | 729 / 744.09 | 707.87 | broken (2+1) |
-| SPY < 693.26 | 693.26 | 707.87 | cleared, 2.1% above |
-| HYG < 76.35 | | 76.11 | broken (2), 0.3% below |
-| KRE < 65.25 | | 61.14 | broken (2) |
-| IEF > 91.10 | | 91.31 | on (1), 0.2% above |
-| VIXY > 21.15 (VIX shares the slot) | | 20.77 (VIX 21.68) | cleared |
-| TIP < 102.85 / IEF < 88.95 | | 104.69 / 91.31 | 1.8% / 2.6% away |
+| QQQ < 666 / 704.88 / 733 | | 663.19 | broken (3+2+1), 0.4% under 666 |
+| QQQ < 50-day | 681.33 | 663.19 | broken (1) |
+| QQQ < 20-day | 646.30 | 663.19 | cleared, 2.6% above |
+| SPY < 729 / < 50-day | 729 / 744.09 | 715.49 | broken (2+1) |
+| SPY < 693.26 | | 715.49 | cleared, 3.2% above |
+| HYG < 76.35 | | 76.21 | broken (2), 0.18% below |
+| KRE < 65.25 | | 61.66 | broken (2) |
+| IEF > 91.10 | | 91.23 | on (1), 0.14% above |
+| VIXY > 21.15 (VIX shares the slot) | | 20.10 (VIX 20.88) | cleared |
+| TIP < 102.85 / IEF < 88.95 | | 104.66 / 91.23 | 1.8% / 2.6% away |
 
-**Crack watch: 0 RED, off.** LQD/IEF 20-day -0.63% at the close, -0.55% live (CAUTION). HYG/IEF 20-day -2.21% at the close, -1.40% live (CAUTION). IEF is down 0.5% today, so yields are up; the 10-year stays CAUTION (about 4.9%). No same-day reports of a hyperscaler bond deal being pulled, downsized or thinly covered (news search). QQQ is 5% under its 25-day high, so there is no divergence flag. **Rally check: OK** (as of Dec 15).
+**Crack watch: 0 RED, off.** LQD/IEF is about -0.2% over 20 days (GREEN live). HYG/IEF is about -1.4% (CAUTION). IEF is down 0.6% today, so yields are up, and the 10-year stays CAUTION. A news search found no same-day report of a hyperscaler deal being pulled or thinly covered. **Rally check: OK** (as of Dec 16).
 
 ## The ladder
-- **Stage 4 (QQQ < 700): margin to zero.** Margin is $37.8k, the largest balance since the stage was reached.
-- **Tranche 2 still stands** (latched Dec 10). The next tranche is QQQ 600.
-- **The fastest ways down from RED:** HYG back above 76.35 (-2, it is 0.24 away), IEF back under 91.10 (-1), a QQQ close above 666 (-3).
+- **Stage 4 (QQQ < 700) says take margin to zero.** Margin is $49.8k, the highest since the stage was reached.
+- Tranche 2 still stands (latched Dec 10). The next tranche is QQQ 600.
+- **The fastest ways down from RED:** HYG back above 76.35 (-2, 0.14 away), IEF back under 91.10 (-1, 0.13 away), a QQQ close above 666 (-3, 2.8 away). All three would take the score to 9, which is ORANGE.
 
 ## Holdings health
-- **WEAK:** NVDA (under 50/200-day, -45% off high), APLD (-76%, margin worse), IREN (-81%, revenue -5% YoY), NBIS (-65%), COHR (under 200-day, -38%), CBRS (under 200-day, -65%), SKHY (under 50/200-day, -34%), CDNS (under 50/200-day, -24%). **COHR, CDNS and SKHY newly WEAK.**
-- **WATCH:** SPY, QQQ, QQQI (under 50/200-day), SPCX (-34% off high).
-- **OK:** AMZN (only under its 50-day now), META, HTEC, LIS.
+- **WEAK:** SOXL, MUU and COHX (new today), plus NVDA, APLD, IREN, NBIS, COHR, CBRS, SKHY and CDNS.
+- **WATCH:** SPY, QQQ, QQQI (under their 50/200-day), SPCX (-34% off its high).
+- **OK:** AMZN, META, ANT, HTEC, LIS.
 - No holding reports inside 14 days (APLD around Jan 6, not confirmed).
 
 ## What the model says (for you to place in-app)
-At RED the model wants margin cleared plus 15% cash: about $60k to raise. This measures the risk; it is not an order. Thesis ratings are carried from earlier this week, not re-checked today (no same-day news found).
-1. **Clear the $37,804 of margin first.**
-2. **AMZN: $34,996, 36% of holdings, +6.7%.** The model would trim about $23.4k. You chose to keep AMZN overweight; this note does not override that.
-3. **NVDA: 119 sh, $15,823, +5.4%, WEAK.** The model would sell it all. Sell trap: shares bought in the last 30 days, until Jan 16.
-4. **META: $14,020, +5.2%.** The model would trim about $2,460. Sell trap until Jan 16.
-5. **WEAK small names, about $18.4k together:** COHR $4,080 (+4.4%), CBRS $4,052 (+8.6%), NBIS $3,870 (+13.8%), APLD $2,426 (+10.4%), CDNS $1,577 (+2.3%), IREN $1,366 (+13.2%), SKHY $1,053 (+0.3%). All are green today, so selling them sells into strength. Any you rebought inside a wash-sale window carry the washed loss in their basis.
+At RED the model wants the margin cleared plus 15% cash, about **$66k** to raise. This measures the risk; it is not an order. Thesis ratings are carried from this morning and were not re-checked this hour.
+1. **Clear the $49,836 of margin first.** The quickest piece is today's 2x and 3x funds, SOXL $2,172, MUU $3,315 and COHX $941, which are WEAK and flat to your cost. Selling them inside their windows keeps the losses deferred into the new shares, so there is no tax gain either way.
+2. **AMZN: $35,392, 32% of holdings, +7.9%.** The model would trim about $22.2k. You chose to keep AMZN overweight; this note does not override that.
+3. **NVDA: $16,148, +7.6%, WEAK.** The model would sell it all. Sell trap until Jan 16.
+4. **The other WEAK names, about $20.5k together:** NBIS $4,880 (+10.3%), COHR $4,235 (+8.4%), CBRS $4,180 (+12.0%), APLD $2,408 (+9.6%), IREN $2,061 (+8.8%), CDNS $1,621 (+5.2%), SKHY $1,076 (+2.5%). All are green today, so a sale would sell into strength.
+5. **META: $14,112, +5.9%.** Trim about $940.
