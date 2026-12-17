@@ -1,4 +1,4 @@
-# Strategy report - INTRADAY  (2026-12-17 18:07 UTC)
+# Strategy report - INTRADAY  (2026-12-17 18:18 UTC)
 
 ## >>> ACTION <<<
 
@@ -10,16 +10,16 @@ Top 10% of the universe by quality grade (>= 9/12 traits, beating SPY over 3 mon
 
 | Ticker | Grade | Q | Rank | Trigger | Theme | Spec | Held | Earnings | Price | RSI2 | Entry | Stop | Target | Stop% |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| PG | A+ | 12/12 | #3 | 21 EMA pullback | Other |  |  |  | 171.74 | 25.0 | 171.74 | 168.35 | 176.82 | -2.0% |
-| DIS | A+ | 11/12 | #8 | RSI2 dip | Other |  |  |  | 126.13 | 3.0 | 126.13 | 121.47 | 133.12 | -3.7% |
-| MA | A+ | 11/12 | #11 | 21 EMA pullback | Other |  |  |  | 645.11 | 42.3 | 645.11 | 624.19 | 676.5 | -3.2% |
-| CME | A | 10/12 | #17 | RSI2 dip | Other |  |  |  | 305.48 | 1.6 | 305.48 | 297.11 | 318.03 | -2.7% |
-| ABNB | A | 10/12 | #18 | 21 EMA pullback | Other |  |  |  | 182.76 | 49.6 | 182.76 | 172.67 | 189.61 | -5.5% |
+| PG | A+ | 12/12 | #3 | 21 EMA pullback | Other |  |  |  | 171.77 | 25.4 | 171.77 | 168.39 | 176.85 | -2.0% |
+| DIS | A+ | 11/12 | #8 | RSI2 dip | Other |  |  |  | 126.37 | 7.9 | 126.37 | 121.71 | 133.17 | -3.7% |
+| MA | A+ | 11/12 | #10 | 21 EMA pullback | Other |  |  |  | 644.86 | 40.6 | 644.86 | 623.95 | 676.22 | -3.2% |
+| CME | A | 10/12 | #17 | RSI2 dip | Other |  |  |  | 305.46 | 1.6 | 305.46 | 297.09 | 318.01 | -2.7% |
+| ABNB | A | 10/12 | #18 | 21 EMA pullback | Other |  |  |  | 182.79 | 49.9 | 182.79 | 172.7 | 189.61 | -5.5% |
 
 ### How to read this (concentration & sizing)
 - ✅ **Discipline:** take the highest-ranked, least-correlated names. Per-name cap 30% of account value; target 3-4 concurrent positions, minimum entry ~$600. Equity capital excludes the 20% options bucket and the 5% reserve. The agent places NO stop (HARD RULE 5): exits are the RSI2>=70 take-profit on a green position, the GRADE EXIT (rank leaves the top 25%), and Ryan's native trail once green enough.
 
-**Excluded — RSI2 dips on names that are NOT leaders** (the old screen would have bought these; the grade filters them out): SPOT (B 7/12), ACN (B 6/12), CL (B 7/12), KO (B 9/12), LLY (B 9/12), MAR (B 9/12)
+**Excluded — RSI2 dips on names that are NOT leaders** (the old screen would have bought these; the grade filters them out): SPOT (B 7/12), ACN (B 6/12), CL (B 7/12), KO (B 9/12), LLY (B 9/12)
 
 ## Quality ranking — top 25 of 235 (A = buyable, B = holdable)
 Value = valuation grade vs the name's own 10-yr multiples; Disruption = is the business being disrupted or doing the disrupting (legends under the joint section). Display only: neither changes the grade.
@@ -30,26 +30,26 @@ Value = valuation grade vs the name's own 10-yr multiples; Disruption = is the b
 | 2 | AMGN | A+ | 12/12 | +28.2% | -2.8% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 | 3 | PG | A+ | 12/12 | +23.2% | -3.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 | 4 | ROKU | A+ | 12/12 | +11.6% | -1.4% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 5 | MRNA | A+ | 11/12 | +80.8% | 0.0% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 6 | DLTR | A+ | 11/12 | +38.2% | -4.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 7 | PANW | A+ | 11/12 | +33.1% | -1.8% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 5 | MRNA | A+ | 11/12 | +79.6% | -0.5% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 6 | DLTR | A+ | 11/12 | +38.3% | -4.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 7 | PANW | A+ | 11/12 | +32.8% | -2.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
 | 8 | DIS | A+ | 11/12 | +28.8% | -5.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 | 9 | V | A+ | 11/12 | +20.6% | -3.9% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 10 | CSCO | A+ | 11/12 | +20.2% | -3.7% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
-| 11 | MA | A+ | 11/12 | +20.0% | -4.8% | FAIR +4% (HIGH) | INNOVATING (quant STABLE) [research: innovating] | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 12 | ASND | A+ | 11/12 | +18.9% | -4.9% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 13 | NET | A+ | 11/12 | +17.9% | -5.6% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 10 | MA | A+ | 11/12 | +20.0% | -4.8% | FAIR +4% (HIGH) | INNOVATING (quant STABLE) [research: innovating] | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 11 | CSCO | A+ | 11/12 | +19.9% | -3.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 12 | ASND | A+ | 11/12 | +19.0% | -4.8% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 13 | NET | A+ | 11/12 | +17.3% | -6.1% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP |
 | 14 | TMO | A+ | 11/12 | +13.9% | -2.5% | — | — | MA STACK, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 15 | ZS | A | 10/12 | +42.7% | -10.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 16 | UPS | A | 10/12 | +17.2% | -8.1% | — | — | MA STACK, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 17 | CME | A | 10/12 | +16.7% | -6.3% | FAIR +6% (HIGH) | STABLE | MA STACK, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 18 | ABNB | A | 10/12 | +15.8% | -4.1% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, HH/HL |
-| 19 | MMM | A | 10/12 | +15.1% | -6.6% | EXPENSIVE -40% (HIGH) | AT RISK | MA STACK, > 50 SMA, 200 UP, 52W HI, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 20 | MO | A | 10/12 | +14.4% | -4.8% | RICH -13% (HIGH) | AT RISK [research: threatened] | MA STACK, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 21 | RBLX | A | 9/12 | +56.8% | -17.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
-| 22 | TLN | A | 9/12 | +39.5% | -10.9% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, W.EMA, RS 3M, U/D VOL, OBV UP, HH/HL |
-| 23 | SHOP | A | 9/12 | +35.1% | -7.3% | — | — | 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP |
-| 24 | IBM | B | 9/12 | +23.1% | -18.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 15 | ZS | A | 10/12 | +41.9% | -11.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 16 | UPS | A | 10/12 | +17.0% | -8.3% | — | — | MA STACK, > 50 SMA, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 17 | CME | A | 10/12 | +16.4% | -6.6% | FAIR +6% (HIGH) | STABLE | MA STACK, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 18 | ABNB | A | 10/12 | +15.8% | -4.0% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, HH/HL |
+| 19 | MMM | A | 10/12 | +14.9% | -6.8% | EXPENSIVE -40% (HIGH) | AT RISK | MA STACK, > 50 SMA, 200 UP, 52W HI, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 20 | MO | A | 10/12 | +14.4% | -4.9% | RICH -13% (HIGH) | AT RISK [research: threatened] | MA STACK, 200 UP, 52W HI, W.EMA, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 21 | RBLX | A | 9/12 | +56.7% | -17.3% | — | — | MA STACK, 21 EMA UP, > 50 SMA, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
+| 22 | TLN | A | 9/12 | +39.2% | -11.1% | — | — | MA STACK, 21 EMA UP, > 50 SMA, 200 UP, W.EMA, RS 3M, U/D VOL, OBV UP, HH/HL |
+| 23 | SHOP | A | 9/12 | +34.6% | -7.7% | — | — | 21 EMA UP, > 50 SMA, 200 UP, 52W HI, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP |
+| 24 | IBM | B | 9/12 | +23.2% | -18.2% | — | — | MA STACK, 21 EMA UP, > 50 SMA, W.EMA, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 | 25 | MAR | B | 9/12 | +22.8% | -8.3% | EXPENSIVE -27% (HIGH) | STABLE | MA STACK, 200 UP, 52W HI, 12-1 MOM, RS 3M, RS 6M, U/D VOL, OBV UP, HH/HL |
 
 ## 12-1 momentum ranking (top decile = 22 of 220)
@@ -57,32 +57,32 @@ Multi-week / monthly trend holds. Rebalance on a monthly cadence, not daily.
 
 | # | Ticker | mom12-1% | RSI14 | >200MA |
 |---|---|---|---|---|
-| 1 **TOP** | MRNA | 735.2 | 62.4 | T |
-| 2 **TOP** | SNDK | 199.8 | 48.2 | F |
-| 3 **TOP** | MU | 194.4 | 58.7 | T |
-| 4 **TOP** | DELL | 163.5 | 51.0 | F |
+| 1 **TOP** | MRNA | 735.2 | 61.9 | T |
+| 2 **TOP** | SNDK | 199.8 | 48.1 | F |
+| 3 **TOP** | MU | 194.4 | 58.6 | T |
+| 4 **TOP** | DELL | 163.5 | 50.8 | F |
 | 5 **TOP** | LITE | 131.3 | 59.7 | F |
 | 6 **TOP** | AMD | 109.3 | 55.9 | T |
-| 7 **TOP** | AAOI | 109.1 | 40.6 | F |
-| 8 **TOP** | VLO | 103.9 | 48.4 | T |
-| 9 **TOP** | MPC | 101.9 | 40.7 | T |
+| 7 **TOP** | AAOI | 109.1 | 40.5 | F |
+| 8 **TOP** | VLO | 103.9 | 48.3 | T |
+| 9 **TOP** | MPC | 101.9 | 40.6 | T |
 | 10 **TOP** | TXN | 90.9 | 52.7 | T |
-| 11 **TOP** | PSX | 88.0 | 44.0 | T |
+| 11 **TOP** | PSX | 88.0 | 44.1 | T |
 | 12 **TOP** | TGT | 80.3 | 44.2 | T |
-| 13 **TOP** | VIAV | 78.3 | 62.1 | F |
+| 13 **TOP** | VIAV | 78.3 | 61.6 | F |
 | 14 **TOP** | MRVL | 78.2 | 57.7 | F |
-| 15 **TOP** | NUE | 69.6 | 47.5 | T |
+| 15 **TOP** | NUE | 69.6 | 47.2 | T |
 | 16 **TOP** | ADI | 66.9 | 50.8 | F |
-| 17 **TOP** | CRWD | 65.8 | 52.0 | T |
+| 17 **TOP** | CRWD | 65.8 | 51.4 | T |
 | 18 **TOP** | ROKU | 65.7 | 61.0 | T |
-| 19 **TOP** | INTC | 58.9 | 47.7 | F |
-| 20 **TOP** | COP | 57.2 | 37.3 | T |
-| 21 **TOP** | MRK | 54.4 | 43.7 | T |
-| 22 **TOP** | ABNB | 53.9 | 52.0 | T |
-| 23  | AMAT | 52.7 | 48.0 | F |
-| 24  | PANW | 52.4 | 65.5 | T |
+| 19 **TOP** | INTC | 58.9 | 47.4 | F |
+| 20 **TOP** | COP | 57.2 | 37.6 | T |
+| 21 **TOP** | MRK | 54.4 | 44.5 | T |
+| 22 **TOP** | ABNB | 53.9 | 52.1 | T |
+| 23  | AMAT | 52.7 | 47.9 | F |
+| 24  | PANW | 52.4 | 65.3 | T |
 | 25  | COHR | 51.6 | 63.0 | F |
-| 26  | FDX | 50.1 | 44.3 | F |
+| 26  | FDX | 50.1 | 44.5 | F |
 | 27  | MAR | 49.4 | 35.7 | T |
 
 ## Joint long-term port — accumulate signals (oversold within an uptrend)
@@ -92,16 +92,16 @@ Watch-only — the agent can't trade the joint account, so this surfaces BUY/ADD
 **New long-term ideas you don't hold (oversold uptrends):**
 | Signal | Ticker | Theme | Price | RSI14 | RSI2 | vs 20d | vs 50d | mom12-1% | Value | Fair | Analysts | Disruption | Basis |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 🟢 oversold | KO | Other | 92.77 | 38.8 | 1.6 | -2.8% | -2.0% | 39.8 | FAIR -1% (HIGH) | 91.98 | +7% | STABLE [research: neutral] | steady | disruption: research 2026-12-16: GLP-1 drugs (about 20% of US households have a user) shift demand from full-sugar to zero/diet; Coca-Cola is adapting via zero-sugar (mid-teens % of soda volume), smaller packs and Fairlife protein (new plant +30% capacity in 2026). A mix shift, not obsolescence. |
-| 🟢 oversold | CME | Other | 305.87 | 42.2 | 1.6 | -2.7% | -0.0% | 11.6 | FAIR +6% (HIGH) | 325.92 | +8% | STABLE | steady |
-| 🟢 oversold | GILD | Other | 154.31 | 30.9 | 11.3 | -8.7% | -6.3% | 37.2 | EXPENSIVE -25% (LOW) | 115.43 | +13% | INNOVATING (quant STABLE) [research: innovating] | steady: business changed (margin 4% vs 40% 10-yr median): its own history is a weak yardstick | disruption: revenue flat (+3%/yr over 3 yrs); R&D 20% of revenue; research 2026-12-16: Twice-yearly lenacapavir (Yeztugo) is expanding HIV PrEP into a long-acting market: ~90% US payer coverage, ~$800M 2026 sales guide, once-weekly oral version under FDA review, generic supply into 24 low-income countries. Risk: proposed US HIV-prevention funding cuts. |
-| 🟢 oversold | LLY | Other | 1322.79 | 39.4 | 1.9 | -4.2% | -1.9% | 38.5 | RICH -17% (LOW) | 1097.08 | +14% | DISRUPTOR [research: disruptor] | steady: business changed (margin 52% vs 29% 10-yr median): its own history is a weak yardstick; its multiples disagree with each other | disruption: revenue +32%/yr over 3 yrs; analysts see revenue +41% next year; research 2026-12-16: Creating and leading the obesity-drug market: Zepbound held ~70% of new branded obesity scripts (Q4 2025), Lilly reportedly overtook Novo as market leader (Dec 2026), and oral orforglipron (Foundayo, launched Apr 2026, ~$1.6B 2026 consensus) widens it to pill users and a $50/mo Medicare pilot. |
-| 🟢 oversold | COST | Other | 1015.83 | 34.3 | 25.3 | -5.4% | -2.7% | 21.6 | RICH -19% (HIGH) | 825.83 | +12% | STABLE [research: neutral] | steady | disruption: research 2026-12-16: No obsolescence threat: e-commerce +20.9% in FY26 vs 8.4% comps, renewal 92.2% US/Canada; paid-member growth slowing (4.1% in Q3) while Walmart's membership income grows faster (+17%). Competition, not disruption. |
-| 🟢 oversold | CL | Other | 94.04 | 37.8 | 1.3 | -3.8% | -2.2% | 26.4 | RICH -12% (HIGH) | 82.7 | +11% | STABLE | steady |
-| 🟢 oversold | MAR | Other | 396.15 | 35.7 | 7.3 | -4.9% | -2.9% | 49.4 | EXPENSIVE -27% (HIGH) | 291.81 | -1% | STABLE | cyclical: analysts agree | disruption: revenue +20%/yr over 5 yrs; cyclical: judged on 5-yr trends |
-| 🟢 oversold | MDLZ | Other | 62.43 | 33.1 | 10.8 | -5.1% | -3.9% | 20.1 | DEEP VALUE +27% (HIGH) | 79.49 | +15% | AT RISK | **VALUE TRAP?** steady: analysts agree | disruption: gross margin down 11 pts vs 5-yr median (28%) |
-| 🟡 dip | COP | Energy | 126.92 | 37.3 | 71.9 | -5.1% | -8.6% | 57.2 | FAIR +0% (HIGH) | 126.45 | +24% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Pure upstream producer, most exposed to a post-2030 oil demand peak (IEA ~2029); demand still rising this decade, so the EV threat is not visible in its volumes yet. |
-| 🟡 dip | GD | Other | 359.91 | 45.3 | 16.4 | -1.4% | +0.6% | 4.1 | FAIR -1% (HIGH) | 356.58 | +13% | STABLE | steady | disruption: revenue +10%/yr over 3 yrs |
+| 🟢 oversold | KO | Other | 92.84 | 39.1 | 1.5 | -2.7% | -1.9% | 39.8 | FAIR -1% (HIGH) | 91.98 | +7% | STABLE [research: neutral] | steady | disruption: research 2026-12-16: GLP-1 drugs (about 20% of US households have a user) shift demand from full-sugar to zero/diet; Coca-Cola is adapting via zero-sugar (mid-teens % of soda volume), smaller packs and Fairlife protein (new plant +30% capacity in 2026). A mix shift, not obsolescence. |
+| 🟢 oversold | CME | Other | 305.05 | 41.3 | 1.6 | -3.0% | -0.3% | 11.6 | FAIR +6% (HIGH) | 325.92 | +8% | STABLE | steady |
+| 🟢 oversold | GILD | Other | 154.39 | 30.9 | 11.6 | -8.7% | -6.3% | 37.2 | EXPENSIVE -25% (LOW) | 115.43 | +13% | INNOVATING (quant STABLE) [research: innovating] | steady: business changed (margin 4% vs 40% 10-yr median): its own history is a weak yardstick | disruption: revenue flat (+3%/yr over 3 yrs); R&D 20% of revenue; research 2026-12-16: Twice-yearly lenacapavir (Yeztugo) is expanding HIV PrEP into a long-acting market: ~90% US payer coverage, ~$800M 2026 sales guide, once-weekly oral version under FDA review, generic supply into 24 low-income countries. Risk: proposed US HIV-prevention funding cuts. |
+| 🟢 oversold | LLY | Other | 1324.23 | 39.6 | 1.9 | -4.1% | -1.8% | 38.5 | RICH -17% (LOW) | 1097.08 | +14% | DISRUPTOR [research: disruptor] | steady: business changed (margin 52% vs 29% 10-yr median): its own history is a weak yardstick; its multiples disagree with each other | disruption: revenue +32%/yr over 3 yrs; analysts see revenue +41% next year; research 2026-12-16: Creating and leading the obesity-drug market: Zepbound held ~70% of new branded obesity scripts (Q4 2025), Lilly reportedly overtook Novo as market leader (Dec 2026), and oral orforglipron (Foundayo, launched Apr 2026, ~$1.6B 2026 consensus) widens it to pill users and a $50/mo Medicare pilot. |
+| 🟢 oversold | COST | Other | 1017.42 | 35.0 | 33.6 | -5.3% | -2.5% | 21.6 | RICH -19% (HIGH) | 825.83 | +12% | STABLE [research: neutral] | steady | disruption: research 2026-12-16: No obsolescence threat: e-commerce +20.9% in FY26 vs 8.4% comps, renewal 92.2% US/Canada; paid-member growth slowing (4.1% in Q3) while Walmart's membership income grows faster (+17%). Competition, not disruption. |
+| 🟢 oversold | CL | Other | 94.12 | 38.1 | 1.2 | -3.7% | -2.1% | 26.4 | RICH -12% (HIGH) | 82.7 | +11% | STABLE | steady |
+| 🟢 oversold | MDLZ | Other | 62.48 | 33.3 | 10.1 | -5.0% | -3.9% | 20.1 | DEEP VALUE +27% (HIGH) | 79.49 | +15% | AT RISK | **VALUE TRAP?** steady: analysts agree | disruption: gross margin down 11 pts vs 5-yr median (28%) |
+| 🟡 dip | COP | Energy | 127.07 | 37.6 | 72.7 | -5.0% | -8.5% | 57.2 | FAIR +0% (HIGH) | 126.45 | +24% | STABLE [research: neutral] | cyclical | disruption: commodity producer: revenue and margins follow the commodity price, not competitors; research 2026-11-09: Pure upstream producer, most exposed to a post-2030 oil demand peak (IEA ~2029); demand still rising this decade, so the EV threat is not visible in its volumes yet. |
+| 🟡 dip | GD | Other | 359.68 | 45.0 | 10.7 | -1.4% | +0.5% | 4.1 | FAIR -1% (HIGH) | 356.58 | +13% | STABLE | steady | disruption: revenue +10%/yr over 3 yrs |
+| 🟡 dip | MA | Other | 644.86 | 45.6 | 40.6 | -1.8% | +0.5% | 20.3 | FAIR +4% (HIGH) | 673.97 | +8% | INNOVATING (quant STABLE) [research: innovating] | steady | disruption: revenue +14%/yr over 3 yrs; research 2026-10-28: Positioning to own agentic and stablecoin rails rather than be bypassed: Agent Pay / Agent Pay for Machines (June 2026, cards + A2A + stablecoins), BVNK stablecoin infrastructure deal (~$1.8B, Mar 2026), instant clearing. Open stablecoin protocols (x402) are the bypass risk; card volumes still rising. |
 
 _The technical screen is the SIGNAL (oversold within an uptrend); the valuation grade says whether the price is cheap for that business, and the disruption grade says whether the business itself is under threat. Confirm each with the news/thesis (HARD RULE 7) before buying: a name can sit below its own history because its future really is worse._
 
@@ -133,18 +133,18 @@ Underlyings only, drawn from the quality grade: CALLS on top-graded leaders, PUT
 |---|---|---|---|
 | REGN | 28.3 | 61.5 |  |
 | AMGN | 40.2 | 53.5 |  |
-| PG | 18.3 | 52.0 |  |
+| PG | 18.3 | 52.1 |  |
 | ROKU | 45.6 | 61.0 |  |
-| MRNA | 591.9 | 62.4 |  |
+| MRNA | 591.9 | 61.9 |  |
 
 **Puts (bearish — downtrend < 200MA):**
 | Ticker | mom12-1% | RSI14 | Spec |
 |---|---|---|---|
 | IREN | -56.8 | 41.1 | SPEC |
-| APLD | -41.3 | 41.5 | SPEC |
-| FCEL | -2.6 | 40.8 | SPEC |
-| ASTS | -59.6 | 42.4 | SPEC |
-| NNE | -67.5 | 32.0 | SPEC |
+| APLD | -41.3 | 41.2 | SPEC |
+| FCEL | -2.6 | 41.1 | SPEC |
+| ASTS | -59.6 | 41.8 | SPEC |
+| NNE | -67.5 | 31.7 | SPEC |
 
 ---
 _Read-only. No positions checked, no trades placed. Bring this into a session to act with live quotes and per-order approval._
