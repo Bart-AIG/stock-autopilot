@@ -1,28 +1,7 @@
 {
   "_note": "RE-BUY WATCH for the JOINT account (set 2026-10-08, Ryan live turn: selling CRCL, WULF and APLD and watching them for buy-back signals). Run by the Quality @ 200-day routine, prompt v3 step 4b. Each name owns 3 Robinhood alerts (reclaim 50-day, reclaim 200-day, daily MACD above signal) outside the quality watch's 15-slot cap. Only a live Ryan turn adds a name. risk_watch.grade() skips these alert ids. Kept in its own file so the quality watch's state overwrite can never drop it.",
-  "updated_utc": "2026-12-14T20:35Z",
-  "names": {
-    "COHR": {
-      "watch_type": "dip_buy",
-      "sale_confirmed": true,
-      "sold_date": null,
-      "sold_price": null,
-      "added_utc": "2026-11-20T15:43Z",
-      "expires": "2027-03-20",
-      "prev_stage": "EARLY",
-      "stage": "EARLY",
-      "wash_clear": "2026-12-24",
-      "wash_note": "COHR itself was sold 2026-11-23 at a -$313 loss (wash_sale_watch.json lockout, clear 2026-12-24); COHX (2x COHR) also carries a lockout to 2026-12-21.",
-      "alerts": {
-        "reclaim_200d": {
-          "alert_id": "8320437a-e307-4604-a32e-807b9b41317b",
-          "condition_type": "price_above_sma",
-          "created_utc": "2026-11-20T15:43Z"
-        }
-      },
-      "_note": "DIP-BUY WATCH, not a buy-back (Ryan, live turn 2026-11-20: 'Help me track when soxx, MU and coherent are good buys based on tried to estimate a bottom and change in momentum'). Never sold, so sale_confirmed is set true with no sale; the routine's step 4b then tracks the stage and re-arms alerts, and drops the name once Ryan holds it in joint. Bottom estimate = setups.json prebreakout score (built because report.py reads these names). MACD was already above signal at setup (fading), so no MACD alert yet; the routine adds one once MACD drops below."
-    }
-  },
+  "updated_utc": "2026-12-17T20:29Z",
+  "names": {},
   "_bought_back": {
     "OKLO": {
       "detected_utc": "2026-10-16T19:30Z",
@@ -63,6 +42,13 @@
       "now_held": 30,
       "avg_buy_price": 125.55,
       "note": "Dip-buy watch name, bought 10 sh 2026-11-24 20:56Z @ $128.63 and 20 sh 2026-11-25 17:56Z @ $124.01 while stage WAIT; SOXL loss sales (clear 2026-12-26) make SOXX a possible substantially-identical wash. Watch removed, 3 alerts deleted."
+    },
+    "COHR": {
+      "detected_utc": "2026-12-17T20:29Z",
+      "watch_type": "dip_buy",
+      "now_held": 15,
+      "avg_buy_price": 260.5,
+      "note": "Dip-buy watch (never sold). Joint now holds 15 sh avg $260.50 (bought before today; not held at the 12-16 run). Last stage EARLY. Watch removed, reclaim-200d alert 8320437a deleted. COHR's own wash-sale lockout (loss sale 2026-11-23) ran to 2026-12-24, so this buy falls inside it: that loss is deferred into the new shares."
     }
   }
 }
