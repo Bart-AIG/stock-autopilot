@@ -15520,6 +15520,63 @@
       "tape": "QQQ 666.26, TQQQ 51.27 at 20:19Z.",
       "why_flat": "LEVX: catch-up slot already handled by sibling, TQQQ in band. BBW: 20:00Z candle already processed, next closes 20:30Z. Swing sleeves: run started 15:18 ET, before the window. Options: none open.",
       "duties": "Drawdown reading written. Daily report already on master. PCS: v22 paste-pending, no PCS action on v21."
+    },
+    {
+      "run_utc": "2026-12-17T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-17",
+      "headline": "15:31 ET decision-window run (prompt v21): SWING_M sold PANW/VLO/MPC (legs off), bought TGT $83.86 (IBS leg on), kept MRNA (IBS); SWING_Q flat (QQQ < 200d); LEVX TQQQ day in band; BBW NVDL 20:15Z candle no signal.",
+      "reconciliation": "ZERO DRIFT before orders: MPC/MRNA/VLO/PANW swing_m + TQQQ levx 7.051592 sh; no options; no sibling orders since 20:20Z. total $3,678.12, ubp $2,955.64; sleeve money $3,678.12 (user 0), base $3,494.21, deployable $2,771.73. U 16.98, R 132.51; index 0.947918, dd -7.25%, action none.",
+      "tape": "QQQ 665.87 (sma200 686.79), SOXX 147.63, TQQQ 51.1952, SOXL 44.595, NVDL 11.1699 at 20:31Z.",
+      "decide": {
+        "swing_q": "QLD target 0 (below 200d; rsi2 91.5, ibs 0.958)",
+        "MRNA": "keep, IBS on (ibs 0.151), target 83.86",
+        "TGT": "buy, IBS on, target 83.86",
+        "PANW": "sell (ibs 0.975)",
+        "VLO": "sell (rsi2 89.6 > sma5; ibs 0.949)",
+        "MPC": "sell (> sma5; ibs 0.943)",
+        "MU/DELL/WDC/AMD/CRWD": "0"
+      },
+      "orders": [
+        {
+          "sym": "PANW",
+          "side": "sell",
+          "qty": 0.228301,
+          "avg": 465.425,
+          "id": "6b2446bd-66b1-4c11-92a0-0cad35ba7dca",
+          "state": "filled",
+          "pnl": 2.38
+        },
+        {
+          "sym": "VLO",
+          "side": "sell",
+          "qty": 0.302324,
+          "avg": 348.0885,
+          "id": "6b2446bf-391d-4924-9b95-5a64932280c0",
+          "state": "filled",
+          "pnl": 4.82
+        },
+        {
+          "sym": "MPC",
+          "side": "sell",
+          "qty": 0.141636,
+          "avg": 353.1924,
+          "id": "6b2446c0-eef3-440a-b8a8-008692cad4b5",
+          "state": "filled",
+          "pnl": -2.34
+        },
+        {
+          "sym": "TGT",
+          "side": "buy",
+          "usd": 83.86,
+          "qty": 0.5162,
+          "avg": 162.4561,
+          "id": "6b2446c5-ee0f-483b-a500-b86b27b86bb9",
+          "state": "filled"
+        }
+      ],
+      "why_flat_other": "LEVX day: 15:30 check holds TQQQ, target $349.42 vs held ~$361 (1.03x, in band); SOXL 0. BBW: no signal. Options: none.",
+      "duties": "Trade approvals off; TGT tradable/fractional. All orders filled by 20:32Z (fill check ok). Daily report amended. PCS: v22 paste-pending, no PCS action on v21."
     }
   ]
 }
