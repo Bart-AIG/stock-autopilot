@@ -1,4 +1,4 @@
-# Perfection watch: 3:22 pm CT Thu Dec 17
+# Perfection watch: 5:03 pm CT Thu Dec 17
 
 16 names priced for perfection or beyond, 40 stretched, out of 218 graded. Prices at the close. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
 
@@ -26,7 +26,7 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 | CCJ | PRICED FOR PERFECTION | 67.82 | 71.94 | 95.51 | 68.07 (+0%) | own-history fair value 37 (-45%) | ERN 2027-02-12 |
 | DELL | PRICED FOR PERFECTION | 349.44 | 389.96 | 366.54 | 376.18 (+8%) | own-history fair value 195.47 (-44%) | SLEEVE LONG |
 | HON | PRICED FOR PERFECTION | 221.11 | 221.38 | 227.43 | 237.32 (+7%) | forward target 117.33 (-47%) | ERN 2027-02-04 |
-| INTC | PRICED FOR PERFECTION | 58.598 | 69.37 | 88.51 | 63.06 (+8%) | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
+| INTC | PRICED FOR PERFECTION | 58.59 | 69.37 | 88.51 | 63.06 (+8%) | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
 | TSLA | PRICED FOR PERFECTION | 376.03 | 381.24 | 379.13 | 424.76 (+13%) | forward target 375.53 (-0%); own-history fair value 229.36 (-39%) | ERN 2027-01-27 |
 
 ## Priced for perfection or beyond
@@ -45,7 +45,7 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 | DELL | PRICED FOR PERFECTION | `H . . . R` | 44% above its own 10-yr valuation history; run-up: +161% in 12 months | 349.44 | BROKEN | 389.96 (+12%) | 278.02 (-20%) | 376.18 | own-history fair value 195.47 (-44%) | SLEEVE LONG |
 | HON | PRICED FOR PERFECTION | `. I F . .` | price needs 18%/yr FCF growth for 10 yrs vs 3% shown/expected; 47% above next year's numbers at its own 5-yr multiples | 221.11 | BROKEN | 221.38 (+0%) | 212.64 (-4%) | 237.32 | forward target 117.33 (-47%) | ERN 2027-02-04 |
 | IBM | PRICED FOR PERFECTION | `H . . S .` | 36% above its own 10-yr valuation history; 0% above the consensus analyst target | 270.82 | INTACT | 249.21 (-8%) | 223.88 (-17%) | 286.19 | analyst consensus 269.94 (-0%); 200-day 245.45 (-9%); own-history fair value 173.33 (-36%) | ERN 2027-01-27 |
-| INTC | PRICED FOR PERFECTION | `? I F . .` | price needs 24%/yr FCF growth for 10 yrs vs 17% shown/expected; 41% above next year's numbers at its own 5-yr multiples | 58.598 | BROKEN | 69.37 (+18%) | 51.28 (-12%) | 63.06 | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
+| INTC | PRICED FOR PERFECTION | `? I F . .` | price needs 24%/yr FCF growth for 10 yrs vs 17% shown/expected; 41% above next year's numbers at its own 5-yr multiples | 58.59 | BROKEN | 69.37 (+18%) | 51.28 (-12%) | 63.06 | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
 | LASR | PRICED FOR PERFECTION | `H . F . .` | 44% above its own 10-yr valuation history; 48% above next year's numbers at its own 5-yr multiples | 43.46 | BROKEN | 37.98 (-13%) | 32.28 (-26%) | 43.46 | own-history fair value 24.11 (-44%); forward target 22.4 (-48%) |  |
 | NUE | PRICED FOR PERFECTION | `H . F . .` | 31% above its own 10-yr valuation history; 18% above next year's numbers at its own 5-yr multiples | 253.73 | CRACKING | 257.25 (+1%) | 239.66 (-6%) | 274.16 | 200-day 236.29 (-7%); forward target 206.71 (-18%); own-history fair value 174.55 (-31%) | ERN 2027-01-25 |
 | TSLA | PRICED FOR PERFECTION | `H I . . .` | 39% above its own 10-yr valuation history; price needs 48%/yr FCF growth for 10 yrs vs 25% shown/expected | 376.03 | BROKEN | 381.24 (+1%) | 345.82 (-8%) | 424.76 | forward target 375.53 (-0%); own-history fair value 229.36 (-39%) | ERN 2027-01-27 |
