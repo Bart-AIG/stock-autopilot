@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-17T20:35Z",
+  "updated_utc": "2026-12-17T20:49Z",
   "positions": [
     {
       "symbol": "MRNA",
@@ -19,41 +19,6 @@
       "order_id": "6b19babc-d3aa-486d-8336-9dde612df25c",
       "filled_utc": "2026-12-09T20:31:57.073Z",
       "cost_usd": 100.79
-    },
-    {
-      "symbol": "TQQQ",
-      "sleeve": "levx",
-      "signal_symbol": "QQQ",
-      "entry_date": "2026-12-17",
-      "entry_price": 49.3463,
-      "shares": 7.051592,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "DAY"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b23f958-4124-4ff6-ac3c-a19addabde69",
-      "filled_utc": "2026-12-17T15:01:44.864Z",
-      "cost_usd": 347.97
-    },
-    {
-      "symbol": "TGT",
-      "sleeve": "swing_m",
-      "signal_symbol": "TGT",
-      "entry_date": "2026-12-17",
-      "entry_price": 162.4561,
-      "shares": 0.5162,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "IBS"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b2446c5-ee0f-483b-a500-b86b27b86bb9",
-      "filled_utc": "2026-12-17T20:32:05.451Z",
-      "cost_usd": 83.86,
-      "_note": "Bought by the 15:31 ET window run: decide() hold_through_close=true, IBS leg still on from the 12-16 close (the 12-16 15:46 run sold it at intraday IBS 0.833)."
     }
   ],
   "_resolved_flags": [
@@ -3648,6 +3613,33 @@
       ],
       "exit_reason": "decision window 15:31 ET: sleeves.decide hold_through_close=false; IBS 0.975 > 0.8; RSI2 not on",
       "closed_by": "agentic"
+    },
+    {
+      "symbol": "TGT",
+      "sleeve": "swing_m",
+      "signal_symbol": "TGT",
+      "entry_date": "2026-12-17",
+      "entry_price": 162.4561,
+      "shares": 0.5162,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "IBS"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b2446c5-ee0f-483b-a500-b86b27b86bb9",
+      "filled_utc": "2026-12-17T20:32:05.451Z",
+      "cost_usd": 83.86,
+      "exit_price": 162.8,
+      "exit_utc": "2026-12-17T20:46:38.509Z",
+      "exit_order_id": "6b244a2e-2fd7-4369-b657-ee4e8a8fe651",
+      "proceeds_usd": 84.04,
+      "pnl_usd": 0.18,
+      "legs_off": [
+        "IBS"
+      ],
+      "exit_reason": "decision window 15:46 ET re-run: sleeves.decide hold_through_close=false; intraday IBS 0.897 > 0.8 (was <= 0.8 at the 15:31 run that bought it)",
+      "closed_by": "agentic"
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3733,21 +3725,21 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9479175851388821,
+      "index": 0.9476572899987045,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.25,
+      "drawdown_pct": -7.28,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-17T20:33:00Z",
-        "sleeve_pnl": 149.49,
-        "realized": 132.51,
-        "unrealized": 16.98,
-        "sleeve_money": 3678.12,
-        "total_value": 3678.12,
+        "utc": "2026-12-17T20:48:30Z",
+        "sleeve_pnl": 148.48,
+        "realized": 149.32,
+        "unrealized": -0.84,
+        "sleeve_money": 3677.03,
+        "total_value": 3677.03,
         "user_value": 0.0
       },
       "marks": {
