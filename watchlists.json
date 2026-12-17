@@ -1,22 +1,27 @@
 {
   "_note": "Agent-managed Robinhood watchlists (Ryan, live turn 2026-10-13: replace his hand-kept lists; archive+empty the general ones, keep theme lists and add grades). A run may add/remove symbols ONLY on list ids under 'managed'. 'themes' are Ryan's lists: read-only, symbols cached here so report.py grades them. 'emptied' are his old general lists, archived in watchlist_archive.json; Ryan deletes the empty shells in-app (the connector has no delete-watchlist tool). Synced by the Quality @ 200-day routine step 4d (docs/quality-watch-prompt.md v6). The 6th list, Wash-Sale Lockout, was added 2026-10-23 (Ryan's live turn) and mirrors wash_sale_watch.json. Code: watchlists.py.",
-  "updated_utc": "2026-12-16T20:35Z",
+  "updated_utc": "2026-12-17T20:40Z",
   "managed": {
     "joint_holdings": {
       "list_id": "61ed5a36-2dc3-4c70-9b72-7109291efe08",
       "name": "Joint Holdings",
       "symbols": [
-        "SKHY",
-        "NBIS",
-        "IREN",
-        "APLD",
-        "NVDA",
-        "QQQI",
-        "HTEC",
-        "QQQ",
         "AMZN",
-        "META",
+        "ANT",
+        "APLD",
         "CBRS",
+        "CDNS",
+        "COHR",
+        "HTEC",
+        "IREN",
+        "LIS",
+        "META",
+        "NBIS",
+        "NVDA",
+        "QQQ",
+        "QQQI",
+        "SKHY",
+        "SPCX",
         "SPY"
       ]
     },
@@ -25,28 +30,26 @@
       "name": "Buy Zone - Quality at 200d",
       "symbols": [
         "EOG",
+        "WES",
         "CDNS",
-        "MU",
         "AFRM",
-        "MPWR",
-        "TXN",
+        "MTSI",
         "BAM",
         "APA",
         "PAC",
+        "SEIC",
         "SPG",
         "MSFT",
-        "WPM",
         "ADSK",
-        "SEIC",
-        "WES"
+        "AEM",
+        "NEM",
+        "WPM"
       ]
     },
     "rebuy": {
       "list_id": "d2c24cbf-c2a1-4208-bc8d-12c96a0a6860",
       "name": "Re-buy Watch",
-      "symbols": [
-        "COHR"
-      ]
+      "symbols": []
     },
     "sleeves": {
       "list_id": "4f2cbd9f-6242-42b1-93e2-f55086c8c89d",
@@ -84,11 +87,6 @@
       "list_id": "1157392b-3de8-4c99-a457-e008f14f3d93",
       "name": "Wash-Sale Lockout",
       "symbols": [
-        "BBAI",
-        "CGC",
-        "RUN",
-        "STRL",
-        "TLRY",
         "AAOX",
         "CBRS",
         "BE",
@@ -112,7 +110,6 @@
         "GEV",
         "MELI",
         "MU",
-        "MUU",
         "NOW",
         "NU",
         "SOXL",
@@ -121,7 +118,8 @@
         "CDNS",
         "RBRK",
         "GOOGL",
-        "QQQI"
+        "QQQI",
+        "MUU"
       ]
     }
   },
