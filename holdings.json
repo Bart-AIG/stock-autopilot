@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-18T18:03Z",
+  "updated_utc": "2026-12-18T18:21Z",
   "positions": [
     {
       "symbol": "MRNA",
@@ -19,55 +19,6 @@
       "order_id": "6b19babc-d3aa-486d-8336-9dde612df25c",
       "filled_utc": "2026-12-09T20:31:57.073Z",
       "cost_usd": 100.79
-    },
-    {
-      "symbol": "MUU",
-      "sleeve": "options",
-      "asset": "option",
-      "placed_agent": "user",
-      "option_id": "e4efd3ef-1114-436b-ab50-f2649db1eb14",
-      "option_type": "call",
-      "strike": 15.25,
-      "expiration_date": "2026-12-18",
-      "contracts": 26,
-      "entry_date": "2026-12-17",
-      "entry_premium_blended": 0.155769,
-      "total_cost_basis_usd": 405.0,
-      "max_loss": 405.0,
-      "lots": [
-        {
-          "qty": 2,
-          "price": 2.05,
-          "cost_usd": 410.0,
-          "filled_utc": "2026-12-17T20:51:38.174Z",
-          "order_id": "6b244b59-8092-4194-9594-8e1c47d1a22e"
-        },
-        {
-          "qty": 25,
-          "price": 0.08,
-          "cost_usd": 200.0,
-          "filled_utc": "2026-12-18T16:46:18.773Z",
-          "order_id": "6b2561a3-ef95-48ec-8a85-d175c9c87363"
-        }
-      ],
-      "partial_closes": [
-        {
-          "qty": 1,
-          "price": 2.3,
-          "proceeds_usd": 230.0,
-          "realized_pnl_usd": 25.0,
-          "filled_utc": "2026-12-17T20:59:06.716Z",
-          "order_id": "6b244d1a-74ed-424f-a3ee-8497b0a9d0b9"
-        }
-      ],
-      "_note": "Ryan's own (placed_agent user, not agent-initiated): bought 2 @ 2.05 at 20:51Z, sold 1 @ 2.30 at 20:59Z. Detected by the 16:01 ET post-bell run; agent records and notifies once, never closes. Expires 2026-12-18 (broker sellout 20:30Z). He also has an open order to BUY 1 MUU 2026-12-24 19C @ 0.95 (id 6b244d49-f721-4288-90ef-36827636f5d5, gfd, placed 20:59:53Z, unfilled at 21:02Z). 2026-12-18: he bought 11 more @ 0.08 (16:38-16:46Z) on a gfd limit to buy 25 @ 0.08 (id 6b2561a3; all 25 filled by 17:01Z); his sell 1 @ 2.50 gfd (id 6b245b00) still open; the 12-24 19C order was cancelled. lots[0] corrected to the order's 2 contracts (410); open basis = 1 @ 2.05 + 25 @ 0.08 = $405 (broker avg 15.577c). 17:01Z: he has 18 contracts pending sell.",
-      "_current_state": {
-        "utc": "2026-12-18T18:02Z",
-        "contracts": 26,
-        "pending_sell": 26,
-        "pending_sell_order": "6b257280-93b0-4ed9-b68d-08c84222267c (26 @ 0.15 gfd, placed 17:50:56Z; his 18 @ 0.20 order cancelled 17:50:40Z)",
-        "source": "get_option_positions/get_option_orders"
-      }
     },
     {
       "symbol": "TQQQ",
@@ -3742,6 +3693,55 @@
       ],
       "exit_reason": "decision window 15:46 ET re-run: sleeves.decide hold_through_close=false; intraday IBS 0.897 > 0.8 (was <= 0.8 at the 15:31 run that bought it)",
       "closed_by": "agentic"
+    },
+    {
+      "symbol": "MUU",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "e4efd3ef-1114-436b-ab50-f2649db1eb14",
+      "option_type": "call",
+      "strike": 15.25,
+      "expiration_date": "2026-12-18",
+      "contracts": 26,
+      "entry_date": "2026-12-17",
+      "entry_premium_blended": 0.155769,
+      "total_cost_basis_usd": 405.0,
+      "max_loss": 405.0,
+      "lots": [
+        {
+          "qty": 2,
+          "price": 2.05,
+          "cost_usd": 410.0,
+          "filled_utc": "2026-12-17T20:51:38.174Z",
+          "order_id": "6b244b59-8092-4194-9594-8e1c47d1a22e"
+        },
+        {
+          "qty": 25,
+          "price": 0.08,
+          "cost_usd": 200.0,
+          "filled_utc": "2026-12-18T16:46:18.773Z",
+          "order_id": "6b2561a3-ef95-48ec-8a85-d175c9c87363"
+        }
+      ],
+      "partial_closes": [
+        {
+          "qty": 1,
+          "price": 2.3,
+          "proceeds_usd": 230.0,
+          "realized_pnl_usd": 25.0,
+          "filled_utc": "2026-12-17T20:59:06.716Z",
+          "order_id": "6b244d1a-74ed-424f-a3ee-8497b0a9d0b9"
+        }
+      ],
+      "_note": "Ryan's own (placed_agent user, not agent-initiated): bought 2 @ 2.05 at 20:51Z, sold 1 @ 2.30 at 20:59Z. Detected by the 16:01 ET post-bell run; agent records and notifies once, never closes. Expires 2026-12-18 (broker sellout 20:30Z). He also has an open order to BUY 1 MUU 2026-12-24 19C @ 0.95 (id 6b244d49-f721-4288-90ef-36827636f5d5, gfd, placed 20:59:53Z, unfilled at 21:02Z). 2026-12-18: he bought 11 more @ 0.08 (16:38-16:46Z) on a gfd limit to buy 25 @ 0.08 (id 6b2561a3; all 25 filled by 17:01Z); his sell 1 @ 2.50 gfd (id 6b245b00) still open; the 12-24 19C order was cancelled. lots[0] corrected to the order's 2 contracts (410); open basis = 1 @ 2.05 + 25 @ 0.08 = $405 (broker avg 15.577c). 17:01Z: he has 18 contracts pending sell.",
+      "exit_price": 0.15,
+      "exit_utc": "2026-12-18T18:17:09.238Z",
+      "exit_order_id": "6b257280-93b0-4ed9-b68d-08c84222267c",
+      "proceeds_usd": 390.0,
+      "pnl_usd": -15.0,
+      "closed_by": "user",
+      "exit_reason": "Ryan sold all 26 @ 0.15 himself (gfd limit placed 17:50:56Z, filled 18:17:09Z). Open basis $405 -> -$15 on the 26; with the 12-17 partial (+$25) the trade netted +$10."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3827,22 +3827,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9480807765654065,
+      "index": 0.9482210893013988,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.24,
+      "drawdown_pct": -7.22,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-18T18:18:00Z",
-        "sleeve_pnl": 149.32,
+        "utc": "2026-12-18T18:19:30Z",
+        "sleeve_pnl": 149.66,
         "realized": 149.63,
-        "unrealized": -0.31,
-        "sleeve_money": 2297.35,
-        "total_value": 3525.35,
-        "user_value": 1228.0
+        "unrealized": 0.03,
+        "sleeve_money": 2687.04,
+        "total_value": 3577.04,
+        "user_value": 890.0
       },
       "marks": {
         "day": "2026-12-18",
