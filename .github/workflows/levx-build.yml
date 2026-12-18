@@ -5,9 +5,19 @@ name: LEVX inputs build
 # session. Needs the FMP key, so it runs here. Read-only analysis: it never touches the
 # ledger or any account. Harmless while levx.W_LEVX is 0.0 (the sleeve is not live).
 #
-# Three scheduled attempts each weekday morning, like the sleeves build. Idempotent.
+# Triggers (CLAUDE.md: GitHub's own cron runs hours late here, so never rely on `schedule:`):
+#   workflow_run   THE MORNING TRIGGER. Runs right after every "Sleeves state build" on master,
+#                  which cron-job.org fires on time (~09:15 ET), so the DAY leg has today's
+#                  inputs by 10:00 ET. Added 2026-12-18: the 12-17 cron runs all landed before
+#                  the close (18:04-20:35Z) and the 12-18 ones had not landed by 09:31 ET, so
+#                  levx.py decide read stale inputs (targets 0) until a manual dispatch.
+#   schedule       late fallbacks only. Idempotent.
 
 on:
+  workflow_run:
+    workflows: ["Sleeves state build"]
+    types: [completed]
+    branches: [master]
   schedule:
     - cron: '45 12 * * 1-5'
     - cron: '45 13 * * 1-5'
