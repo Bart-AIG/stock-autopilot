@@ -15928,6 +15928,15 @@
       "growth_paper": "$256.98 vs $252.17 cost (+1.91%).",
       "execution_fidelity": "All decision-window runs fired Mon-Thu (15:31 + 15:46 ET) and executed decide() as printed. Missed slot: 12-17 16:01Z (11:01 ET); 11:16 run applied the 11:00 LEVX check, no exit due. No late exits, no stale DAY entries, no null targets, no DAY position carried overnight. 12-18 LEVX inputs were stale at the open (GitHub-cron builds ran pre-close 12-17); hand-dispatched build landed 14:32Z before any decision.",
       "best_worst": "Best: 12-17 LEVX DAY TQQQ in 49.3463 (-1.8 bp slip) out 51.015, +3.38%. Worst: TGT crossing IBS 0.8 between the 15:31 and 15:46 runs on 12-16 and 12-17 (-$8.96, +$0.18); standing ban, no rule change."
+    },
+    {
+      "run_utc": "2026-12-18T20:19Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-18",
+      "headline": "Concurrent duplicate of the 15:16 ET slot (prompt v21). The sibling run had already landed this slot's work on master (#4517, 20:18:24Z): LEVX/BBW checks, drawdown, daily report, provisional Friday review. No orders.",
+      "reconciliation": "ZERO DRIFT vs broker at 20:19Z: MRNA 0.403208, TQQQ 4.10111; total $3,495.61, ubp $2,368.65, options $810 (Ryan's SOXX puts). Only agent order since 18:00Z is the 18:01Z TQQQ trim, already recorded.",
+      "why_flat": "Sibling covered LEVX 15:16 catch-up and BBW 20:00Z candle; run started 15:18 ET, before the 15:20 swing window (the 15:31 run decides).",
+      "duties": "No second drawdown write (sibling's 20:16Z reading current). Nothing else due."
     }
   ]
 }
