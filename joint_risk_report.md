@@ -1,51 +1,54 @@
-RISK RED (9) - SPY back above 729 overnight-to-open but HYG, KRE, QQQ/SPY 50-days still broken; margin $28.2k
+RISK RED (9) - you bought NVDA and NU today on margin (+$4.9k, now $33.1k); both grade WEAK, Stage 4 still says margin to zero
 
-**Joint risk watch, 2026-12-21 14:40Z (9:40 am ET), first run of the week.** RED, score 9 (down from 11 on Friday). This is advisory only: nothing was placed, and every trade below is for you to place in-app.
+**Joint risk watch, 2026-12-21 15:41Z (10:41 am ET).** RED, score 9 (no change since 9:40). This is advisory only. Nothing was placed, and every trade below is for you to place in-app.
 
-## What fired / changed since Friday's close
-- **SPY < 729 fired at 13:50Z (8:50 am ET, pre-market, at 727.39), then SPY reclaimed it at the open.** It is now 730.91, 0.26% above. That drops it out of the score (-2). A close back under 729 puts it back in.
-- **QQQ > 677 fired at 14:39Z.** That is your advisory Step-2 sell-into-strength trigger. QQQ is 677.32, still 0.12% under its 50-day (678.13).
-- **ANT is no longer in the joint account** (10 sh held on Friday). It is down 8.5% today at 141.87.
-- **Margin $28,235** (Friday $29,774). Account $63,861 against $92,096 of holdings is about 1.44x leverage. **Stage 4 of the ladder still says take margin to zero.**
-- Not risk benchmarks, not scored: APA and EOG crossed above their 200-day averages (quality watch), and MU went below its 200-day (pre-market).
+## What changed since 9:40 am ET
+- **New buys this morning: NVDA 25 sh @ $142.62 (~$3,566) and NU 100 sh @ $12.88 (~$1,288).** Margin went from $28,235 to **$33,089 (+$4,854)**, the same amount, so both were bought with borrowed money. Holdings are $96,659 against $63,598 of account value, about 1.52x leverage.
+- **Both new names grade WEAK:** each is under its 50- and 200-day average, NVDA is -40% off its 1-yr high and NU -32%.
+  - **NVDA thesis: weakened.** The business numbers are strong (revenue +106% YoY last reported quarter, net margin 62%), but the stock fell about 50% from its October record on a late 10-Q with disclosed internal-control weaknesses, Senate scrutiny of Huang, price-target cuts (UBS $170, Citi $190, Baird $154) and the wider AI unwind. Earnings Feb 24 (unconfirmed).
+  - **NU thesis: intact.** It reported record quarterly profit and announced a $2B buyback on Dec 9. Brazil political and currency risk is the main concern. Average analyst target is about $17.9. Earnings Feb 24 (unconfirmed).
+- **Wash sales:** you sold NVDA at a $77 loss on Dec 4 and NU at a $1.87 loss on Dec 10. Today's buys wash those losses, which get added to the new cost basis, so nothing is lost for good in a taxable account. Selling either one at a loss before Jan 20 starts a new 30-day window if you buy it back.
+- No alert fired since 9:40. The market move is small: QQQ 675.53 (-0.2%), SPY 731.20 (+0.5%).
 
-## Benchmarks (live, 14:41Z)
+## Benchmarks (live, 15:41Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| SPY < 729 | 729 | 730.91 | cleared, 0.26% above |
-| HYG < 76.35 | 76.35 | 76.015 | broken (2), 0.44% under |
-| QQQ < 50-day | 678.13 | 677.32 | broken (1), 0.12% under |
-| SPY < 50-day | 742.00 | 730.91 | broken (1), 1.5% under |
-| QQQ < 704.88 / 733 | | 677.32 | broken (2+1) |
-| KRE < 65.25 | | 60.61 | broken (2), 7.1% under |
-| QQQ < 666 | | 677.32 | cleared, 1.7% above |
-| IEF > 91.10 | | 90.70 | cleared, 0.44% under |
-| VIX 22/26/32, VIXY > 21.15 | | 17.46 / 18.16 | cleared |
-| TIP < 102.85 / IEF < 88.95 | | 104.08 / 90.70 | 1.2% / 2.0% away |
-| QQQ < 20-day | 648.34 | 677.32 | cleared, 4.5% above |
-| USO > 163.80 | | 137.91 | far |
+| HYG < 76.35 | 76.35 | 76.01 | broken (2), 0.45% under |
+| QQQ < 50-day | 678.13 | 675.53 | broken (1), 0.38% under |
+| SPY < 50-day | 742.00 | 731.20 | broken (1), 1.5% under |
+| QQQ < 704.88 / 733 | | 675.53 | broken (2+1) |
+| KRE < 65.25 | | 60.26 | broken (2), 7.6% under |
+| SPY < 729 | 729 | 731.20 | cleared, 0.30% above |
+| QQQ < 666 | | 675.53 | cleared, 1.4% above |
+| IEF > 91.10 / < 88.95 | | 90.69 | cleared |
+| VIX 22/26/32, VIXY > 21.15 | | 17.27 / 18.24 | cleared |
+| TIP < 102.85 | | 104.07 | 1.2% away |
+| QQQ < 20-day | 648.34 | 675.53 | cleared |
 
-**Crack watch: 0 RED.** LQD/IEF 20-day -0.03% (GREEN), HYG/IEF -0.78% (GREEN). 10-yr about 4.85% (CAUTION, last confirmed Dec 14-15; IEF -0.3% this morning). AI-issuer IG spreads are reported near 115 bp (CAUTION band), with no same-day report of a pulled, cut or thinly covered hyperscaler deal. No equity/credit divergence.
-**Rally check: OK** (stale: data as of Dec 17).
+**Crack watch: 0 RED** (unchanged from 9:40). **Rally check: OK** (data as of Dec 18).
 
 ## Ladder
-Stage 4 (QQQ < 700, below the 50-day) is reached. Its first instruction is still **margin to zero**. Tranche 2 is recorded as done; the next tranche is QQQ 600.
+Stage 4 (QQQ < 700, below the 50-day) holds. Its first instruction is **margin to zero**. Today's buys moved the margin the other way. Tranche 2 is recorded as done; the next tranche is QQQ 600.
 
 ## Holdings health
-- **WEAK:** NFLX, APLD, IREN, NBIS (all under their 50- and 200-day averages; NBIS -5.5% today).
+- **WEAK:** NVDA (new), NU (new), NFLX, APLD, IREN, NBIS.
 - **WATCH:** SPY, QQQ, QQQI, SKHY, CDNS, CBRS.
 - **OK:** AMZN, META, SPCX, HTEC, LIS.
-- No holding reports earnings within 14 days (next: APLD Jan 6, unconfirmed).
+- No holding reports within 14 days (next: APLD Jan 6, unconfirmed).
 
-## Sell list (to clear the $28.2k of margin; for you to place in-app)
-1. **NBIS**, all 47 sh (~$4,716), +6.6%. Thesis **weakened**: November guidance cut and data-center delays, -65% off its high. WEAK.
-2. **NFLX**, all 100 sh (~$6,245), +1.0% (bought Dec 18, short-term). Thesis **weakened**: growth slowing +18% → +16% → +13%, -42% off its high. WEAK. Reports Jan 21.
-3. **APLD**, all 200 sh (~$2,372), +7.9%. Thesis **weakened**: net margin -26% → -54%, -76% off its high. WEAK.
-4. **IREN**, all 150 sh (~$2,096), +10.6%. Thesis **weakened**: revenue -5% YoY, losses widening. WEAK.
-5. **META**, trim ~$3,500 (24%), +9.1%. Core, thesis **intact**. Concentration trim only (16% of the book vs a 12% RED cap).
-6. **AMZN**, the model says trim ~$25,700 (70%) for concentration (40% of the book). Core, thesis **intact**, and you chose to hold AMZN overweight on 2026-11-21. Listed so you see the size of the exposure, not as a recommendation to override that choice.
+## Sell list (to clear the $33.1k of margin; for you to place in-app)
+If you want to keep today's NVDA and NU buys, the cleanest way to stay inside the plan is to pay for them by selling the four older WEAK names:
+1. **NBIS**, all 47 sh (~$4,720), +6.6%. Thesis weakened (guidance cut, data-center delays).
+2. **NFLX**, all 100 sh (~$6,280), +1.5%, short-term. Thesis weakened (growth slowing). Reports Jan 21.
+3. **APLD**, all 200 sh (~$2,350), +6.9%. Thesis weakened (losses widening).
+4. **IREN**, all 150 sh (~$2,074), +9.5%. Thesis weakened (revenue -5% YoY).
 
-Items 1-4 raise about $15,400, roughly half the margin. Every gain above is check-your-lots (short vs long-term).
+Items 1-4 raise about $15,400, which covers today's $4,854 three times over and leaves margin near $17,700.
+5. **NVDA** (~$3,583, +0.5%) and **NU** (~$1,285, -0.2%): the model lists both as WEAK sells. That is a reversal of today's choice, so it is listed for completeness, not pushed.
+6. **META**, trim ~$3,050 (21%), +9.9%. Core, thesis intact, concentration trim only (15% of the book vs a 12% RED cap).
+7. **AMZN**: the model says trim ~$25,100 for concentration (38% of the book). Core, thesis intact, and you chose to hold AMZN overweight on 2026-11-21. Listed so you see the exposure, not to override that choice.
+
+Every gain above is check-your-lots (short vs long-term).
 
 ## What gets the score down from RED
-From 9, ORANGE needs 6 or less (3 points). HYG back above 76.35 (-2) plus a QQQ close above its 50-day at 678.13 (-1) would do it. **Both are under 0.5% away.** KRE above 65.25 (-2) is 7.7% away. A SPY close back under 729 adds 2 back.
+From 9, ORANGE needs 6 or less. HYG back above 76.35 (-2, 0.45% away) plus a QQQ close above its 50-day at 678.13 (-1, 0.38% away) would do it. KRE above 65.25 (-2) is 8.3% away. A SPY close under 729 adds 2 back.
