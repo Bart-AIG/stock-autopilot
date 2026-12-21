@@ -16294,6 +16294,55 @@
       "tape": "QQQ 676.96, SOXX 145.53, TQQQ 53.946, SOXL 42.46, NVDL 11.615, MRNA 246.33 at 20:18Z.",
       "why_flat": "BBW: flat, next candle closes 20:30Z. LEVX: catch-up slot, nothing held. Swing: run started 15:18 ET, outside the window. Options: none.",
       "duties": "drawdown_real written. Daily report already on master (20:17Z); the window run amends it. v22/PCS notice sent 09:31, not repeated; no PCS spread from a v21 run."
+    },
+    {
+      "run_utc": "2026-12-21T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-21",
+      "headline": "15:31 ET decision-window run (prompt v21): SWING_M BUY TGT $86.26 (IBS leg on, filled 0.540408 @ 159.62); MRNA kept (IBS on); QLD flat (QQQ 676.79 under its 200-day 687.53). BBW NVDL no signal on the 20:15Z candle. LEVX DAY TQQQ off at 15:30 (ref 54.67). No PCS spread (v21 run).",
+      "reconciliation": "Zero drift before orders: MRNA 0.403208 (swing_m) only, no options, no user positions, no orders since 20:00Z. TV $3,783.40, cash $3,684.35 (+$100 pending), sleeve money $3,783.40, base $3,594.23, deployable $3,495.18. U -1.74, R 147.83 (fresh), index 0.947144, dd -7.33% (action none), today -0.06%, MTD +3.83%.",
+      "decide": {
+        "QQQ": {
+          "px": 676.79,
+          "sma200": 687.53,
+          "rsi2": 88.1,
+          "ibs": 0.445,
+          "hold": false
+        },
+        "MRNA": {
+          "px": 245.66,
+          "ibs": 0.741,
+          "legs": [
+            "IBS"
+          ],
+          "hold": true,
+          "target_usd": 86.26
+        },
+        "TGT": {
+          "px": 159.63,
+          "ibs": 0.137,
+          "rsi2": 24.8,
+          "legs": [
+            "IBS"
+          ],
+          "hold": true,
+          "target_usd": 86.26
+        },
+        "others": "MU, DELL, PANW, WDC, AMD, VLO, MPC, CRWD: no leg on, not held"
+      },
+      "orders": [
+        {
+          "symbol": "TGT",
+          "side": "buy",
+          "usd": 86.26,
+          "shares": 0.540408,
+          "avg": 159.62,
+          "id": "6b298cb5-080d-4936-9d57-6ff02645ae16",
+          "filled_utc": "2026-12-21T20:31:49.668Z"
+        }
+      ],
+      "why_flat": "QLD: QQQ below its 200-day, no leg. BBW: no signal. LEVX: DAY off; NIGHT decided by the 15:46 run. Options: none.",
+      "duties": "approvals OFF; TGT tradable/fractional; fill confirmed; drawdown_real written; bbw last_candle 20:15Z; daily report amended. v22/PCS notice sent 09:31, not repeated."
     }
   ]
 }

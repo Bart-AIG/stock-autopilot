@@ -1,16 +1,17 @@
 # Daily report: trading day 2026-12-21 (Monday, session 15 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), before the 15:20-15:52 ET swing decision window. The window run amends this file with its sleeve orders and the LEVX NIGHT decision.*
+*Written by the 15:16 ET run (20:17Z, prompt v21). Amended by the 15:31 ET decision-window run (20:31Z) with the swing orders. The LEVX NIGHT decision is made by the 15:46 ET run.*
 
 **Today in one line:** QQQ **677.16, +0.06%** (adjusted prior close 676.72; QQQ went ex-dividend today, unadjusted close 677.90). It is still under its 200-day average. SOXX 145.66, **−2.07%**, also under its 200-day. TQQQ 54.00 (+0.2%), SOXL 42.60 (−5.9%), NVDL 11.635 (−0.2%), MRNA 246.43 (+2.4%).
 
-**Agent orders today (two, both filled):**
+**Agent orders today (three, all filled):**
 - **BBW NVDL bought** $719.09 = 61.565924 sh @ 11.68 at 15:01:49Z (entry on the 14:45Z candle; target 20% of base). Order 6b293f5d.
 - **BBW NVDL sold** 61.565924 sh @ 11.615 at 19:16:32Z, **−$4.02 (−0.56%)** including a $0.02 fee. The exit was `loss_time`: after 17 candles the close (11.6199) was below entry, so the 10-candles-if-losing rule closed it. The peak close was 12.015 (+2.9%) at 15:30Z. Not late. Order 6b297b10.
+- **SWING_M TGT bought** $86.26 = 0.540408 sh @ 159.62 at 20:31:49Z (decision window). IBS leg on: IBS 0.137 with TGT 159.63 above its 200-day 143.39. Order 6b298cb5.
 
 ## Sleeves
-- **SWING_Q (QLD, 33% of base):** flat. The decision window decides tonight's hold from QQQ's RSI(2), IBS and the TOM leg. Today is not TOM.
-- **SWING_M (24% of base, 2.4% a pick):** holding **MRNA 0.403208 sh** (cost 249.97, now 246.43, **−$1.43**). December picks: MRNA, MU, DELL, PANW, WDC, AMD, VLO, MPC, TGT, CRWD. The window run decides every pick.
+- **SWING_Q (QLD, 33% of base):** **flat tonight.** At 15:31 ET QQQ 676.79 was under its 200-day average (687.53), so neither the RSI(2) leg (88.1) nor the IBS leg (0.445) can enter, and today is not TOM.
+- **SWING_M (24% of base, 2.4% a pick, $86.26 each):** holding **MRNA 0.403208 sh** (cost 249.97, 245.66 at 15:31, **−$1.74**; kept, IBS leg still on: it exits at IBS > 0.8 or 5 sessions, today 0.741) and **TGT 0.540408 sh** (bought today, IBS 0.137). MU, DELL, PANW, WDC, AMD, VLO, MPC, CRWD: no leg on (MU, DELL, WDC under their 200-day averages; the rest RSI(2) 61-98 and IBS above 0.2).
 - **BBW (20%):** NVDL flat after the round trip above. 20:00Z candle: no signal. Strategy return since start is in `bbw_state.json`; no pause condition.
 - **LEVX (10%, live):** nothing held overnight (morning: nothing to sell). DAY leg (TQQQ) was **off at every check** from 10:00 to 15:00 ET: reference 54.67, and TQQQ never closed a :00/:30 bar above it (high close of the day about 53.99). QQQ and SOXX are both under their 200-day averages, so the 15:46 ET NIGHT decision will most likely hold nothing; the window run records it.
 - **PCS (13%): not traded today.** Today was the first entry day (the session after the 12-18 monthly expiration). Every run today was invoked with **prompt v21**, and the rule is that no PCS spread opens from a v21 run. The notice went to Ryan at 09:31 ET. If v22 is not pasted before 15:52 ET, **the January cycle is missed** (a missed entry day is a missed month). The 13% sits in cash.
