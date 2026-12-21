@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-18T21:06Z",
+ "updated_utc": "2026-12-21T15:13Z",
  "state": {
   "set": "2026-11-21",
   "stage": 0,
@@ -8,12 +8,12 @@
    "wait:1": "2026-12-02",
    "trim:MPWR:2026-11-23": "2026-12-02"
   },
-  "session": "2026-12-18",
-  "final": true
+  "session": "2026-12-21",
+  "final": false
  },
  "status": {
-  "session": "2026-12-18",
-  "final": true,
+  "session": "2026-12-21",
+  "final": false,
   "stage": 0,
   "limit": 0,
   "max_limit": 60000,
@@ -21,29 +21,29 @@
   "cooling": false,
   "market": {
    "QQQ": {
-    "date": "2026-12-18",
-    "close": 677.9,
-    "sma50": 678.13,
-    "sma200": 687.14,
-    "sma200_20ago": 683.0,
+    "date": "2026-12-21",
+    "close": 675.15,
+    "sma50": 676.61,
+    "sma200": 687.52,
+    "sma200_20ago": 683.06,
     "high252": 759.66,
     "low": 608.45,
     "low_date": "2026-11-20",
-    "since_low": 19
+    "since_low": 20
    },
    "SPY": {
-    "date": "2026-12-18",
-    "close": 727.33,
-    "sma50": 742.0,
-    "sma200": 735.88,
-    "sma200_20ago": 732.69,
+    "date": "2026-12-21",
+    "close": 730.21,
+    "sma50": 741.03,
+    "sma200": 736.17,
+    "sma200_20ago": 732.76,
     "high252": 779.09,
     "low": 688.57,
     "low_date": "2026-12-15",
-    "since_low": 3
+    "since_low": 4
    }
   },
-  "vix": 17.22,
+  "vix": 17.54,
   "vix_spike_high": 40.03,
   "stages": [
    {
@@ -63,11 +63,11 @@
     "confirm_text": "QQQ closes above $648 or SPY above $716, with the VIX closing under 26",
     "confirm_parts": [
      {
-      "text": "QQQ $677.90 vs $648 or SPY $727.33 vs $716",
+      "text": "QQQ $675.15 vs $648 or SPY $730.21 vs $716",
       "ok": true
      },
      {
-      "text": "VIX close 17.22 under 26",
+      "text": "VIX close 17.54 under 26",
       "ok": true
      }
     ],
@@ -90,11 +90,11 @@
     "confirm_text": "QQQ or SPY closes above its 200-day average, with the VIX closing under 22",
     "confirm_parts": [
      {
-      "text": "QQQ $677.90 vs its 200-day $687.14 or SPY $727.33 vs its 200-day $735.88",
+      "text": "QQQ $675.15 vs its 200-day $687.52 or SPY $730.21 vs its 200-day $736.17",
       "ok": false
      },
      {
-      "text": "VIX close 17.22 under 22",
+      "text": "VIX close 17.54 under 22",
       "ok": true
      }
     ],
@@ -119,19 +119,19 @@
     "confirm_text": "QQQ and SPY both close above their 50-day averages, the VIX closes under 20, and QQQ has gone 10 sessions without a new closing low",
     "confirm_parts": [
      {
-      "text": "QQQ $677.90 vs its 50-day $678.13",
+      "text": "QQQ $675.15 vs its 50-day $676.61",
       "ok": false
      },
      {
-      "text": "SPY $727.33 vs its 50-day $742.00",
+      "text": "SPY $730.21 vs its 50-day $741.03",
       "ok": false
      },
      {
-      "text": "VIX close 17.22 under 20",
+      "text": "VIX close 17.54 under 20",
       "ok": true
      },
      {
-      "text": "QQQ 19 sessions without a new closing low (needs 10)",
+      "text": "QQQ 20 sessions without a new closing low (needs 10)",
       "ok": true
      }
     ],
@@ -159,19 +159,19 @@
     "confirm_text": "QQQ and SPY both close within 3% of their 1-year closing highs (about QQQ $737 / SPY $756), the VIX closes under 18, and QQQ's 200-day average is rising",
     "confirm_parts": [
      {
-      "text": "QQQ $677.90 vs $736.87 (3% under its high $759.66)",
+      "text": "QQQ $675.15 vs $736.87 (3% under its high $759.66)",
       "ok": false
      },
      {
-      "text": "SPY $727.33 vs $755.72 (3% under its high $779.09)",
+      "text": "SPY $730.21 vs $755.72 (3% under its high $779.09)",
       "ok": false
      },
      {
-      "text": "VIX close 17.22 under 18",
+      "text": "VIX close 17.54 under 18",
       "ok": true
      },
      {
-      "text": "QQQ 200-day rising ($683.00 20 sessions ago, $687.14 now)",
+      "text": "QQQ 200-day rising ($683.06 20 sessions ago, $687.52 now)",
       "ok": true
      }
     ],
@@ -216,7 +216,7 @@
     "usd": 5110,
     "after": "2026-12-21",
     "text": "Trim ANT by about $5,110 (cash, no margin). Before 12/21 a sale at a loss is washed.",
-    "due": false
+    "due": true
    }
   ],
   "history": []
