@@ -1,6 +1,6 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-18T18:21Z",
+  "updated_utc": "2026-12-21T15:03Z",
   "positions": [
     {
       "symbol": "MRNA",
@@ -21,45 +21,19 @@
       "cost_usd": 100.79
     },
     {
-      "symbol": "SOXX",
-      "sleeve": "options",
-      "asset": "option",
-      "placed_agent": "user",
-      "option_id": "f5702757-e0e1-4aef-b9c2-c149549534eb",
-      "option_type": "put",
-      "strike": 147.0,
-      "expiration_date": "2026-12-31",
-      "contracts": 2,
-      "entry_date": "2026-12-18",
-      "entry_premium_blended": 5.0,
-      "total_cost_basis_usd": 1000.0,
-      "max_loss": 1000.0,
-      "lots": [
-        {
-          "qty": 1,
-          "price": 5.5,
-          "cost_usd": 550.0,
-          "filled_utc": "2026-12-18T17:48:59.585Z",
-          "order_id": "6b25720b-414e-4f20-b043-e858c0d1c655"
-        },
-        {
-          "qty": 1,
-          "price": 4.5,
-          "cost_usd": 450.0,
-          "filled_utc": "2026-12-18T17:49:40.092Z",
-          "order_id": "6b257233-c067-4983-922f-914e4a4c4403"
-        }
-      ],
-      "_note": "Ryan's own (placed_agent user, not agent-initiated). Detected by the 18:01Z run; agent records and notifies once, never closes. Its $1,000 cut sleeve money from $3,295 to $2,296, which shrank every sleeve target (LEVX TQQQ trimmed $114.72 at 18:01Z).",
-      "_current_state": {
-        "utc": "2026-12-18T18:01Z",
-        "mark": 4.6,
-        "bid": 4.2,
-        "ask": 5.0,
-        "value_usd": 920.0,
-        "delta": -0.4576,
-        "iv": 0.4489
-      }
+      "symbol": "NVDL",
+      "sleeve": "bbw",
+      "strategy": "bbw_nvdl",
+      "entry_date": "2026-12-21",
+      "entry_price": 11.68,
+      "shares": 61.565924,
+      "placed_agent": "agentic",
+      "stop": null,
+      "target": null,
+      "order_id": "6b293f5d-0a2a-44fc-b8bd-d0a61bef5925",
+      "filled_utc": "2026-12-21T15:01:49Z",
+      "cost_usd": 719.09,
+      "signal_candle": "2026-12-21T14:45:00+00:00"
     }
   ],
   "_resolved_flags": [
@@ -3730,6 +3704,46 @@
       "pnl_usd": -15.0,
       "closed_by": "user",
       "exit_reason": "Ryan sold all 26 @ 0.15 himself (gfd limit placed 17:50:56Z, filled 18:17:09Z). Open basis $405 -> -$15 on the 26; with the 12-17 partial (+$25) the trade netted +$10."
+    },
+    {
+      "symbol": "SOXX",
+      "sleeve": "options",
+      "asset": "option",
+      "placed_agent": "user",
+      "option_id": "f5702757-e0e1-4aef-b9c2-c149549534eb",
+      "option_type": "put",
+      "strike": 147.0,
+      "expiration_date": "2026-12-31",
+      "contracts": 2,
+      "entry_date": "2026-12-18",
+      "entry_premium_blended": 5.0,
+      "total_cost_basis_usd": 1000.0,
+      "max_loss": 1000.0,
+      "lots": [
+        {
+          "qty": 1,
+          "price": 5.5,
+          "cost_usd": 550.0,
+          "filled_utc": "2026-12-18T17:48:59.585Z",
+          "order_id": "6b25720b-414e-4f20-b043-e858c0d1c655"
+        },
+        {
+          "qty": 1,
+          "price": 4.5,
+          "cost_usd": 450.0,
+          "filled_utc": "2026-12-18T17:49:40.092Z",
+          "order_id": "6b257233-c067-4983-922f-914e4a4c4403"
+        }
+      ],
+      "_note": "Ryan's own (placed_agent user, not agent-initiated). Detected by the 18:01Z run; agent records and notifies once, never closes. Its $1,000 cut sleeve money from $3,295 to $2,296, which shrank every sleeve target (LEVX TQQQ trimmed $114.72 at 18:01Z).",
+      "exit_date": "2026-12-21",
+      "exit_price": 5.0,
+      "proceeds_usd": 1000.0,
+      "realized_pnl_usd": 0.0,
+      "exit_order_id": "6b293a4d-1d72-4414-94a0-221eec7fe8ea",
+      "exit_filled_utc": "2026-12-21T14:56:04Z",
+      "closed_by": "user",
+      "exit_why": "Ryan sold both contracts himself in-app at 5.00 (limit, gfd). Detected by the 15:01Z run. Sleeve money back to total_value ($3,784.70)."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3815,22 +3829,22 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9466696099955163,
+      "index": 0.9474657425140033,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.37,
+      "drawdown_pct": -7.3,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-21T14:47:00Z",
-        "sleeve_pnl": 145.03,
+        "utc": "2026-12-21T15:02:00Z",
+        "sleeve_pnl": 147.37,
         "realized": 151.83,
-        "unrealized": -6.8,
-        "sleeve_money": 2782.46,
-        "total_value": 3702.46,
-        "user_value": 920.0
+        "unrealized": -4.46,
+        "sleeve_money": 3784.7,
+        "total_value": 3784.7,
+        "user_value": 0.0
       },
       "marks": {
         "day": "2026-12-21",
