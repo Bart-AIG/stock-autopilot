@@ -1,4 +1,4 @@
-# Perfection watch: 10:08 am CT Mon Dec 21
+# Perfection watch: 11:08 am CT Mon Dec 21
 
 19 names priced for perfection or beyond, 39 stretched, out of 218 graded. Prices live. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
 
@@ -12,9 +12,9 @@ The turn this watch waits for. The backtest still found these beat SPY on averag
 
 | Name | Label | Price | Trigger (50d) | 200-day | Invalidation | Objectives | Tags |
 |---|---|---|---|---|---|---|---|
-| DE | PRICED FOR PERFECTION | 627.75 | 647.89 | 617.12 | 670.16 (+7%) | 200-day 617.12 (-1%); own-history fair value 399.85 (-36%); forward target 386.26 (-38%) |  |
-| WMT | PRICED FOR PERFECTION | 120.865 | 123.73 | 118.85 | 133.13 (+10%) | 200-day 118.85 (-2%); forward target 101.4 (-17%); own-history fair value 69.84 (-43%) |  |
-| MAR | PRICED FOR PERFECTION | 404.34 | 408.76 | 370.37 | 432.09 (+7%) | analyst consensus 399.73 (-1%); forward target 382.81 (-5%); 200-day 370.37 (-8%) | ERN 2027-02-09 |
+| DE | PRICED FOR PERFECTION | 625.64 | 647.89 | 617.12 | 670.16 (+7%) | 200-day 617.12 (-1%); own-history fair value 399.85 (-36%); forward target 386.26 (-38%) |  |
+| WMT | PRICED FOR PERFECTION | 120.816 | 123.73 | 118.85 | 133.13 (+10%) | 200-day 118.85 (-2%); forward target 101.4 (-17%); own-history fair value 69.84 (-43%) |  |
+| MAR | PRICED FOR PERFECTION | 403.451 | 408.76 | 370.37 | 432.09 (+7%) | analyst consensus 399.73 (-1%); forward target 382.81 (-5%); 200-day 370.37 (-8%) | ERN 2027-02-09 |
 
 ## Already below the 200-day: late
 
@@ -22,34 +22,34 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 
 | Name | Label | Price | Trigger (50d) | 200-day | Invalidation | Objectives | Tags |
 |---|---|---|---|---|---|---|---|
-| CAT | PRICED FOR PERFECTION | 578.95 | 617.44 | 785.96 | 596.11 (+3%) | forward target 482.93 (-16%); own-history fair value 381.9 (-33%) | ERN 2027-02-04 |
-| CCJ | PRICED FOR PERFECTION | 67.75 | 71.56 | 95.28 | 68.07 (+0%) | own-history fair value 36.98 (-46%) | ERN 2027-02-12 |
-| DELL | PRICED FOR PERFECTION | 352.233 | 385.57 | 367.58 | 376.18 (+7%) | own-history fair value 197.24 (-44%) | SLEEVE LONG |
-| INTC | PRICED FOR PERFECTION | 57.63 | 68.41 | 88.57 | 63.06 (+9%) | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
+| CAT | PRICED FOR PERFECTION | 577.27 | 617.44 | 785.96 | 596.11 (+3%) | forward target 482.93 (-16%); own-history fair value 381.9 (-33%) | ERN 2027-02-04 |
+| CCJ | PRICED FOR PERFECTION | 67.6712 | 71.56 | 95.28 | 68.07 (+1%) | own-history fair value 36.98 (-46%) | ERN 2027-02-12 |
+| DELL | PRICED FOR PERFECTION | 348.45 | 385.57 | 367.58 | 376.18 (+8%) | own-history fair value 197.24 (-44%) | SLEEVE LONG |
+| INTC | PRICED FOR PERFECTION | 57.855 | 68.41 | 88.57 | 63.06 (+9%) | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
 
 ## Priced for perfection or beyond
 
 | Name | Label | Checks | Why | Price | Trend | Trigger (50d) | Alt trigger (20d low) | Invalidation | Objectives | Tags |
 |---|---|---|---|---|---|---|---|---|---|---|
-| DE | PRICED FOR PERFECTION | `H I F . .` | 36% above its own 10-yr valuation history; price needs 19%/yr FCF growth for 10 yrs vs 2% shown/expected; 38% above next year's numbers at its own 5-yr multiples | 627.75 | CRACKING | 647.89 (+3%) | 604.01 (-4%) | 670.16 | 200-day 617.12 (-1%); own-history fair value 399.85 (-36%); forward target 386.26 (-38%) |  |
-| MMM | PRICED FOR PERFECTION | `H I F . .` | 41% above its own 10-yr valuation history; price needs 13%/yr FCF growth for 10 yrs vs 2% shown/expected; 13% above next year's numbers at its own 5-yr multiples | 185.401 | INTACT | 180.47 (-3%) | 177.99 (-4%) | 192.73 | 200-day 164.87 (-11%); forward target 161.26 (-13%); own-history fair value 109.62 (-41%) | ERN 2027-01-19 |
-| MRNA | PRICED FOR PERFECTION | `? I ? S R` | 40x sales with no usable free cash flow; 40% above the consensus analyst target; run-up: +689% in 12 months, 103% above its 200-day | 241.37 | INTACT | 229.41 (-5%) | 195 (-19%) | 258.39 | analyst consensus 145.29 (-40%); own-history fair value 120.38 (-50%); 200-day 118.43 (-51%) | SLEEVE LONG, ERN 2027-02-12 |
-| WMT | PRICED FOR PERFECTION | `H I F . .` | 43% above its own 10-yr valuation history; price needs 22%/yr FCF growth for 10 yrs vs 6% shown/expected; 17% above next year's numbers at its own 5-yr multiples | 120.865 | CRACKING | 123.73 (+2%) | 119.43 (-1%) | 133.13 | 200-day 118.85 (-2%); forward target 101.4 (-17%); own-history fair value 69.84 (-43%) |  |
-| AMGN | PRICED FOR PERFECTION | `H . . S .` | 31% above its own 10-yr valuation history; 10% above the consensus analyst target | 473.45 | INTACT | 457.6 (-3%) | 435.64 (-8%) | 485.35 | analyst consensus 426.5 (-10%); 200-day 392.57 (-17%); own-history fair value 329.34 (-31%) | ERN 2027-02-02 |
-| CAT | PRICED FOR PERFECTION | `H . F . .` | 33% above its own 10-yr valuation history; 16% above next year's numbers at its own 5-yr multiples | 578.95 | BROKEN | 617.44 (+7%) | 510.45 (-12%) | 596.11 | forward target 482.93 (-16%); own-history fair value 381.9 (-33%) | ERN 2027-02-04 |
-| CCJ | PRICED FOR PERFECTION | `H I . . .` | 45% above its own 10-yr valuation history; price needs 31%/yr FCF growth for 10 yrs vs 14% shown/expected | 67.75 | BROKEN | 71.56 (+6%) | 58 (-14%) | 68.07 | own-history fair value 36.98 (-46%) | ERN 2027-02-12 |
-| CSCO | PRICED FOR PERFECTION | `H . F . .` | 48% above its own 10-yr valuation history; 32% above next year's numbers at its own 5-yr multiples | 130.32 | INTACT | 106.38 (-18%) | 90.64 (-30%) | 130.97 | 200-day 105.57 (-19%); forward target 89.69 (-32%); own-history fair value 67.97 (-48%) | ERN 2027-02-10 |
-| DELL | PRICED FOR PERFECTION | `H . . . R` | 44% above its own 10-yr valuation history; run-up: +177% in 12 months | 352.233 | BROKEN | 385.57 (+9%) | 278.02 (-21%) | 376.18 | own-history fair value 197.24 (-44%) | SLEEVE LONG |
-| HON | PRICED FOR PERFECTION | `. I F . .` | price needs 19%/yr FCF growth for 10 yrs vs 3% shown/expected; 48% above next year's numbers at its own 5-yr multiples | 229.655 | INTACT | 221.8 (-3%) | 212.64 (-7%) | 237.32 | 200-day 227.32 (-0%); forward target 117.33 (-48%) | ERN 2027-02-04 |
-| IBM | PRICED FOR PERFECTION | `H . . S .` | 38% above its own 10-yr valuation history; 3% above the consensus analyst target | 281.05 | INTACT | 250.23 (-11%) | 223.88 (-20%) | 286.19 | analyst consensus 269.94 (-3%); 200-day 245.55 (-12%); own-history fair value 173.33 (-38%) | ERN 2027-01-27 |
-| INTC | PRICED FOR PERFECTION | `? I F . .` | price needs 24%/yr FCF growth for 10 yrs vs 17% shown/expected; 41% above next year's numbers at its own 5-yr multiples | 57.63 | BROKEN | 68.41 (+19%) | 51.28 (-11%) | 63.06 | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
-| LASR | PRICED FOR PERFECTION | `H . F . .` | 47% above its own 10-yr valuation history; 51% above next year's numbers at its own 5-yr multiples | 46.115 | BROKEN | 38.13 (-17%) | 32.28 (-30%) | 45.82 | own-history fair value 24.11 (-47%); forward target 22.4 (-51%) |  |
-| MAR | PRICED FOR PERFECTION | `H . . S .` | 28% above its own 10-yr valuation history; 1% above the consensus analyst target | 404.34 | CRACKING | 408.76 (+1%) | 395.77 (-2%) | 432.09 | analyst consensus 399.73 (-1%); forward target 382.81 (-5%); 200-day 370.37 (-8%) | ERN 2027-02-09 |
-| NUE | PRICED FOR PERFECTION | `H . F . .` | 34% above its own 10-yr valuation history; 22% above next year's numbers at its own 5-yr multiples | 264.705 | INTACT | 257.66 (-3%) | 239.66 (-9%) | 274.16 | 200-day 236.77 (-11%); forward target 207.74 (-22%); own-history fair value 174.55 (-34%) | ERN 2027-01-25 |
-| PG | PRICED FOR PERFECTION | `. I . S .` | price needs 9%/yr FCF growth for 10 yrs vs 3% shown/expected; 0% above the consensus analyst target | 173.18 | INTACT | 167 (-4%) | 167.85 (-3%) | 177.08 | analyst consensus 174 (-0%); own-history fair value 162.8 (-7%); 200-day 151.49 (-13%) | ERN 2027-01-22 |
-| TSLA | PRICED FOR PERFECTION | `H I . . .` | 40% above its own 10-yr valuation history; price needs 49%/yr FCF growth for 10 yrs vs 25% shown/expected | 396.7 | STALLING | 381.61 (-4%) | 345.82 (-13%) | 424.76 | 200-day 379.07 (-4%); forward target 375.53 (-4%); own-history fair value 236.34 (-40%) | ERN 2027-01-27 |
-| VIAV | PRICED FOR PERFECTION | `H . . . R` | 47% above its own 10-yr valuation history; run-up: +111% in 12 months | 36.6 | BROKEN | 32.15 (-12%) | 26.71 (-27%) | 36.94 | forward target 33.07 (-9%); own-history fair value 19.31 (-47%) | ERN 2027-02-03 |
-| WMB | PRICED FOR PERFECTION | `H . F . .` | 42% above its own 10-yr valuation history; 35% above next year's numbers at its own 5-yr multiples | 73.06 | BROKEN | 70.09 (-4%) | 64.31 (-12%) | 73.83 | forward target 46.55 (-35%); own-history fair value 41.74 (-42%) | ERN 2027-02-09 |
+| DE | PRICED FOR PERFECTION | `H I F . .` | 36% above its own 10-yr valuation history; price needs 19%/yr FCF growth for 10 yrs vs 2% shown/expected; 38% above next year's numbers at its own 5-yr multiples | 625.64 | CRACKING | 647.89 (+4%) | 604.01 (-3%) | 670.16 | 200-day 617.12 (-1%); own-history fair value 399.85 (-36%); forward target 386.26 (-38%) |  |
+| MMM | PRICED FOR PERFECTION | `H I F . .` | 41% above its own 10-yr valuation history; price needs 13%/yr FCF growth for 10 yrs vs 2% shown/expected; 13% above next year's numbers at its own 5-yr multiples | 184.1 | INTACT | 180.47 (-2%) | 177.99 (-3%) | 192.73 | 200-day 164.87 (-11%); forward target 161.26 (-13%); own-history fair value 109.62 (-41%) | ERN 2027-01-19 |
+| MRNA | PRICED FOR PERFECTION | `? I ? S R` | 40x sales with no usable free cash flow; 40% above the consensus analyst target; run-up: +689% in 12 months, 103% above its 200-day | 242.67 | INTACT | 229.41 (-5%) | 195 (-20%) | 258.39 | analyst consensus 145.29 (-40%); own-history fair value 120.38 (-50%); 200-day 118.43 (-51%) | SLEEVE LONG, ERN 2027-02-12 |
+| WMT | PRICED FOR PERFECTION | `H I F . .` | 43% above its own 10-yr valuation history; price needs 22%/yr FCF growth for 10 yrs vs 6% shown/expected; 17% above next year's numbers at its own 5-yr multiples | 120.816 | CRACKING | 123.73 (+2%) | 119.43 (-1%) | 133.13 | 200-day 118.85 (-2%); forward target 101.4 (-17%); own-history fair value 69.84 (-43%) |  |
+| AMGN | PRICED FOR PERFECTION | `H . . S .` | 31% above its own 10-yr valuation history; 10% above the consensus analyst target | 471.08 | INTACT | 457.6 (-3%) | 435.64 (-8%) | 485.35 | analyst consensus 426.5 (-10%); 200-day 392.57 (-17%); own-history fair value 329.34 (-31%) | ERN 2027-02-02 |
+| CAT | PRICED FOR PERFECTION | `H . F . .` | 33% above its own 10-yr valuation history; 16% above next year's numbers at its own 5-yr multiples | 577.27 | BROKEN | 617.44 (+7%) | 510.45 (-12%) | 596.11 | forward target 482.93 (-16%); own-history fair value 381.9 (-33%) | ERN 2027-02-04 |
+| CCJ | PRICED FOR PERFECTION | `H I . . .` | 45% above its own 10-yr valuation history; price needs 31%/yr FCF growth for 10 yrs vs 14% shown/expected | 67.6712 | BROKEN | 71.56 (+6%) | 58 (-14%) | 68.07 | own-history fair value 36.98 (-46%) | ERN 2027-02-12 |
+| CSCO | PRICED FOR PERFECTION | `H . F . .` | 48% above its own 10-yr valuation history; 32% above next year's numbers at its own 5-yr multiples | 131.234 | INTACT | 106.38 (-19%) | 90.64 (-31%) | 130.97 | 200-day 105.57 (-19%); forward target 89.69 (-32%); own-history fair value 67.97 (-48%) | ERN 2027-02-10 |
+| DELL | PRICED FOR PERFECTION | `H . . . R` | 44% above its own 10-yr valuation history; run-up: +177% in 12 months | 348.45 | BROKEN | 385.57 (+11%) | 278.02 (-20%) | 376.18 | own-history fair value 197.24 (-44%) | SLEEVE LONG |
+| HON | PRICED FOR PERFECTION | `. I F . .` | price needs 19%/yr FCF growth for 10 yrs vs 3% shown/expected; 48% above next year's numbers at its own 5-yr multiples | 228.685 | INTACT | 221.8 (-3%) | 212.64 (-7%) | 237.32 | 200-day 227.32 (-0%); forward target 117.33 (-48%) | ERN 2027-02-04 |
+| IBM | PRICED FOR PERFECTION | `H . . S .` | 38% above its own 10-yr valuation history; 3% above the consensus analyst target | 281.97 | INTACT | 250.23 (-11%) | 223.88 (-21%) | 286.19 | analyst consensus 269.94 (-3%); 200-day 245.55 (-12%); own-history fair value 173.33 (-38%) | ERN 2027-01-27 |
+| INTC | PRICED FOR PERFECTION | `? I F . .` | price needs 24%/yr FCF growth for 10 yrs vs 17% shown/expected; 41% above next year's numbers at its own 5-yr multiples | 57.855 | BROKEN | 68.41 (+18%) | 51.28 (-11%) | 63.06 | own-history fair value 37.15 (-37%); forward target 34.65 (-41%) | ERN 2027-01-28 |
+| LASR | PRICED FOR PERFECTION | `H . F . .` | 47% above its own 10-yr valuation history; 51% above next year's numbers at its own 5-yr multiples | 45.64 | BROKEN | 38.13 (-16%) | 32.28 (-29%) | 45.82 | own-history fair value 24.11 (-47%); forward target 22.4 (-51%) |  |
+| MAR | PRICED FOR PERFECTION | `H . . S .` | 28% above its own 10-yr valuation history; 1% above the consensus analyst target | 403.451 | CRACKING | 408.76 (+1%) | 395.77 (-2%) | 432.09 | analyst consensus 399.73 (-1%); forward target 382.81 (-5%); 200-day 370.37 (-8%) | ERN 2027-02-09 |
+| NUE | PRICED FOR PERFECTION | `H . F . .` | 34% above its own 10-yr valuation history; 22% above next year's numbers at its own 5-yr multiples | 263.784 | INTACT | 257.66 (-2%) | 239.66 (-9%) | 274.16 | 200-day 236.77 (-11%); forward target 207.74 (-22%); own-history fair value 174.55 (-34%) | ERN 2027-01-25 |
+| PG | PRICED FOR PERFECTION | `. I . S .` | price needs 9%/yr FCF growth for 10 yrs vs 3% shown/expected; 0% above the consensus analyst target | 172.77 | INTACT | 167 (-3%) | 167.85 (-3%) | 177.08 | analyst consensus 174 (-0%); own-history fair value 162.8 (-7%); 200-day 151.49 (-13%) | ERN 2027-01-22 |
+| TSLA | PRICED FOR PERFECTION | `H I . . .` | 40% above its own 10-yr valuation history; price needs 49%/yr FCF growth for 10 yrs vs 25% shown/expected | 393.49 | STALLING | 381.61 (-3%) | 345.82 (-12%) | 424.76 | 200-day 379.07 (-4%); forward target 375.53 (-4%); own-history fair value 236.34 (-40%) | ERN 2027-01-27 |
+| VIAV | PRICED FOR PERFECTION | `H . . . R` | 47% above its own 10-yr valuation history; run-up: +111% in 12 months | 36.44 | BROKEN | 32.15 (-12%) | 26.71 (-27%) | 36.94 | forward target 33.07 (-9%); own-history fair value 19.31 (-47%) | ERN 2027-02-03 |
+| WMB | PRICED FOR PERFECTION | `H . F . .` | 42% above its own 10-yr valuation history; 35% above next year's numbers at its own 5-yr multiples | 73.135 | BROKEN | 70.09 (-4%) | 64.31 (-12%) | 73.83 | forward target 46.55 (-35%); own-history fair value 41.74 (-42%) | ERN 2027-02-09 |
 
 ## Stretched (one valuation check only)
 
