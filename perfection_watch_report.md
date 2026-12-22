@@ -1,4 +1,4 @@
-# Perfection watch: 3:28 pm CT Tue Dec 22
+# Perfection watch: 3:54 pm CT Tue Dec 22
 
 19 names priced for perfection or beyond, 36 stretched, out of 215 graded. Prices at the close. Advisory only: the agent places no short or put. **Evidence (perfection_results.md, S&P 100 + Nasdaq-100, 2012-2026): betting against these names LOST money.** Flagged names beat SPY by +1.7% a quarter on average (13 of 15 years) and fell 20%+ in a quarter less often than unflagged names. After a close below the 50-day they still beat SPY (+1.4%), and a modeled 3-month put lost 44% of its premium on average, paying off 18% of the time. Read this list as where expectations are highest, not as a short list.
 
@@ -49,7 +49,7 @@ The move is under way. A new short or put here is chasing (the 2026-08-10 ZTS pu
 | MAR | PRICED FOR PERFECTION | `H . . S .` | 27% above its own 10-yr valuation history; 0% above the consensus analyst target | 400.42 | CRACKING | 410.09 (+2%) | 395.77 (-1%) | 432.09 | analyst consensus 399.73 (-0%); forward target 382.82 (-4%); 200-day 371.11 (-7%) | ERN 2027-02-09 |
 | NUE | PRICED FOR PERFECTION | `H . F . .` | 35% above its own 10-yr valuation history; 23% above next year's numbers at its own 5-yr multiples | 269.43 | INTACT | 258.32 (-4%) | 240.9 (-11%) | 274.16 | 200-day 237.75 (-12%); forward target 207.9 (-23%); own-history fair value 174.55 (-35%) | ERN 2027-01-27 |
 | PSX | PRICED FOR PERFECTION | `H . F . .` | 27% above its own 10-yr valuation history; 35% above next year's numbers at its own 5-yr multiples | 251.31 | CRACKING | 259.1 (+3%) | 229.95 (-8%) | 252.79 | 200-day 216.31 (-14%); own-history fair value 182.77 (-27%); forward target 162.92 (-35%) | ERN 2027-02-03 |
-| TSLA | PRICED FOR PERFECTION | `H I . . .` | 40% above its own 10-yr valuation history; price needs 49%/yr FCF growth for 10 yrs vs 25% shown/expected | 392.36 | INTACT | 382.07 (-3%) | 347.87 (-11%) | 424.76 | 200-day 379.02 (-3%); forward target 375.2 (-4%); own-history fair value 235.95 (-40%) | ERN 2027-01-27 |
+| TSLA | PRICED FOR PERFECTION | `H I . . .` | 40% above its own 10-yr valuation history; price needs 49%/yr FCF growth for 10 yrs vs 25% shown/expected | 392.16 | INTACT | 382.07 (-3%) | 347.87 (-11%) | 424.76 | 200-day 379.02 (-3%); forward target 375.2 (-4%); own-history fair value 235.95 (-40%) | ERN 2027-01-27 |
 | WMB | PRICED FOR PERFECTION | `H . F . .` | 43% above its own 10-yr valuation history; 37% above next year's numbers at its own 5-yr multiples | 73.57 | STALLING | 70.1 (-5%) | 65.43 (-11%) | 73.83 | 200-day 72.37 (-2%); forward target 46.55 (-37%); own-history fair value 42.17 (-43%) | ERN 2027-02-09 |
 
 ## Stretched (one valuation check only)
