@@ -1,25 +1,7 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-21T20:33Z",
+  "updated_utc": "2026-12-23T20:33Z",
   "positions": [
-    {
-      "symbol": "MRNA",
-      "sleeve": "swing_m",
-      "signal_symbol": "MRNA",
-      "entry_date": "2026-12-09",
-      "entry_price": 249.97,
-      "shares": 0.403208,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "RSI2",
-        "IBS"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b19babc-d3aa-486d-8336-9dde612df25c",
-      "filled_utc": "2026-12-09T20:31:57.073Z",
-      "cost_usd": 100.79
-    },
     {
       "symbol": "TGT",
       "sleeve": "swing_m",
@@ -3769,6 +3751,36 @@
       "exit_filled_utc": "2026-12-21T19:16:32Z",
       "closed_by": "agentic",
       "exit_why": "BBW loss_time exit: 10+ candles held while losing (19:00Z candle close 11.6199, peak close 12.015)."
+    },
+    {
+      "symbol": "MRNA",
+      "sleeve": "swing_m",
+      "signal_symbol": "MRNA",
+      "entry_date": "2026-12-09",
+      "entry_price": 249.97,
+      "shares": 0.403208,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "RSI2",
+        "IBS"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b19babc-d3aa-486d-8336-9dde612df25c",
+      "filled_utc": "2026-12-09T20:31:57.073Z",
+      "cost_usd": 100.79,
+      "exit_date": "2026-12-23",
+      "exit_price": 250.65,
+      "proceeds_usd": 101.06,
+      "realized_pnl_usd": 0.27,
+      "exit_order_id": "6b2c2fc4-4840-448f-bb39-d3e40256691e",
+      "exit_filled_utc": "2026-12-23T20:32:04.454Z",
+      "closed_by": "agentic",
+      "legs_turned_off": [
+        "RSI2",
+        "IBS"
+      ],
+      "exit_why": "Decision window 15:31 ET: RSI2 leg off (price 250.675 > 5-day SMA 245.691), IBS leg off (IBS 0.890 > 0.8), not TOM; hold_through_close false."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -3854,21 +3866,21 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9474292216522318,
+      "index": 0.9476520230672517,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
-      "drawdown_pct": -7.3,
+      "drawdown_pct": -7.28,
       "status": "ok",
       "notice_utc": null,
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-23T20:19:30Z",
-        "sleeve_pnl": 147.25,
+        "utc": "2026-12-23T20:33:00Z",
+        "sleeve_pnl": 148.14,
         "realized": 147.83,
-        "unrealized": -0.58,
-        "sleeve_money": 3784.59,
-        "total_value": 3784.59,
+        "unrealized": 0.31,
+        "sleeve_money": 3785.6,
+        "total_value": 3785.6,
         "user_value": 0.0
       },
       "marks": {
