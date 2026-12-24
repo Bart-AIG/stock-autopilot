@@ -1,31 +1,66 @@
-# Daily report: trading day 2026-12-23 (Wednesday, session 17 of December)
+# Daily report: trading day 2026-12-24 (Thursday, early close 1:00 pm ET, session 18 of December)
 
-*Written by the 15:16 ET run (20:17Z, prompt v21), the first run at or after 2:15 pm CT. **Amended by the 15:31 ET decision-window run (20:31Z)** with the swing decision.*
+*Written after the bell at 13:02 ET (18:02Z, prompt v22). Prices are the last regular-session trades.*
 
-**Today in one line:** QQQ **675.71, +0.97%** (prior close 669.19), still under its 200-day average. SOXX 142.16, **+1.10%**, also under its 200-day. TQQQ 53.37 (+2.5%), SOXL 39.30 (+3.0%), NVDL 11.39 (+7.5%), MRNA 248.51 (−0.3%), TGT 159.51 (−0.7%).
+**Today in one line:** QQQ **680.77, +0.52%**, still under its 200-day average (688.55). SPY 740.11, +0.77%. SOXX 141.74, −0.97%, also under its 200-day. The sleeves were **−0.03%** on **$3,786.00**, almost all of it in cash.
 
-**Agent orders today: 2.** SWING_M **SOLD MRNA 0.403208 sh at $250.65** (filled 20:32:04Z, order 6b2c2fc4), **+$0.27** on a $100.79 cost (entered 12-09). Both legs that held it turned off: RSI(2) 93.5 with price 250.68 above its 5-day average 245.69, and IBS 0.890 above 0.8. **Then, at 15:47 ET, BOUGHT MRNA back: $86.31, 0.346346 sh at $249.20** (filled 20:47:05Z, order 6b2c3349). The 15:46 ET run re-ran the window decision on fresher prices, as the procedure requires: MRNA had slipped to 248.86 and its IBS was **0.748**, back under the 0.8 exit, so its IBS leg is still on and the rule holds it through the close. The sale at 15:31 was made on the same rule at IBS 0.890, 15 minutes earlier. Net effect of the pair: the position is back on at the 2.4% target ($86.31 instead of the old $100.79), bought $1.45 a share under where it was sold.
+**Prompt v22 is live** (first seen by the 12:35 ET run). **The January SPY put spread was missed:** its entry day was Monday 12-21, when runs were still on v21. The next entry day is **2027-01-19**.
 
-## Sleeves (as of 20:17Z; swing sleeves are decided in the 15:20-15:52 ET window)
-- **SWING_Q (QLD, 33% of base):** flat, confirmed at 15:31 ET. QQQ 675.14 is under its 200-day (688.18), so the RSI(2) and IBS legs cannot enter, and today is not TOM.
-- **SWING_M (24% of base, 2.4% a pick), decided at 15:31 ET and corrected at 15:47 ET:** **MRNA sold, then re-bought** (above; IBS leg on at 0.748). **TGT kept**: 0.540408 sh, cost 159.62, now 159.66 (+$0.02), IBS leg on (IBS 0.324 while held, under its 5-session limit). No new entries: MU, DELL and WDC are under their 200-day averages; PANW, AMD, VLO, MPC and CRWD have no leg on (lowest RSI(2) AMD 37.7, lowest IBS MPC 0.42).
-- **BBW (20%):** NVDL flat all day. Every candle through the 20:15Z close: no signal. No pause condition.
-- **LEVX (10%, live, sleeve $359.53):** nothing held overnight, so no morning sell. DAY leg (TQQQ) **off at every check** 10:00-15:00 ET (reference 52.08; TQQQ never closed a check bar above its band). NIGHT decision at 15:46 ET: with QQQ and SOXX both under their 200-day averages, the weights stay 0 unless that changes.
-- **PCS (13%): not traded.** Runs are still invoked with **prompt v21**; no PCS spread opens from a v21 run. The January cycle's entry day (12-21) was missed. The 13% is in cash.
+**Agent orders today: 7, all filled, all SWING_M, in the half-day window (12:20-12:52 ET).** Trade approvals are off.
+
+| ET | Order | Price | Why |
+|---|---|---|---|
+| 12:31 | SELL MRNA 0.346346 sh | $252.39 | IBS 0.80, at the exit; **+$1.10** |
+| 12:32 | BUY VLO $86.33 | $366.83 | IBS 0.092 |
+| 12:32 | BUY MPC $86.33 | $366.28 | IBS 0.176 |
+| 12:36 | BUY CRWD $86.32 | $258.91 | IBS 0.174 (it was 0.27 at 12:31) |
+| 12:46 | SELL MPC 0.235694 sh | $366.53 | IBS back up to 0.283; **+$0.06** |
+| 12:46 | BUY PANW $86.33 | $498.51 | IBS 0.178 |
+| 12:46 | BUY AMD $86.33 | $482.57 | IBS 0.114 |
+
+IBS is where the price sits in the day's range: 0 is the low, 1 is the high. The rule buys under 0.2 when the stock is above its 200-day average. Each window run repeats the decision on fresher prices, which is why MPC was bought and then sold 15 minutes later.
+
+## Sleeves
+- **SWING_Q (QLD, 33% of base):** flat. QQQ is under its 200-day average, so neither dip rule can buy, and today was not a turn-of-the-month day.
+- **SWING_M (24%, 2.4% a pick):** five names held over the holiday, about $431 in total, each on its IBS leg:
+
+| Name | Shares | Cost | Last | P/L |
+|---|---|---|---|---|
+| TGT (since 12-21) | 0.540408 | $159.62 | $157.96 | −$0.90 |
+| VLO | 0.235340 | $366.83 | $365.60 | −$0.29 |
+| CRWD | 0.333394 | $258.91 | $259.63 | +$0.24 |
+| PANW | 0.173176 | $498.51 | $500.94 | +$0.42 |
+| AMD | 0.178896 | $482.57 | $481.12 | −$0.26 |
+
+  Not held: MRNA and MPC (no leg on); MU, DELL and WDC (under their 200-day averages).
+- **BBW (20%):** NVDL flat, 11.68 (+1.3%). No signal on any candle, including the last one (12:45-1:00 pm ET). No trades.
+- **LEVX (10%, live):** nothing held overnight, so nothing to sell. On an early close it has no DAY or NIGHT leg, so it is flat over the holiday.
+- **PCS (13%, live):** no position. Next entry 2027-01-19. The 13% is in cash.
 - **Legacy book:** closed 2026-10-14. **Options:** none open in the account.
 
-## Capital and drawdown (20:17Z)
-- Total value **$3,784.49**; cash $3,598.09. Ryan's own positions: **none**, so sleeve money = **$3,784.49**. Base $3,595.27, reserve $189.22, deployable **$3,408.87**.
-- Sleeve index 0.947412 against a high-water mark of 1.022029 (2026-10-09): **−7.30%**. That is **$518.45** of further sleeve loss before the −20% notice and **$722.58** before the −25% halt. Action: none.
-- **Sleeves vs QQQ:** today **−0.02%** vs QQQ **+0.97%**; sleeves month to date **+3.86%**; since 2026-09-30 **−5.26%** vs QQQ **−8.65%** (739.71 → 675.71). Almost all cash, so the sleeves missed today's bounce, as they missed yesterday's drop.
-- Realized equity P/L, all time (broker): **+$147.83** before the MRNA sale; about **+$148.10** with it.
-- At 20:33Z: total value $3,785.60, sleeve index 0.947652, **−7.28%** from the high-water mark ($519.43 to the notice, $723.56 to the halt). Action: none.
+## Capital and drawdown
+- Total value **$3,786.00**, cash $3,355.00. Ryan's own positions: **none**, so sleeve money = **$3,786.00**. Base $3,596.70, reserve $189.30, deployable **$3,165.70**.
+- Sleeve index 0.947732 against a high-water mark of 1.022029 (2026-10-09): **−7.27%**. That is **$519.76** of further sleeve loss before the −20% notice and **$723.90** before the −25% halt. Action: none.
+- Realized equity P/L, all time (broker): **+$149.26**; today **+$1.16**.
+
+| | Sleeves | QQQ |
+|---|---|---|
+| Today | −0.03% | +0.52% |
+| This week (from the 12-18 close) | +0.01% | +0.42% |
+| December to date | +3.90% | +3.44% |
+| Since 2026-09-30 | −5.23% | −7.97% |
+
+## The week (12-21 to 12-24; no session Friday)
+- **Trades:** 4 closes, **−$2.57** realized (broker). BBW NVDL −$4.02 (its time-based losing exit on Monday), MRNA +$0.27 and +$1.10, MPC +$0.06; the broker's rounding makes up the rest.
+- **Execution:** every decision-window run fired (two a day Monday to Wednesday, three today) and every order was placed as the rules printed it. No missed 15-minute slot, no late exit, no rejected order.
+- **Missed:** the PCS January entry (above).
+- **Same-window reversals: 2.** MRNA on Wednesday (sold 250.65, bought back 249.20) and MPC today. Both followed the rule, and both cost almost nothing at this size.
 
 ## Growth paper (no real orders)
-5 names, cost $252.17, value **$261.52 (+3.71%)** at the 15:01 ET mark: ANET +27.3%, NET +8.5%, SNOW −0.3%, LLY −3.4%, CRWD −5.8%.
+5 names, cost $252.17, value **$264.77 (+5.0%)** at the close: ANET +29.4%, NET +9.4%, SNOW +1.2%, LLY −2.1%, CRWD −4.7%.
 
-## Tomorrow and what's due
-- **12-24 (Thu): early close at 1:00 pm ET.** The swing window moves to **12:20-12:52 ET**. LEVX runs a morning exit only (no DAY or NIGHT leg). Not TOM.
-- **12-25:** market closed.
-- **TOM** starts on the last trading day of December (12-31) and runs through the first 3 sessions of January.
-- **PCS:** needs prompt v22 pasted. Next entry day 2027-01-19 (the session after the 01-15 monthly expiration).
+## What's next
+- **12-25 (Fri):** market closed.
+- **12-28 (Mon):** normal session, swing window 15:20-15:52 ET. Not a turn-of-the-month day. Also due: the weekly scorecard, the BBW search and the growth research.
+- **Turn of the month:** starts Thursday 12-31 and runs through the first 3 sessions of January. It turns on QLD and every SWING_M pick, whatever the 200-day averages say.
+- **First session of January:** new SWING_M picks.
