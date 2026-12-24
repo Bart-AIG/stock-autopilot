@@ -1,8 +1,8 @@
 # Chart-setup score backtest (setups.py)
 
-Run 2026-10-14 16:03Z. 159 large caps (S&P 100 + Nasdaq-100 as of end-2018), scored every 2 sessions from 2019-01-01, by the production scorer on daily OHLC + volume. Returns are in EXCESS of SPY over the same window. **In band** = price -8% to +5% vs its 200-day SMA, the Quality @ 200-day list's band.
+Run 2026-12-24 03:04Z. 127 large caps (S&P 100 + Nasdaq-100 as of end-2018), scored every 2 sessions from 2019-01-01, by the production scorer on daily OHLC + volume. Returns are in EXCESS of SPY over the same window. **In band** = price -8% to +5% vs its 200-day SMA, the Quality @ 200-day list's band.
 
-Samples: 151415 total, 51484 in band.
+Samples: 124020 total, 42929 in band.
 
 ## 1. Does ranking by score pick better names? (the question asked)
 
@@ -10,10 +10,10 @@ On each date the in-band names are ranked by setup score. **IC** = rank correlat
 
 | Sample | Dates | IC mean | IC > 0 | Non-overlap dates | IC (non-overlap) | t | Top 3 vs avg | Top 3 wins | Top 3 (non-overlap) | t |
 |---|---|---|---|---|---|---|---|---|---|---|
-| In band, 2019-2026 | 923 | -0.039 | 40% | 29 | -0.111 | -3.1 | -0.56% | 46% | -3.54% | -2.0 |
-| In band, 2019-2022 | 480 | -0.031 | 40% | 15 | -0.125 | -2.5 | +0.04% | 50% | -3.89% | -1.8 |
-| In band, 2023-2026 | 443 | -0.048 | 40% | 14 | -0.095 | -1.8 | -1.20% | 43% | -3.17% | -1.1 |
-| All samples (any distance) | 923 | -0.037 | 39% | 29 | -0.060 | -2.1 | -1.32% | 40% | -3.44% | -2.0 |
+| In band, 2019-2026 | 948 | -0.035 | 44% | 30 | -0.102 | -2.9 | -0.54% | 46% | -2.78% | -1.9 |
+| In band, 2019-2022 | 480 | -0.036 | 42% | 15 | -0.102 | -1.9 | -0.42% | 47% | -2.90% | -2.1 |
+| In band, 2023-2026 | 468 | -0.034 | 46% | 15 | -0.103 | -2.2 | -0.67% | 46% | -2.65% | -1.0 |
+| All samples (any distance) | 948 | -0.038 | 40% | 30 | -0.065 | -2.6 | -1.45% | 41% | -2.65% | -1.4 |
 
 ## 2. Return by label and by score quintile
 
@@ -21,116 +21,116 @@ On each date the in-band names are ranked by setup score. **IC** = rank correlat
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| WEAK | 17842 | -0.06% | +0.35% | -0.62% | 48.2% | -0.96% |
-| NEUTRAL | 14461 | -0.27% | -0.63% | -1.60% | 44.6% | -1.24% |
-| CONSTRUCTIVE | 11030 | -0.27% | -0.75% | -1.63% | 44.9% | -1.40% |
-| STRONG | 6324 | -0.53% | -1.06% | -1.65% | 45.0% | -1.29% |
-| **All** | 49657 | -0.23% | -0.36% | -1.23% | 46.0% | -1.18% |
+| WEAK | 14818 | +0.05% | +0.32% | -0.51% | 48.5% | -1.20% |
+| NEUTRAL | 12224 | -0.18% | -0.61% | -1.38% | 45.2% | -1.30% |
+| CONSTRUCTIVE | 9179 | -0.09% | -0.59% | -1.21% | 46.1% | -1.36% |
+| STRONG | 5249 | -0.34% | -1.06% | -1.53% | 45.4% | -1.24% |
+| **All** | 41470 | -0.10% | -0.33% | -1.04% | 46.6% | -1.27% |
 
 ### In band: by score quintile (Q5 = highest scores)
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| Q1 | 11227 | +0.09% | +0.57% | -0.35% | 49.0% | -0.62% |
-| Q2 | 10353 | -0.33% | -0.24% | -1.19% | 46.3% | -1.59% |
-| Q3 | 10723 | -0.24% | -0.62% | -1.64% | 44.4% | -1.08% |
-| Q4 | 7903 | -0.13% | -0.49% | -1.36% | 45.6% | -1.12% |
-| Q5 | 9451 | -0.56% | -1.17% | -1.85% | 44.3% | -1.56% |
-| **All** | 49657 | -0.23% | -0.36% | -1.23% | 46.0% | -1.18% |
+| Q1 | 9269 | +0.22% | +0.49% | -0.32% | 49.1% | -0.95% |
+| Q2 | 8713 | -0.25% | -0.23% | -1.01% | 46.8% | -1.75% |
+| Q3 | 9060 | -0.15% | -0.57% | -1.39% | 45.1% | -1.05% |
+| Q4 | 6569 | +0.03% | -0.34% | -1.05% | 46.6% | -1.19% |
+| Q5 | 7859 | -0.35% | -1.11% | -1.56% | 45.2% | -1.42% |
+| **All** | 41470 | -0.10% | -0.33% | -1.04% | 46.6% | -1.27% |
 
 ### In band, 2019-2022: by label
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| WEAK | 8483 | +0.61% | +1.37% | +0.54% | 52.1% | +1.51% |
-| NEUTRAL | 7267 | +0.18% | +0.51% | -0.34% | 48.8% | +1.05% |
-| CONSTRUCTIVE | 5490 | +0.23% | +0.62% | -0.10% | 49.6% | +0.98% |
-| STRONG | 3110 | -0.42% | +0.26% | -0.25% | 48.9% | +0.80% |
-| **All** | 24350 | +0.26% | +0.80% | +0.03% | 50.1% | +1.16% |
+| WEAK | 6715 | +0.63% | +1.63% | +0.89% | 52.9% | +1.73% |
+| NEUTRAL | 5984 | +0.18% | +0.61% | -0.06% | 49.6% | +1.39% |
+| CONSTRUCTIVE | 4475 | +0.41% | +0.85% | +0.33% | 51.3% | +1.41% |
+| STRONG | 2542 | -0.51% | -0.12% | -0.28% | 48.9% | +0.44% |
+| **All** | 19716 | +0.30% | +0.92% | +0.30% | 51.0% | +1.39% |
 
 ### In band, 2023-2026: by label
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| WEAK | 9359 | -0.65% | -0.57% | -1.73% | 44.7% | -3.34% |
-| NEUTRAL | 7194 | -0.70% | -1.78% | -3.06% | 40.4% | -3.70% |
-| CONSTRUCTIVE | 5540 | -0.74% | -2.10% | -3.45% | 40.2% | -3.92% |
-| STRONG | 3214 | -0.64% | -2.34% | -3.57% | 41.1% | -3.48% |
-| **All** | 25307 | -0.68% | -1.47% | -2.73% | 42.0% | -3.59% |
+| WEAK | 8103 | -0.40% | -0.76% | -1.61% | 44.8% | -3.77% |
+| NEUTRAL | 6240 | -0.51% | -1.77% | -2.72% | 41.0% | -4.06% |
+| CONSTRUCTIVE | 4704 | -0.53% | -1.96% | -3.18% | 41.2% | -4.16% |
+| STRONG | 2707 | -0.18% | -1.95% | -3.20% | 42.1% | -2.92% |
+| **All** | 21754 | -0.44% | -1.46% | -2.45% | 42.6% | -3.83% |
 
 ### All samples: by label
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| WEAK | 43230 | +0.24% | +0.73% | -0.40% | 48.8% | +0.04% |
-| NEUTRAL | 46546 | -0.11% | -0.22% | -1.24% | 46.0% | +0.26% |
-| CONSTRUCTIVE | 36634 | -0.13% | -0.37% | -1.25% | 45.8% | -0.32% |
-| STRONG | 19918 | -0.41% | -0.99% | -1.52% | 45.1% | -0.97% |
-| **All** | 146328 | -0.05% | -0.08% | -1.05% | 46.7% | -0.12% |
+| WEAK | 35331 | +0.34% | +0.72% | -0.32% | 49.0% | +0.02% |
+| NEUTRAL | 38159 | -0.14% | -0.33% | -1.22% | 45.8% | -0.10% |
+| CONSTRUCTIVE | 30084 | -0.10% | -0.49% | -1.20% | 46.0% | -0.74% |
+| STRONG | 16507 | -0.25% | -1.02% | -1.54% | 45.1% | -1.13% |
+| **All** | 120081 | -0.00% | -0.16% | -1.02% | 46.7% | -0.37% |
 
 ## 3. Each component on its own (in band, 63-session excess)
 
 | Component | n with | Excess with | n without | Excess without | Difference | Beat SPY with |
 |---|---|---|---|---|---|---|
-| bull_flag:forming | 1345 | +0.64% | 48312 | -0.39% | +1.03% | 48.8% |
-| bull_flag:near | 761 | -1.92% | 48896 | -0.33% | -1.59% | 41.8% |
-| double_bottom:breakout | 2631 | -1.54% | 47026 | -0.29% | -1.25% | 43.0% |
-| double_bottom:forming | 6281 | -0.44% | 43376 | -0.35% | -0.10% | 45.6% |
-| double_bottom:fresh_breakout | 1474 | -0.94% | 48183 | -0.34% | -0.60% | 44.5% |
-| double_bottom:near | 2979 | -1.29% | 46678 | -0.30% | -1.00% | 42.2% |
-| falling_wedge:breakout | 1257 | -1.27% | 48400 | -0.33% | -0.94% | 45.4% |
-| falling_wedge:forming | 1397 | +0.77% | 48260 | -0.39% | +1.16% | 49.7% |
-| falling_wedge:fresh_breakout | 2539 | -0.78% | 47118 | -0.33% | -0.44% | 45.1% |
-| falling_wedge:near | 2126 | -1.16% | 47531 | -0.32% | -0.84% | 43.8% |
-| higher_low | 24550 | -0.67% | 25107 | -0.05% | -0.62% | 45.2% |
-| macd_above | 16470 | -0.51% | 33187 | -0.28% | -0.23% | 45.4% |
-| macd_cross | 9519 | -0.11% | 40138 | -0.42% | +0.30% | 46.8% |
-| pen_60d_low | 5624 | +0.37% | 44033 | -0.45% | +0.82% | 48.1% |
-| pen_falling_50d | 19491 | +0.26% | 30166 | -0.76% | +1.01% | 47.9% |
-| reclaim_50d | 11513 | -0.44% | 38144 | -0.33% | -0.10% | 46.2% |
-| rising_20d | 19159 | -0.82% | 30498 | -0.07% | -0.75% | 44.8% |
-| rsi_divergence | 3420 | +0.41% | 46237 | -0.41% | +0.82% | 47.3% |
-| up_volume | 23522 | -0.77% | 26135 | +0.02% | -0.79% | 45.3% |
+| bull_flag:forming | 1089 | +0.97% | 40381 | -0.36% | +1.33% | 50.0% |
+| bull_flag:near | 618 | -1.48% | 40852 | -0.31% | -1.17% | 44.5% |
+| double_bottom:breakout | 2247 | -1.44% | 39223 | -0.26% | -1.18% | 44.7% |
+| double_bottom:forming | 5387 | -0.37% | 36083 | -0.32% | -0.05% | 46.6% |
+| double_bottom:fresh_breakout | 1206 | -1.02% | 40264 | -0.31% | -0.71% | 45.0% |
+| double_bottom:near | 2475 | -1.19% | 38995 | -0.27% | -0.91% | 43.8% |
+| falling_wedge:breakout | 1031 | -1.33% | 40439 | -0.30% | -1.03% | 46.2% |
+| falling_wedge:forming | 1245 | +1.09% | 40225 | -0.37% | +1.46% | 50.9% |
+| falling_wedge:fresh_breakout | 2134 | -0.94% | 39336 | -0.30% | -0.64% | 45.5% |
+| falling_wedge:near | 1804 | -1.00% | 39666 | -0.30% | -0.70% | 45.1% |
+| higher_low | 20454 | -0.62% | 21016 | -0.04% | -0.58% | 45.9% |
+| macd_above | 13615 | -0.53% | 27855 | -0.23% | -0.30% | 45.9% |
+| macd_cross | 7872 | -0.17% | 33598 | -0.37% | +0.20% | 47.3% |
+| pen_60d_low | 4709 | +0.41% | 36761 | -0.42% | +0.84% | 48.6% |
+| pen_falling_50d | 16181 | +0.18% | 25289 | -0.65% | +0.83% | 48.2% |
+| reclaim_50d | 9542 | -0.37% | 31928 | -0.32% | -0.06% | 46.6% |
+| rising_20d | 15879 | -0.75% | 25591 | -0.06% | -0.69% | 45.4% |
+| rsi_divergence | 2899 | +0.42% | 38571 | -0.38% | +0.81% | 47.0% |
+| up_volume | 19618 | -0.66% | 21852 | -0.03% | -0.63% | 46.1% |
 
 ## 4. PRE-BREAKOUT score (Ryan, 2026-10-14: rank the names BEFORE the breakout)
 
 Two versions, both judged on 2023-2026, which neither was built from:
 - **PRE (written in advance):** +1 each for pattern forming, RSI divergence, fresh 60-day low, RSI(14) < 40, below the 20-day, >= 8% off the 60-day high, volume drying up; -1 for a pattern already broken out (setups.PRE_WEIGHTS).
-- **FIT (2019-2022 only):** +1 for every trait that beat by > 0.5% in 2019-2022, -1 for every trait that lagged by > 0.5%. Chosen weights: `{'below_20d': 1, 'pattern_forming': -1, 'pullback_8pct': 1, 'rising_20d': -1, 'up_volume': -1}`.
+- **FIT (2019-2022 only):** +1 for every trait that beat by > 0.5% in 2019-2022, -1 for every trait that lagged by > 0.5%. Chosen weights: `{'below_20d': 1, 'below_falling_50d': 1, 'pattern_broke_out': -1, 'pattern_forming': -1, 'pullback_8pct': 1, 'rising_20d': -1}`.
 
 | Score | Sample | Dates | IC mean | IC > 0 | Non-overlap dates | IC (non-overlap) | t | Top 3 vs avg | Top 3 wins | Top 3 (non-overlap) | t |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| PRE | Train 2019-22 | 480 | +0.018 | 51% | 15 | +0.089 | 1.7 | -0.07% | 49% | +2.78% | 0.9 |
-| PRE | **Test 2023-26** | 443 | +0.044 | 58% | 14 | +0.097 | 2.0 | +1.39% | 53% | +2.91% | 1.0 |
-| PRE | All in band | 923 | +0.031 | 54% | 29 | +0.093 | 2.6 | +0.63% | 50% | +2.84% | 1.3 |
-| FIT | Train 2019-22 | 480 | +0.024 | 60% | 15 | +0.001 | 0.0 | +0.15% | 49% | -0.20% | -0.1 |
-| FIT | **Test 2023-26** | 443 | +0.031 | 55% | 14 | +0.042 | 0.7 | +0.45% | 51% | +4.62% | 2.2 |
-| FIT | All in band | 923 | +0.027 | 58% | 29 | +0.012 | 0.4 | +0.29% | 50% | +2.13% | 1.3 |
-| Old setup score | Train 2019-22 | 480 | -0.031 | 40% | 15 | -0.125 | -2.5 | +0.04% | 50% | -3.89% | -1.8 |
-| Old setup score | **Test 2023-26** | 443 | -0.048 | 40% | 14 | -0.095 | -1.8 | -1.20% | 43% | -3.17% | -1.1 |
-| Old setup score | All in band | 923 | -0.039 | 40% | 29 | -0.111 | -3.1 | -0.56% | 46% | -3.54% | -2.0 |
+| PRE | Train 2019-22 | 480 | +0.020 | 53% | 15 | +0.083 | 1.7 | -0.01% | 48% | +2.68% | 0.9 |
+| PRE | **Test 2023-26** | 468 | +0.030 | 55% | 15 | +0.102 | 2.3 | +1.15% | 52% | +3.07% | 1.4 |
+| PRE | All in band | 948 | +0.025 | 54% | 30 | +0.093 | 2.9 | +0.56% | 50% | +2.88% | 1.5 |
+| FIT | Train 2019-22 | 480 | +0.033 | 58% | 15 | +0.091 | 1.7 | +0.98% | 54% | -0.06% | -0.0 |
+| FIT | **Test 2023-26** | 468 | +0.022 | 50% | 15 | +0.061 | 1.0 | +0.88% | 53% | +1.31% | 0.5 |
+| FIT | All in band | 948 | +0.028 | 54% | 30 | +0.076 | 1.9 | +0.93% | 53% | +0.62% | 0.4 |
+| Old setup score | Train 2019-22 | 480 | -0.036 | 42% | 15 | -0.102 | -1.9 | -0.42% | 47% | -2.90% | -2.1 |
+| Old setup score | **Test 2023-26** | 468 | -0.034 | 46% | 15 | -0.103 | -2.2 | -0.67% | 46% | -2.65% | -1.0 |
+| Old setup score | All in band | 948 | -0.035 | 44% | 30 | -0.102 | -2.9 | -0.54% | 46% | -2.78% | -1.9 |
 
 ### PRE score, TEST 2023-26 in band, by quintile (Q5 = most pulled back / coiled)
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| Q1 | 5336 | -0.47% | -2.73% | -3.83% | 38.3% | -4.84% |
-| Q2 | 5733 | -0.75% | -1.77% | -3.14% | 41.1% | -3.35% |
-| Q3 | 5947 | -0.77% | -1.33% | -2.63% | 41.6% | -3.21% |
-| Q4 | 4209 | -0.86% | -1.18% | -2.06% | 44.2% | -3.68% |
-| Q5 | 4082 | -0.55% | +0.07% | -1.25% | 46.5% | -2.76% |
-| **All** | 25307 | -0.68% | -1.47% | -2.73% | 42.0% | -3.59% |
+| Q1 | 4506 | -0.05% | -2.41% | -3.44% | 39.3% | -4.41% |
+| Q2 | 4914 | -0.63% | -1.87% | -2.93% | 41.1% | -3.62% |
+| Q3 | 5117 | -0.59% | -1.37% | -2.14% | 42.9% | -3.74% |
+| Q4 | 3614 | -0.53% | -1.38% | -2.03% | 44.1% | -4.00% |
+| Q5 | 3603 | -0.34% | +0.09% | -1.10% | 47.0% | -3.35% |
+| **All** | 21754 | -0.44% | -1.46% | -2.45% | 42.6% | -3.83% |
 
 ### PRE score, TRAIN 2019-22 in band, by quintile
 
 | Bucket | n (63d) | 21d excess | 63d excess | 63d median | 63d beat SPY | 126d excess |
 |---|---|---|---|---|---|---|
-| Q1 | 5574 | -0.05% | +0.33% | -0.39% | 48.5% | +0.50% |
-| Q2 | 5749 | +0.18% | +0.61% | +0.08% | 50.3% | +0.44% |
-| Q3 | 5448 | +0.45% | +1.05% | +0.17% | 50.6% | +1.55% |
-| Q4 | 4009 | +0.70% | +1.38% | +0.61% | 52.0% | +2.50% |
-| Q5 | 3570 | +0.13% | +0.82% | -0.08% | 49.5% | +1.29% |
-| **All** | 24350 | +0.26% | +0.80% | +0.03% | 50.1% | +1.16% |
+| Q1 | 4535 | -0.01% | +0.32% | -0.19% | 49.3% | +0.79% |
+| Q2 | 4662 | +0.30% | +0.67% | +0.26% | 51.0% | +0.73% |
+| Q3 | 4375 | +0.46% | +1.26% | +0.59% | 52.3% | +1.93% |
+| Q4 | 3236 | +0.66% | +1.52% | +0.88% | 52.5% | +2.62% |
+| Q5 | 2908 | +0.11% | +1.06% | +0.11% | 50.5% | +1.21% |
+| **All** | 19716 | +0.30% | +0.92% | +0.30% | 51.0% | +1.39% |
 
 ### Each trait, by period
 
@@ -138,41 +138,41 @@ Two versions, both judged on 2023-2026, which neither was built from:
 
 | Trait | n with | 63d excess with | without | Difference | Beat SPY with |
 |---|---|---|---|---|---|
-| below_20d | 12459 | +1.05% | +0.54% | +0.50% | 50.7% |
-| below_falling_50d | 8914 | +1.08% | +0.64% | +0.43% | 51.1% |
-| fresh_60d_low | 2536 | +0.73% | +0.81% | -0.08% | 50.1% |
-| higher_low | 12412 | +0.65% | +0.96% | -0.32% | 49.8% |
-| macd_above | 8218 | +0.61% | +0.90% | -0.29% | 49.5% |
-| macd_cross | 4544 | +0.67% | +0.83% | -0.17% | 49.8% |
-| pattern_broke_out | 3797 | +0.49% | +0.86% | -0.37% | 49.1% |
-| pattern_forming | 7598 | +0.33% | +1.02% | -0.68% | 48.2% |
-| pullback_8pct | 11167 | +1.46% | +0.25% | +1.21% | 51.9% |
-| reclaim_50d | 5811 | +0.59% | +0.87% | -0.27% | 50.0% |
-| rising_20d | 9836 | +0.49% | +1.01% | -0.52% | 49.3% |
-| rsi14_below_40 | 4682 | +0.95% | +0.77% | +0.18% | 50.6% |
-| rsi_divergence | 1503 | +1.11% | +0.78% | +0.33% | 51.0% |
-| up_volume | 11952 | +0.55% | +1.05% | -0.50% | 50.1% |
-| volume_drying | 6284 | +0.72% | +0.83% | -0.11% | 49.5% |
+| below_20d | 9998 | +1.21% | +0.62% | +0.60% | 51.6% |
+| below_falling_50d | 7137 | +1.25% | +0.73% | +0.52% | 51.9% |
+| fresh_60d_low | 2046 | +0.83% | +0.93% | -0.10% | 50.9% |
+| higher_low | 10128 | +0.74% | +1.11% | -0.36% | 51.0% |
+| macd_above | 6729 | +0.64% | +1.06% | -0.42% | 50.3% |
+| macd_cross | 3638 | +0.86% | +0.93% | -0.08% | 50.7% |
+| pattern_broke_out | 3100 | +0.05% | +1.08% | -1.03% | 49.0% |
+| pattern_forming | 6227 | +0.53% | +1.10% | -0.56% | 49.6% |
+| pullback_8pct | 9051 | +1.52% | +0.41% | +1.11% | 52.6% |
+| reclaim_50d | 4695 | +0.66% | +1.00% | -0.34% | 50.9% |
+| rising_20d | 8067 | +0.56% | +1.17% | -0.61% | 50.3% |
+| rsi14_below_40 | 3768 | +1.26% | +0.84% | +0.42% | 51.6% |
+| rsi_divergence | 1216 | +0.83% | +0.93% | -0.09% | 49.5% |
+| up_volume | 9813 | +0.68% | +1.15% | -0.47% | 51.3% |
+| volume_drying | 5149 | +0.89% | +0.93% | -0.04% | 50.9% |
 
 ### Test 2023-2026 (in band, never used to build anything)
 
 | Trait | n with | 63d excess with | without | Difference | Beat SPY with |
 |---|---|---|---|---|---|
-| below_20d | 13805 | -1.06% | -1.97% | +0.90% | 43.3% |
-| below_falling_50d | 10577 | -0.43% | -2.22% | +1.79% | 45.2% |
-| fresh_60d_low | 3088 | +0.07% | -1.69% | +1.76% | 46.5% |
-| higher_low | 12138 | -2.01% | -0.98% | -1.04% | 40.5% |
-| macd_above | 8252 | -1.63% | -1.40% | -0.23% | 41.4% |
-| macd_cross | 4975 | -0.83% | -1.63% | +0.80% | 44.0% |
-| pattern_broke_out | 4135 | -2.62% | -1.25% | -1.37% | 40.0% |
-| pattern_forming | 8637 | -1.46% | -1.48% | +0.02% | 42.1% |
-| pullback_8pct | 11701 | -0.45% | -2.35% | +1.90% | 45.2% |
-| reclaim_50d | 5702 | -1.48% | -1.47% | -0.02% | 42.3% |
-| rising_20d | 9323 | -2.20% | -1.05% | -1.15% | 40.0% |
-| rsi14_below_40 | 5345 | -0.71% | -1.68% | +0.97% | 45.0% |
-| rsi_divergence | 1917 | -0.15% | -1.58% | +1.44% | 44.4% |
-| up_volume | 11570 | -2.14% | -0.91% | -1.23% | 40.3% |
-| volume_drying | 6240 | -1.29% | -1.53% | +0.25% | 42.9% |
+| below_20d | 12080 | -1.08% | -1.93% | +0.85% | 43.9% |
+| below_falling_50d | 9044 | -0.67% | -2.02% | +1.35% | 45.3% |
+| fresh_60d_low | 2663 | +0.09% | -1.68% | +1.77% | 46.8% |
+| higher_low | 10326 | -1.96% | -1.01% | -0.95% | 40.9% |
+| macd_above | 6886 | -1.67% | -1.36% | -0.31% | 41.6% |
+| macd_cross | 4234 | -1.05% | -1.56% | +0.51% | 44.3% |
+| pattern_broke_out | 3543 | -2.24% | -1.31% | -0.94% | 41.9% |
+| pattern_forming | 7486 | -1.38% | -1.50% | +0.13% | 43.1% |
+| pullback_8pct | 10038 | -0.73% | -2.09% | +1.36% | 45.1% |
+| reclaim_50d | 4847 | -1.37% | -1.48% | +0.11% | 42.6% |
+| rising_20d | 7812 | -2.11% | -1.09% | -1.02% | 40.4% |
+| rsi14_below_40 | 4680 | -0.59% | -1.70% | +1.11% | 45.8% |
+| rsi_divergence | 1683 | +0.13% | -1.59% | +1.72% | 45.2% |
+| up_volume | 9805 | -2.00% | -1.01% | -0.99% | 40.9% |
+| volume_drying | 5453 | -1.35% | -1.50% | +0.15% | 43.8% |
 
 ## Honest limits
 
@@ -180,3 +180,38 @@ Two versions, both judged on 2023-2026, which neither was built from:
 - The business-quality screen (margins, growth, ROE) can't be applied point in time, so this is the chart score on large caps near their 200-day, not the exact list.
 - Constituents are as of end-2018 (no hindsight), but names acquired since drop out if FMP lacks their history: a small survivorship bias toward names that lasted.
 - No costs: these are signal tests, not a strategy.
+
+## Data notes
+
+- C: no usable history (none rows), dropped
+- CAT: no usable history (none rows), dropped
+- CVS: no usable history (none rows), dropped
+- CVX: no usable history (none rows), dropped
+- DHR: no usable history (none rows), dropped
+- GILD: no usable history (none rows), dropped
+- GM: no usable history (none rows), dropped
+- GOOGL: no usable history (none rows), dropped
+- KO: no usable history (none rows), dropped
+- LLY: no usable history (none rows), dropped
+- LMT: no usable history (none rows), dropped
+- NFLX: no usable history (none rows), dropped
+- NKE: no usable history (none rows), dropped
+- NVDA: no usable history (none rows), dropped
+- SBUX: no usable history (none rows), dropped
+- SLB: no usable history (none rows), dropped
+- SO: no usable history (none rows), dropped
+- VZ: no usable history (none rows), dropped
+- WBA: no usable history (none rows), dropped
+- WFC: no usable history (none rows), dropped
+- ALGN: no usable history (none rows), dropped
+- AMAT: no usable history (none rows), dropped
+- ASML: no usable history (none rows), dropped
+- EA: no usable history (none rows), dropped
+- EBAY: no usable history (none rows), dropped
+- EXPE: no usable history (none rows), dropped
+- JD: no usable history (none rows), dropped
+- KLAC: no usable history (none rows), dropped
+- LBTYA: no usable history (none rows), dropped
+- TTWO: no usable history (none rows), dropped
+- UAL: no usable history (none rows), dropped
+- ULTA: no usable history (none rows), dropped
