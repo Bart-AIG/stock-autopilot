@@ -1,14 +1,14 @@
-Margin ladder: stage 1 of 4, borrowing limit $10,000
+Margin ladder: stage 2 of 4, borrowing limit $25,000
 
-**12:07 pm CT Thu Dec 24 (provisional, the close decides).** Joint account, advisory: you raise the limit and place the orders.
+**1:07 pm CT Thu Dec 24.** Joint account, advisory: you raise the limit and place the orders.
 
 QQQ $680.88 (50-day $672.84, 200-day $688.55, high $759.66). SPY $740.20 (50-day $738.61, 200-day $737.04, high $779.09). VIX 14.82.
 
 | Stage | Limit | Status | Dip trigger | Confirmation trigger | Buys |
 |---|---|---|---|---|---|
 | 1 | $10,000 | DONE | not met | yes: QQQ $680.88 vs $648 or SPY $740.20 vs $716; yes: VIX close 14.82 under 26 | NVDA $6,000, META $6,000, QQQI $6,000, SOXX $2,000, MU $2,000, RBRK $1,200 |
-| 2 | $25,000 | NEXT | not met | yes: QQQ $680.88 vs its 200-day $688.55 or SPY $740.20 vs its 200-day $737.04; yes: VIX close 14.82 under 22 | NVDA $2,500, META $2,500, QQQI $5,000, SPCX $3,000, COHR $2,000 |
-| 3 | $40,000 | later | none | yes: QQQ $680.88 vs its 50-day $672.84; yes: SPY $740.20 vs its 50-day $738.61; yes: VIX close 14.82 under 20; yes: QQQ 23 sessions without a new closing low (needs 10) | QQQI $5,000, SPCX $2,500, SOXX $2,000, MU $2,000, BE $1,500, NBIS $1,500, RBRK $500 |
+| 2 | $25,000 | DONE | not met | yes: QQQ $680.88 vs its 200-day $688.55 or SPY $740.20 vs its 200-day $737.04; yes: VIX close 14.82 under 22 | NVDA $2,500, META $2,500, QQQI $5,000, SPCX $3,000, COHR $2,000 |
+| 3 | $40,000 | NEXT | none | yes: QQQ $680.88 vs its 50-day $672.84; yes: SPY $740.20 vs its 50-day $738.61; yes: VIX close 14.82 under 20; yes: QQQ 23 sessions without a new closing low (needs 10) | QQQI $5,000, SPCX $2,500, SOXX $2,000, MU $2,000, BE $1,500, NBIS $1,500, RBRK $500 |
 | 4 | $60,000 | later | none | no: QQQ $680.88 vs $736.87 (3% under its high $759.66); no: SPY $740.20 vs $755.72 (3% under its high $779.09); yes: VIX close 14.82 under 18; yes: QQQ 200-day rising ($683.50 20 sessions ago, $688.55 now) | NVDA $2,420, META $2,420, QQQI $3,980, SPCX $1,450, SOXX $1,960, MU $1,960, COHR $1,970, RBRK $1,420, BE $1,480, NBIS $1,480 |
 
 **De-lever rules** (they apply from the stage shown):
@@ -27,4 +27,5 @@ QQQ $680.88 (50-day $672.84, 200-day $688.55, high $759.66). SPY $740.20 (50-day
 **History:**
 
 - 2026-12-21: unlock to stage 1
+- 2026-12-24: unlock to stage 2
 
