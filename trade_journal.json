@@ -17313,6 +17313,29 @@
         }
       ],
       "duties": "capital.py drawdown written. Fill check: all 3 filled 17:46Z. BBW: 17:30Z candle no signal. LEVX: phase morning on the early-close date, targets 0, nothing held. PCS: live, not an entry day, no position. Growth paper already marked at 17:36Z. Daily report: first post-close run writes it."
+    },
+    {
+      "run_utc": "2026-12-24T18:02Z",
+      "run_type": "post_close_overnight",
+      "trading_day_et": "2026-12-24",
+      "headline": "First post-bell run (13:01 ET, early close, prompt v22): BBW NVDL 17:45Z last candle no signal; post-bell drawdown reading; daily report and week review written. No orders.",
+      "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, CRWD 0.333394, PANW 0.173176, AMD 0.178896 (swing_m), no options, 7 agent orders today all filled. TV 3786.00, UBP 3355.00, user value 0, sleeve money 3786.00, base 3596.70, deployable 3165.70. U -0.79, R 149.26 (fresh). index 0.947732, dd -7.27% (none; $519.76 to notify, $723.90 to halt). Today -0.03%, MTD +3.90%, since start -5.23%.",
+      "tape": "Last regular trades: QQQ 680.77 (+0.52%), SPY 740.11, SOXX 141.74, TQQQ 54.50, SOXL 38.845, NVDL 11.68.",
+      "why_flat": "After the bell: no swing, LEVX or PCS action. BBW no signal.",
+      "weekly_review": {
+        "period": "2026-12-21..2026-12-24. Taken today because Friday 12-25 is a holiday and this is the week's last daily report. Broker figures read 18:01Z.",
+        "realized_usd": -2.57,
+        "closes": "4 (the broker counts the NVDL sale as 2): BBW NVDL -4.02, MRNA +0.27, MRNA +1.10, MPC +0.06 (plus broker rounding). Opened and held: TGT 12-21; VLO, CRWD, PANW, AMD 12-24.",
+        "vs_qqq": "Sleeve index 0.947677 -> 0.947732 (+0.01%); QQQ 677.90 -> 680.77 (+0.42%). Drawdown at the end -7.27%.",
+        "legacy": "Closed 2026-10-14.",
+        "growth_paper": "$264.77 on $252.17 cost (+5.0%).",
+        "execution_fidelity": "Decision-window runs: 12-21 15:31/15:46, 12-22 15:31/15:46, 12-23 15:31/15:46, 12-24 12:31/12:35/12:46 ET; every target executed as decide() printed. BBW: no missed slot, no late exit. LEVX: all MORNING, DAY and NIGHT slots ran, no entries, no late exits (12-21 09:31 inputs were stale, rebuilt the same morning).",
+        "pcs": "January cycle missed: the 12-21 entry-day runs were on v21. Next entry 2027-01-19.",
+        "reversals": "Two same-window reversals from re-running decide() on fresher prices: MRNA 12-23 (sold 250.65, re-bought 249.20) and MPC 12-24 (bought 366.28, sold 366.53).",
+        "best_execution": "BBW NVDL 12-21 round trip: entry and exit both filled within two minutes of the candle close.",
+        "worst_execution": "The missed PCS entry."
+      },
+      "duties": "capital.py drawdown written; BBW last_candle -> 17:45Z; daily report written for 12-24. Later runs today end per MARKET CLOCK. Next session Mon 2026-12-28."
     }
   ]
 }
