@@ -17217,6 +17217,44 @@
       "tape": "17:18:55Z QQQ 681.84, SOXX 142.84, TQQQ 54.76, SOXL 39.765, NVDL 11.775, MRNA 251.56, TGT 159.01.",
       "why_flat": "Swing: half-day window 12:20-12:52 ET, run started 12:18 ET (next fires 12:31/12:46 ET decide). LEVX: phase morning on EARLY_CLOSE date, targets 0, nothing held. BBW: newest candle (17:00Z) already evaluated.",
       "duties": "capital.py drawdown written. PCS: v22 paste-pending, no PCS action on v21."
+    },
+    {
+      "run_utc": "2026-12-24T17:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-24",
+      "headline": "12:31 ET HALF-DAY DECISION WINDOW (prompt v21, early close 13:00 ET): SWING_M sold MRNA, bought VLO and MPC (IBS legs on), kept TGT; SWING_Q flat (QQQ below 200-day); BBW 17:15Z no signal; LEVX morning phase, nothing held.",
+      "reconciliation": "Pre-trade ZERO DRIFT: MRNA 0.346346 + TGT 0.540408 (swing_m), no options, 0 orders today. TV 3786.32, UBP 3612.84, user value 0, sleeve money 3786.32, base 3597.00, deployable 3423.52. U 0.94, R 148.10 (fresh). index 0.947875, dd -7.26% (none). Trade approvals OFF; VLO/MPC tradable, fractional.",
+      "decide": "QQQ px 681.66 < sma200 688.56, rsi2 81.6, ibs 0.63 -> QLD 0. Picks: MRNA ibs 0.80 rsi2 95.6 -> out; MU/DELL/WDC below 200d; PANW rsi2 98 ibs 0.29; AMD rsi2 45 ibs 0.35; CRWD rsi2 88 ibs 0.27 -> out; VLO ibs 0.092 IN $86.33; MPC ibs 0.176 IN $86.33; TGT ibs 0.094 IN (held). next session not TOM.",
+      "orders": [
+        {
+          "symbol": "MRNA",
+          "side": "sell",
+          "qty": 0.346346,
+          "avg": 252.39,
+          "id": "6b2d570f-3f10-495c-bfdf-86d8c22845a6",
+          "state": "filled",
+          "pnl": 1.1
+        },
+        {
+          "symbol": "VLO",
+          "side": "buy",
+          "usd": 86.33,
+          "qty": 0.23534,
+          "avg": 366.83,
+          "id": "6b2d5711-f92c-4f22-8176-4db4d1647fef",
+          "state": "filled"
+        },
+        {
+          "symbol": "MPC",
+          "side": "buy",
+          "usd": 86.33,
+          "qty": 0.235694,
+          "avg": 366.28,
+          "id": "6b2d5713-aabe-4856-99d3-ccde17503077",
+          "state": "filled"
+        }
+      ],
+      "duties": "capital.py drawdown written; BBW last_candle -> 17:15Z. Fill check: all 3 filled 17:32Z. PCS: v22 paste-pending, no PCS action on v21. Daily report: first post-close run writes it."
     }
   ]
 }
