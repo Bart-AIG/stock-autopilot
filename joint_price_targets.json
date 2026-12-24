@@ -1,118 +1,209 @@
 {
   "_comment": "Joint price targets (set 2026-10-09, Ryan live turn). Three methods per joint holding: 1 fundamental (valuation.json fwd target, else history fair value at MED/HIGH), 2 Robinhood mean analyst target, 3 median of dated named-analyst targets (price_target_research.json). Final = median of three / average of two / one alone (LOW). One price_above alert per holding at the final target, managed by price_targets.plan_alerts(). ONLY alerts listed in managed_alerts may be created, moved or deleted by the routine; risk_watch.grade() skips them. reached = targets already hit (not re-armed until the target rises >3%). Advisory only: the agent never trades the joint account.",
-  "asof_utc": "2026-12-23T20:30Z",
+  "asof_utc": "2026-12-24T20:29Z",
   "rows": {
     "META": {
-      "price": 730.56,
+      "price": 737.74,
       "methods": {
-        "fundamental": 983.53,
+        "fundamental": 983.62,
         "robinhood": 840.13,
         "analysts": 840.0
       },
       "final": 840.13,
       "agreement": "MED",
-      "upside_pct": 15.0,
+      "upside_pct": 13.9,
       "status": "BELOW TARGET",
       "spread_pct": 17.1,
       "alert": "set"
     },
     "APLD": {
-      "price": 11.3466,
+      "price": 11.75,
       "methods": {
-        "robinhood": 49.63,
+        "robinhood": 50.17,
         "analysts": 38.0
       },
-      "final": 43.81,
+      "final": 44.09,
       "agreement": "MED",
-      "upside_pct": 286.2,
+      "upside_pct": 275.2,
       "status": "BELOW TARGET",
-      "spread_pct": 26.5,
+      "spread_pct": 27.6,
+      "alert": "set"
+    },
+    "OKLO": {
+      "price": 20.725,
+      "methods": {
+        "robinhood": 43.5,
+        "analysts": 37.0
+      },
+      "final": 40.25,
+      "agreement": "MED",
+      "upside_pct": 94.2,
+      "status": "BELOW TARGET",
+      "spread_pct": 16.1,
       "alert": "set"
     },
     "AMZN": {
-      "price": 272.56,
+      "price": 274.31,
       "methods": {
-        "fundamental": 443.66,
+        "fundamental": 443.7,
         "robinhood": 328.73,
         "analysts": 350.0
       },
       "final": 350.0,
       "agreement": "MED",
-      "upside_pct": 28.4,
+      "upside_pct": 27.6,
       "status": "BELOW TARGET",
       "spread_pct": 32.8,
       "alert": "set"
     },
     "NFLX": {
-      "price": 64.385,
+      "price": 65.62,
       "methods": {
         "robinhood": 83.27
       },
       "final": 83.27,
       "agreement": "LOW",
-      "upside_pct": 29.3,
+      "upside_pct": 26.9,
       "status": "BELOW TARGET",
       "spread_pct": null,
       "alert": "set"
     },
+    "NOW": {
+      "price": 80.21,
+      "methods": {
+        "robinhood": 150.45,
+        "analysts": 190.0
+      },
+      "final": 170.22,
+      "agreement": "MED",
+      "upside_pct": 112.2,
+      "status": "BELOW TARGET",
+      "spread_pct": 23.2,
+      "alert": "set"
+    },
     "IREN": {
-      "price": 12.3801,
+      "price": 13.735,
       "methods": {
         "robinhood": 47.91,
         "analysts": 51.0
       },
       "final": 49.45,
       "agreement": "MED",
-      "upside_pct": 299.5,
+      "upside_pct": 260.1,
       "status": "BELOW TARGET",
       "spread_pct": 6.2,
       "alert": "set"
     },
+    "ONDS": {
+      "price": 5.165,
+      "methods": {
+        "robinhood": 16.68
+      },
+      "final": 16.68,
+      "agreement": "LOW",
+      "upside_pct": 222.9,
+      "status": "BELOW TARGET",
+      "spread_pct": null,
+      "alert": "set"
+    },
     "NBIS": {
-      "price": 94.54,
+      "price": 95.1,
       "methods": {
         "robinhood": 204.96
       },
       "final": 204.96,
       "agreement": "LOW",
-      "upside_pct": 116.8,
+      "upside_pct": 115.5,
       "status": "BELOW TARGET",
       "spread_pct": null,
       "alert": "set"
     },
     "SPCX": {
-      "price": 155.315,
+      "price": 155.1,
       "methods": {
         "robinhood": 256.22,
         "analysts": 265.0
       },
       "final": 260.61,
       "agreement": "MED",
-      "upside_pct": 67.8,
+      "upside_pct": 68.0,
       "status": "BELOW TARGET",
       "spread_pct": 3.4,
       "alert": "set"
     },
+    "CDNS": {
+      "price": 279.51,
+      "methods": {
+        "fundamental": 595.59,
+        "robinhood": 415.14
+      },
+      "final": 505.37,
+      "agreement": "LOW",
+      "upside_pct": 80.8,
+      "status": "BELOW TARGET",
+      "spread_pct": 35.7,
+      "alert": "set"
+    },
+    "CBRS": {
+      "price": 131.42,
+      "methods": {
+        "robinhood": 190.8,
+        "analysts": 250.0
+      },
+      "final": 220.4,
+      "agreement": "MED",
+      "upside_pct": 67.7,
+      "status": "BELOW TARGET",
+      "spread_pct": 26.9,
+      "alert": "set"
+    },
     "NU": {
-      "price": 13.275,
+      "price": 13.425,
       "methods": {
         "robinhood": 16.98,
         "analysts": 19.5
       },
       "final": 18.24,
       "agreement": "MED",
-      "upside_pct": 37.4,
+      "upside_pct": 35.9,
       "status": "BELOW TARGET",
       "spread_pct": 13.8,
       "alert": "set"
     },
     "LIS": {
-      "price": 7.54,
+      "price": 9.825,
       "methods": {},
       "final": null,
       "agreement": null,
       "upside_pct": null,
       "status": "NO TARGET",
+      "alert": "none"
+    },
+    "UNH": {
+      "price": 350.28,
+      "methods": {
+        "fundamental": 590.04,
+        "robinhood": 466.27,
+        "analysts": 452.5
+      },
+      "final": 466.27,
+      "agreement": "MED",
+      "upside_pct": 33.1,
+      "status": "BELOW TARGET",
+      "spread_pct": 29.5,
+      "alert": "set"
+    },
+    "WMB": {
+      "price": 74.87,
+      "methods": {
+        "fundamental": 46.69,
+        "robinhood": 87.87
+      },
+      "final": 67.28,
+      "agreement": "LOW",
+      "upside_pct": -10.1,
+      "status": "AT/ABOVE TARGET",
+      "spread_pct": 61.2,
       "alert": "none"
     }
   },
@@ -160,6 +251,36 @@
       "alert_id": "78095409-e7fa-4014-a6ef-20f1642a979f",
       "level": 18.24,
       "created_utc": "2026-12-21T20:28Z"
+    },
+    "CBRS": {
+      "alert_id": "3202e247-a5fa-407b-94d4-52738fe006f7",
+      "level": 220.4,
+      "created_utc": "2026-12-24T20:29Z"
+    },
+    "CDNS": {
+      "alert_id": "619d03a0-0e8f-48cc-bb6d-702bff17d32a",
+      "level": 505.37,
+      "created_utc": "2026-12-24T20:29Z"
+    },
+    "NOW": {
+      "alert_id": "cba37144-f22a-4c1c-b6b9-a1c64821063b",
+      "level": 170.22,
+      "created_utc": "2026-12-24T20:29Z"
+    },
+    "OKLO": {
+      "alert_id": "b92cbd23-f7a1-49c4-8007-01a4a1bb3617",
+      "level": 40.25,
+      "created_utc": "2026-12-24T20:29Z"
+    },
+    "ONDS": {
+      "alert_id": "f93ba979-dfa2-400d-ae7e-c53c2a5bf6b4",
+      "level": 16.68,
+      "created_utc": "2026-12-24T20:29Z"
+    },
+    "UNH": {
+      "alert_id": "3831160b-65fc-4917-b387-7a1e065a39c2",
+      "level": 466.27,
+      "created_utc": "2026-12-24T20:29Z"
     }
   },
   "reached": {
