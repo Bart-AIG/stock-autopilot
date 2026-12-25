@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-24T20:35Z",
+  "asof_utc": "2026-12-25T20:40Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -12,30 +12,6 @@
     "182791678945": "ira_traditional (managed)"
   },
   "lockouts": {
-    "CRDO": {
-      "loss_usd": -64.8,
-      "last_loss_sale": "2026-11-24",
-      "sales": 1,
-      "clear": "2026-12-25"
-    },
-    "CRWD": {
-      "loss_usd": -99.42,
-      "last_loss_sale": "2026-11-24",
-      "sales": 1,
-      "clear": "2026-12-25"
-    },
-    "SPCX": {
-      "loss_usd": -745.05,
-      "last_loss_sale": "2026-11-24",
-      "sales": 1,
-      "clear": "2026-12-25"
-    },
-    "TQQQ": {
-      "loss_usd": -430.5,
-      "last_loss_sale": "2026-11-24",
-      "sales": 1,
-      "clear": "2026-12-25"
-    },
     "APLD": {
       "loss_usd": -59.21,
       "last_loss_sale": "2026-11-25",
@@ -91,9 +67,9 @@
       "clear": "2027-01-10"
     },
     "MU": {
-      "loss_usd": -750.12,
+      "loss_usd": -119.52,
       "last_loss_sale": "2026-12-10",
-      "sales": 3,
+      "sales": 2,
       "clear": "2027-01-10"
     },
     "NOW": {
@@ -242,66 +218,6 @@
       "buy_date": "2026-11-05",
       "shares": 0.0391,
       "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
-      "symbol": "CRDO",
-      "account": "116713985343",
-      "buy_date": "2026-11-24",
-      "shares": 8.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "CRDO",
-      "account": "181054271778",
-      "buy_date": "2026-11-05",
-      "shares": 0.2922,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
-      "symbol": "CRDO",
-      "account": "183128941071",
-      "buy_date": "2026-11-06",
-      "shares": 0.2745,
-      "after_sale": false,
-      "permanent": true,
-      "recurring": false,
-      "managed": true
-    },
-    {
-      "symbol": "CRWD",
-      "account": "116713985343",
-      "buy_date": "2026-11-24",
-      "shares": 20.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "CRWD",
-      "account": "181054271778",
-      "buy_date": "2026-11-05",
-      "shares": 0.0559,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
-      "symbol": "CRWD",
-      "account": "718757339",
-      "buy_date": "2026-12-24",
-      "shares": 1.2584,
-      "after_sale": true,
       "permanent": false,
       "recurring": false,
       "managed": true
@@ -555,36 +471,6 @@
       "permanent": false,
       "recurring": false,
       "managed": false
-    },
-    {
-      "symbol": "SPCX",
-      "account": "116713985343",
-      "buy_date": "2026-12-24",
-      "shares": 324.0,
-      "after_sale": true,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "TQQQ",
-      "account": "116713985343",
-      "buy_date": "2026-11-24",
-      "shares": 175.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "TQQQ",
-      "account": "718757339",
-      "buy_date": "2026-12-18",
-      "shares": 45.8663,
-      "after_sale": true,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
     }
   ],
   "sell_traps": {
@@ -605,6 +491,7 @@
     "ONDS": "2027-01-24",
     "QQQ": "2027-01-24",
     "QQQI": "2027-01-24",
+    "SOXS": "2027-01-24",
     "SOXX": "2027-01-24",
     "SPCX": "2027-01-24",
     "UNH": "2027-01-24",
@@ -613,7 +500,10 @@
   "last_events": {
     "locked": [],
     "cleared": [
-      "COHR"
+      "CRDO",
+      "CRWD",
+      "SPCX",
+      "TQQQ"
     ],
     "extended": []
   },
