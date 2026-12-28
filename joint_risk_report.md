@@ -1,57 +1,62 @@
-RISK ORANGE (5) - down from RED 7: HYG back above 76.35 (by 1.5 cents); margin up to $34.9k after a 25-share SPCX buy
+RISK RED (8) - up from ORANGE 5: HYG under 76.35 again (by half a cent) and SPY under its 50-day; margin up to $37.9k
 
-**Joint risk watch, 2026-12-24 16:41Z (10:41 am CT, half day, closes 12:00 CT).** ORANGE, score 5, down from RED 7 at 15:40Z. This is advisory only. Nothing was placed; every trade below is for you to place in-app.
+**Joint risk watch, 2026-12-28 14:41Z (8:41 am CT).** RED, score 8, up from ORANGE 5 at the Dec 24 close. This is advisory only. Nothing was placed; every trade below is for you to place in-app.
 
-## What changed
-- **HYG is 76.365, back above its 76.35 alert, so its 2 points come off.** That is 1.5 cents of room. The alert fired again at 16:25Z (at 76.34), and the price has gone back and forth across the line all morning. Treat ORANGE as provisional: the close decides it.
-- **SPY is 739.46, above its 50-day (739.20)** by 0.04%. That point stays off for now. The close decides this one too.
-- **Margin is $34,861**, up from $30,950 at 15:40Z. The new buy is 25 SPCX shares (about $3,900; you now hold 30). The account is worth $65,094, with $99,956 of stock and $5,139 of buying power. Margin is 54% of the account's value. The margin ladder's stage 1 allows $10,000.
-- QQQ is 682.00 (+0.7%), 1.2% above its 50-day (673.80). VIX is 15.03.
+## What fired / what changed
+- **HYG < 76.35 fired at 14:26Z (at 76.30).** It is 76.345 now, half a cent under the line (2 points). It has crossed back and forth across this level since Dec 24, so the close decides it.
+- **SPY < 50-day fired at 12:00Z, pre-market (at 735.80).** It is 735.30 now, 0.45% under its 50-day (738.61) (1 point).
+- **Margin is $37,859**, up from $34,861 on Dec 24. New today: CRSP 10 sh, PRME 25 sh, U 10 sh. The account is worth $63,902, with $101,761 of stock and $2,141 of buying power. Margin is 59% of the account's value.
+- QQQ is 673.78 (-1.0%), 0.1% above its 50-day (672.84). VIX is 16.96.
+- The SPCX support alert (154.44) fired pre-market at 154.37; SPCX is 154.52 now.
 
-## Benchmarks (live, 16:41Z)
+## Benchmarks (live, 14:41Z)
 | Alert | Level | Now | Status |
 |---|---|---|---|
-| KRE < 65.25 | 65.25 | 61.42 | broken (2) |
-| QQQ < 704.88 / 733 | | 682.00 | broken (2+1) |
-| HYG < 76.35 | 76.35 | 76.365 | OK, 0.02% above |
-| SPY < 50-day | 739.20 | 739.46 | OK, 0.04% above |
-| IEF > 91.10 | 91.10 | 90.72 | 0.4% away |
-| QQQ < 50-day | 673.80 | 682.00 | 1.2% above |
-| TIP < 102.85 | | 104.12 | not triggered |
-| SPY < 729 | 729.00 | 739.46 | 1.4% above |
-| QQQ < 666 | 666.00 | 682.00 | 2.4% above |
-| QQQ < 20-day | 654.68 | 682.00 | 4.2% above |
-| IEF < 88.95 / 87.35 | | 90.72 | not triggered |
-| VIX 22 / VIXY > 21.15 | | 15.03 / 17.64 | not triggered |
-| USO > 163.80 | | 136.70 | not triggered |
+| HYG < 76.35 | 76.35 | 76.345 | **broken (2)**, 0.01% under |
+| SPY < 50-day | 738.61 | 735.30 | **broken (1)**, 0.45% under |
+| KRE < 65.25 | 65.25 | 61.43 | broken (2) |
+| QQQ < 704.88 / 733 | | 673.78 | broken (2+1) |
+| QQQ < 50-day | 672.84 | 673.78 | 0.14% above |
+| IEF > 91.10 | 91.10 | 90.85 | 0.3% away |
+| SPY < 729 | 729.00 | 735.30 | 0.9% above |
+| QQQ < 666 | 666.00 | 673.78 | 1.2% above |
+| TIP < 102.85 | | 104.23 | not triggered |
+| IEF < 88.95 / 87.35 | | 90.85 | not triggered |
+| QQQ < 20-day | 657.03 | 673.78 | 2.5% above |
+| SPY < 693.26 | | 735.30 | not triggered |
+| VIX 22 / VIXY > 21.15 | | 16.96 / 17.79 | not triggered |
+| USO > 163.80 | | 136.01 | not triggered |
 
-Crack watch: 0 RED (from the 14:40Z check). LQD/IEF and HYG/IEF are both GREEN, and the 10-year is CAUTION at about 5.0%. Rally check: OK (as of Dec 23).
+**Crack watch: 0 RED, off.** LQD/IEF is GREEN (+0.25% over 20 days), HYG/IEF is GREEN (+1.27%), and the 10-year is CAUTION at about 5.03%. There is no equity/credit divergence, and no same-day report of a hyperscaler deal being pulled or thinly covered. Rally check: OK (as of Dec 24).
 
 ## Ladder
 - De-risk Stage 4 still applies: get margin to zero first. Tranche 2 stays latched. The next reinvest tranche is at QQQ 600.
+- QQQ is within 0.1% of its 50-day. A close under 672.84 is the next ladder line (stage 3's level). Its named sells are already gone.
 
 ## Sell list to clear the margin (for you to place in-app)
-Margin to clear: **$34,861**. These are WEAK holdings, worst first:
-1. **IREN**, all 250 sh (~$3,427), +8.6%.
-2. **APLD**, all 300 sh (~$3,502), +4.6%. It reports Jan 7 pm (14 days, verified).
-3. **NOW**, half, 50 sh (~$3,997), +1.9%. It is a core name, so this is a trim, not an exit.
-4. **UNH**, all 5 sh (~$1,763), +1.5%.
-5. **NFLX**, all 100 sh (~$6,560), +6.1%.
-6. **ONDS** (~$1,270, +5.0%), **NBIS** (~$4,530, +2.4%), **CDNS** (~$5,630, +0.9%), **MUU** (~$691, -6.9%, a loss), **SOXX** (~$1,429), **CBRS** (~$1,600).
+Margin to clear: **$37,859**. These are WEAK holdings, in sell_plan order:
+1. **IREN**, all 250 sh (~$3,394), +7.6%. Neocloud selloff, thesis weakened.
+2. **APLD**, all 300 sh (~$3,477), +3.9%. It reports **Jan 7 pm (10d, verified)**. Selling before or after the print is your call; the gap risk is real either way.
+3. **NOW**, half, 50 sh (~$3,958), +1.0%. It is a core name, so this is a trim, not an exit.
+4. **NFLX**, all 100 sh (~$6,463), +4.5%.
+5. **NBIS**, all 47 sh (~$4,355), -1.6%. This is a loss. Neocloud selloff, thesis weakened.
+6. **UNH** (~$1,750, +0.8%), **ONDS** (~$1,296, +7.1%), **CDNS** (~$5,524, -1.0%), **SOXX** (~$1,396, -1.9%), **CBRS** (~$1,476, -4.9%), **MUU** (~$632, -14.8%), **CRSP** (~$395, -0.4%, bought today; thesis intact: $2.28B cash, pipeline on track).
 
-All of items 1-6 add up to about $34,400, close to the margin balance.
-- **Wash-sale trap:** you bought shares of most of these today (and SPCX), so a loss sale on them before Jan 23 is washed. Most show small gains, so a sale now is a gain sale. MUU is the only loss.
-- The ORANGE cap would also trim AMZN (37% of the stock). You chose to keep AMZN overweight, so it is listed only for exposure.
-- Thesis verdicts are carried over from this morning. I did not search news again this run.
+Items 1-6 add up to about $34,100. That clears 90% of the margin.
+- **SOXS** (~$1,934, +3.0%) scores WEAK only because it is an inverse fund in a rising semis trend. It is your hedge against the semis exposure, so it is not on this list.
+- **Wash-sale trap:** you bought many of these on Dec 24, and CRSP today. A loss sale on them before about Jan 23 (Jan 28 for CRSP) is washed. That covers the loss names NBIS, CDNS, SOXX, CBRS, MUU and CRSP.
+- The RED cap would also trim AMZN (37% of the stock, about $25k over the cap). You chose to keep AMZN overweight, so it is listed only for exposure.
+- Thesis verdicts: IREN, NBIS and APLD are weakened (sector-wide neocloud drawdown, no company-specific break found). CRSP is intact. The rest are carried over from Dec 24.
 
 ## Holdings health
-- **WEAK:** IREN, APLD, NOW, UNH, NFLX, NBIS, CDNS, SOXX, ONDS, MUU, OKLO, CBRS.
-- **WATCH:** NU, LIS, QQQ, QQQI.
-- **OK:** AMZN, META, SPCX, IHI, WMB.
+- **WEAK:** IREN, APLD, NOW, NFLX, NBIS, UNH, CDNS, SOXX, CBRS, ONDS, MUU, OKLO, CRSP (new). SOXS is also WEAK, but it is a hedge.
+- **WATCH:** QQQ, QQQI, NU, LIS.
+- **OK:** AMZN, META, SPCX, IHI, WMB, U (new), PRME (new).
 
 ## Earnings
-APLD reports Jan 7 pm (14 days).
+APLD reports Jan 7 pm (10d).
 
 ## What would move the tier
-- **Back to RED (7):** HYG under 76.35 at the close.
-- **Further down:** KRE back above 65.25 (2 points) or QQQ above 704.88 (2 points).
+- **Back to ORANGE (5-6):** HYG back above 76.35 (2 points) or SPY back above 738.61 (1 point). Both are close enough that the close decides them.
+- **Further down:** KRE back above 65.25 (2 points), QQQ above 704.88 (2 points).
+- **Higher:** a QQQ close under 666 (+1), SPY under 729 (+1), or IEF above 91.10 (rates falling on fear).
