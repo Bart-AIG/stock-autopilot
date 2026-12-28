@@ -17413,6 +17413,16 @@
       },
       "duties": "capital.py drawdown written; BBW last_candle -> 15:15Z. Monday duties complete; later runs today do not repeat them.",
       "test_note": "test_bbw.py::test_backtest_reproduces fails on master (24 trades vs 23 expected). Not a rule change: the test reads the whole NVDL cache, which the weekly search extended past its evidence window. Cut at 2026-10-31 the code still gives 23; the live-path match test passes. Fix for an interactive session: in that test use [b for b in B if b[0] < '2026-10-31']. No code changed by this run."
+    },
+    {
+      "run_utc": "2026-12-28T15:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-28",
+      "headline": "10:46 ET run (prompt v22): LEVX catch-up check nothing held, BBW NVDL 15:30Z candle no signal; no orders.",
+      "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, CRWD 0.333394, PANW 0.173176, AMD 0.178896 (swing_m), no options, no orders today. TV 3884.44, UBP 3455.00, user value 0, sleeve money 3884.44, base 3690.22, deployable 3260.78. U -2.11, R 149.26 (fresh). index 0.947414, dd -7.30% (none; $532.15 to notify, $741.67 to halt).",
+      "tape": "15:46:19Z QQQ 674.63 (-0.91%), SPY 736.20, SOXX 139.96, TQQQ 53.01, SOXL 37.365, NVDL 11.297, TGT 163.05, VLO 364.88, CRWD 255.665, PANW 496.345, AMD 471.10.",
+      "why_flat": "LEVX: day phase, inputs fresh, last check 10:30 ET not in, targets 0. BBW: bbw.py none, no signal. Swing and PCS: outside the 15:20-15:52 ET window.",
+      "duties": "capital.py drawdown written; BBW last_candle -> 15:30Z. Monday duties were done by the 10:31 ET run."
     }
   ]
 }
