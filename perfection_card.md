@@ -1,14 +1,17 @@
-# Put watch Mon Dec 21: weekly watch list
+# Put watch Mon Dec 28: weekly watch list
 
 ## Watch: buy only after a CLOSE below the line
 
 | Stock | Close | Line (50-day) | Drop to the line | Put if it breaks (if liquid) |
 |---|---|---|---|---|
-| MMM | $185.24 | $180.47 | 2.6% | strike near $171, ~90 days out |
-| AMGN | $470.13 | $457.60 | 2.7% | strike near $435, ~90 days out |
-| HON | $229.63 | $221.80 | 3.4% | strike near $211, ~90 days out |
-| PG | $173.06 | $167.00 | 3.5% | strike near $159, ~90 days out |
-| IBM | $281.52 | $250.23 | 11.1% | strike near $238, ~90 days out |
+| AMGN | $474.87 | $461.92 | 2.7% | strike near $439, ~90 days out |
+| MMM | $189.30 | $182.36 | 3.7% | strike near $173, ~90 days out |
+| PG | $175.34 | $168.69 | 3.8% | strike near $160, ~90 days out |
+| HON | $234.88 | $223.65 | 4.8% | strike near $212, ~90 days out |
+| WMB | $74.21 | $70.12 | 5.5% | strike near $67, ~90 days out |
+| GE | $359.16 | $324.71 | 9.6% | strike near $308, ~90 days out |
+| IBM | $281.86 | $254.49 | 9.7% | strike near $242, ~90 days out |
+| CSCO | $132.19 | $107.66 | 18.6% | strike near $102, ~90 days out |
 
 Also priced for perfection but already held long: MRNA (the agent's sleeves). No put on these (it would only hedge the shares). A close below the line is a reason to re-check them.
 
