@@ -17386,6 +17386,32 @@
       "tape": "15:18:36Z QQQ 676.74 (-0.60%), SPY 737.42, SOXX 141.21, TQQQ 53.53, SOXL 38.36, NVDL 11.39, TGT 162.70, VLO 366.12, CRWD 257.67, PANW 500.92, AMD 474.98.",
       "why_flat": "LEVX: day phase, inputs fresh, last check 10:00 ET not in, targets 0. BBW: newest closed candle 15:00Z was evaluated by the 10:16 run; bbw.py not re-run. Swing and PCS: outside the 15:20-15:52 ET window.",
       "duties": "capital.py drawdown written. Still due after 10:30 ET: BBW weekly search, growth research, weekly check."
+    },
+    {
+      "run_utc": "2026-12-28T15:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-28",
+      "headline": "10:31 ET run (prompt v22): LEVX 10:30 DAY check no breakout, BBW NVDL 15:15Z candle no signal; no orders. Monday duties done: BBW weekly search, growth paper check, weekly scorecard.",
+      "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, CRWD 0.333394, PANW 0.173176, AMD 0.178896 (swing_m), no options, no orders today. TV 3885.83, UBP 3455.00, user value 0, sleeve money 3885.83, base 3691.54, deployable 3260.71. U -0.66, R 149.26 (fresh). index 0.947767, dd -7.27% (none; $533.59 to notify, $743.10 to halt).",
+      "tape": "15:31:18Z QQQ 676.44 (-0.65%), SPY 737.32, SOXX 140.89, TQQQ 53.4477, SOXL 38.12, NVDL 11.36, TGT 162.53, VLO 364.29, CRWD 257.345, PANW 499.745, AMD 475.125.",
+      "why_flat": "LEVX: day phase, inputs fresh, 12 bars; TQQQ 10:30 bar close 53.42 is below the 54.49 reference, target 0. BBW: bbw.py none, no signal. Swing and PCS: outside the 15:20-15:52 ET window.",
+      "bbw_weekly_search": "Cache refreshed for AMDL AVGO TSLA NVDU GGLL AMZU META MSFT (to the 15:15Z candle). discover: 29 symbols, pass = NVDL (live), NVDU, NVDA (both proposed 2026-11-02, still undecided). No new candidate, no notice.",
+      "growth_paper": "All 5 above a rising 200d on 12-24 closes, none near -25%, no thesis-breaker met in a news search: all hold (NET +7.5%, CRWD -5.6%, LLY -2.3%, ANET +28.7%, SNOW +1.6% vs paper entry).",
+      "weekly_check": {
+        "source": "broker get_pnl_trade_history span 3month, closes since 2026-10-01 excluding the legacy run-off; includes a few sleeve closes Ryan made himself (11-20, 12-02)",
+        "last_week_12-21..12-24": "4 closes, 3 wins, -$2.57: BBW NVDL -4.00; SWING_M MRNA +0.27, MRNA +1.10, MPC +0.06",
+        "since_start": {
+          "swing_q": "n 8, wins 5, losses 3, win_rate_pct 62.5, avg_win 25.57, avg_loss -16.4, payoff 1.56, breakeven_pct 39.1, margin_pts 23.4, realized_usd 78.68",
+          "swing_m": "n 74, wins 53, losses 21, win_rate_pct 71.6, avg_win 3.09, avg_loss -5.16, payoff 0.6, breakeven_pct 62.6, margin_pts 9.1, realized_usd 55.22",
+          "bbw_nvdl": "n 2, wins 0, losses 2, win_rate_pct 0.0, avg_win 0, avg_loss -2.79, payoff 0.0, breakeven_pct None, margin_pts None, realized_usd -5.59",
+          "levx": "n 8, wins 5, losses 2, win_rate_pct 62.5, avg_win 2.96, avg_loss -3.73, payoff 0.8, breakeven_pct 55.7, margin_pts 6.8, realized_usd 7.37"
+        },
+        "levx_score": "8 day trades, 5 wins, avg +33 bp, sleeve +2.06%, cost check too_few (avg -0.7 bp vs 3.0)",
+        "pcs_score": "0 trades, check ok; January cycle missed (v21), next entry 2027-01-19",
+        "vs_qqq": "Sleeves -5.22% since 2026-09-30 (capital.py index) vs QQQ -8.55% (676.44 vs 739.71).",
+        "note": "Under 3 months live until 12-30: no escalation test applied. Scorecard only, no tuning."
+      },
+      "duties": "capital.py drawdown written; BBW last_candle -> 15:15Z. Monday duties complete; later runs today do not repeat them."
     }
   ]
 }
