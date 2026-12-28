@@ -17411,7 +17411,8 @@
         "vs_qqq": "Sleeves -5.22% since 2026-09-30 (capital.py index) vs QQQ -8.55% (676.44 vs 739.71).",
         "note": "Under 3 months live until 12-30: no escalation test applied. Scorecard only, no tuning."
       },
-      "duties": "capital.py drawdown written; BBW last_candle -> 15:15Z. Monday duties complete; later runs today do not repeat them."
+      "duties": "capital.py drawdown written; BBW last_candle -> 15:15Z. Monday duties complete; later runs today do not repeat them.",
+      "test_note": "test_bbw.py::test_backtest_reproduces fails on master (24 trades vs 23 expected). Not a rule change: the test reads the whole NVDL cache, which the weekly search extended past its evidence window. Cut at 2026-10-31 the code still gives 23; the live-path match test passes. Fix for an interactive session: in that test use [b for b in B if b[0] < '2026-10-31']. No code changed by this run."
     }
   ]
 }
