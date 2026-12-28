@@ -17652,6 +17652,72 @@
       "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, CRWD 0.333394, PANW 0.173176, AMD 0.178896 (swing_m), no options, no orders today. TV 3887.42, UBP 3455.00, user value 0, sleeve money 3887.42, base 3693.05, deployable 3260.63. U 0.86, R 149.26 (fresh). index 0.948138, dd -7.23% (none; $535.12 to notify, $744.64 to halt).",
       "why_flat": "Swing and PCS: run started 15:18:31 ET, before the 15:20-15:52 ET window; the 15:31 and 15:46 runs decide. LEVX: nothing held, 15:00 check already taken, next check 15:30; levx.py not re-run. BBW: the last closed candle (20:00Z) was handled by the 15:16 run; bbw.py not re-run.",
       "duties": "capital.py drawdown written. Heartbeat and daily report already on master."
+    },
+    {
+      "run_utc": "2026-12-28T20:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-28",
+      "headline": "15:31 ET DECISION WINDOW (prompt v22): SWING_M sold PANW, AMD, CRWD; bought MRNA (RSI2) and MPC (IBS); kept TGT, VLO; SWING_Q flat. BBW entry signal on the NVDL 20:15Z candle, bought $738.57. LEVX and PCS no action.",
+      "reconciliation": "Pre-trade ZERO DRIFT, no options, no orders today. TV 3887.19, UBP 3455.00, user value 0, sleeve money 3887.19, base 3692.83, deployable 3260.64. U 0.63, R 149.26 (fresh). index 0.948082, dd -7.24% (none; $534.89 to notify, $744.41 to halt). After: TV 3886.96, UBP 2797.69, 4 swing_m names + NVDL, matches broker. Trade approvals OFF; all buys tradable, fractional.",
+      "decide": "QQQ px 678.07 < sma200 688.96, rsi2 54.5, ibs 0.922 -> QLD 0. IN: MRNA rsi2 9.0 (233.225, above 200d), VLO ibs 0.343, MPC ibs 0.347, TGT ibs 0.721 (IBS legs on from the 12-24 close, exit > 0.8 not met), $88.63 each. OUT: PANW ibs 0.601, AMD 0.949, CRWD 0.887 (legs were not on at the official 12-24 close, no entry today); MU/DELL/WDC below 200d. next session not TOM.",
+      "orders": [
+        {
+          "symbol": "PANW",
+          "side": "sell",
+          "qty": 0.173176,
+          "avg": 499.1634,
+          "id": "6b32c731-faef-4b92-995e-0d012e93883e",
+          "state": "filled",
+          "pnl": 0.11
+        },
+        {
+          "symbol": "AMD",
+          "side": "sell",
+          "qty": 0.178896,
+          "avg": 480.38,
+          "id": "6b32c733-d3b2-4aa9-8729-a13ae54ba23d",
+          "state": "filled",
+          "pnl": -0.39
+        },
+        {
+          "symbol": "CRWD",
+          "side": "sell",
+          "qty": 0.333394,
+          "avg": 258.365,
+          "id": "6b32c735-3cf6-4675-bb87-d31c49bbb66c",
+          "state": "filled",
+          "pnl": -0.18
+        },
+        {
+          "symbol": "MRNA",
+          "side": "buy",
+          "qty": 0.379986,
+          "avg": 233.245,
+          "id": "6b32c73b-b338-4800-817e-7cb4d90f0276",
+          "state": "filled",
+          "usd": 88.63
+        },
+        {
+          "symbol": "MPC",
+          "side": "buy",
+          "qty": 0.243185,
+          "avg": 364.4541,
+          "id": "6b32c73d-1744-4f7b-9278-071ec883a30d",
+          "state": "filled",
+          "usd": 88.63
+        },
+        {
+          "symbol": "NVDL",
+          "side": "buy",
+          "qty": 63.17964,
+          "avg": 11.69,
+          "id": "6b32c73e-3445-4a41-b8d5-4758d97be4d1",
+          "state": "filled",
+          "usd": 738.57,
+          "sleeve": "bbw"
+        }
+      ],
+      "duties": "capital.py drawdown written. Fill check: all 6 filled by 20:31:59Z. BBW last_candle -> 20:15Z, position opened. LEVX: day phase, inputs fresh, 72 bars, 15:30 check not in (ref 54.49), nothing held. PCS: live, no position, not an entry day (next 2027-01-19). Daily report amended."
     }
   ]
 }
