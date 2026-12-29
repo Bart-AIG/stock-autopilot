@@ -18153,6 +18153,17 @@
       "other_sleeves": "LEVX: day phase, 15:30 check off (52.9764 vs ref 54.01), both targets 0, nothing held. BBW NVDL: 20:15Z candle closed 11.045, no signal. PCS: no position, not an entry day (next 2027-01-19). Trade approvals off.",
       "method_note": "Day highs and lows came from 30-minute bars (TGT cross-checked on 5-minute bars). BBW input was 15-minute closes; LEVX input was the 09:30 and 09:35 bars plus each check bar.",
       "duties": "capital.py drawdown written; ledger, BBW last_candle -> 20:15Z; daily report amended, including a correction: the TOM buys are placed in the 12-30 window (next session 12-31 is TOM), about $2,098."
+    },
+    {
+      "run_utc": "2026-12-29T20:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-29",
+      "headline": "15:46 ET (prompt v22), LEVX NIGHT run and second decision-window run: no orders. Both NIGHT weights are 0 and every swing target is still off. All cash overnight.",
+      "reconciliation": "ZERO DRIFT: 0 positions, no options, 5 orders today (all known, filled). TV 3874.37, UBP 3874.37, user value 0, sleeve money 3874.37, base 3680.65, deployable 3680.65. U 0, R 137.08 (fresh). index 0.944956, dd -7.54% (none; $522.07 to notify, $731.59 to halt).",
+      "decide": "hold_through_close false, legs_on [] for all 11. QQQ px 674.45, rsi2 28.5, ibs 0.191 (below the 0.2 entry line, but under the 200-day 689.36, so the IBS leg stays off). The four names sold at 15:32 are still off.",
+      "why_flat": "LEVX NIGHT: QQQ 674.45 < 200d 689.36, SOXX 139.70 < 200d 163.70; TQQQ and SOXL targets $0, inputs fresh, nothing held. BBW NVDL: 20:30Z candle closed 11.055, no signal. PCS: no position, not an entry day.",
+      "method_note": "Swing highs/lows: 30-minute bars to 20:30Z, widened by the live quote. BBW input: 15-minute closes from the 5-minute bars. PCS plan was run with a placeholder SPY price (688, no quote fetched); its answer depends only on the date and the empty position.",
+      "duties": "capital.py drawdown written; BBW last_candle -> 20:30Z. Daily report left as is: it already states the NIGHT weights of 0, and a rewrite would push a duplicate. First post-bell run: BBW's last candle and the drawdown reading."
     }
   ]
 }
