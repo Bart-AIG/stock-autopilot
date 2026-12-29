@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-28T20:31Z",
+  "asof_utc": "2026-12-29T20:33Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -171,8 +171,8 @@
     {
       "symbol": "CDNS",
       "account": "116713985343",
-      "buy_date": "2026-12-24",
-      "shares": 73.0,
+      "buy_date": "2026-12-29",
+      "shares": 75.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -311,8 +311,8 @@
     {
       "symbol": "NVDA",
       "account": "116713985343",
-      "buy_date": "2026-12-21",
-      "shares": 184.0,
+      "buy_date": "2026-12-29",
+      "shares": 194.0,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -351,8 +351,8 @@
     {
       "symbol": "NVDL",
       "account": "718757339",
-      "buy_date": "2026-12-21",
-      "shares": 96.4664,
+      "buy_date": "2026-12-28",
+      "shares": 159.646,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -361,8 +361,8 @@
     {
       "symbol": "QQQI",
       "account": "116713985343",
-      "buy_date": "2026-12-28",
-      "shares": 127.9669,
+      "buy_date": "2026-12-29",
+      "shares": 128.0665,
       "after_sale": true,
       "permanent": false,
       "recurring": true,
@@ -412,9 +412,9 @@
   "sell_traps": {
     "AMZN": "2027-01-16",
     "APLD": "2027-01-24",
-    "CBRS": "2027-01-24",
-    "CDNS": "2027-01-24",
-    "CRSP": "2027-01-28",
+    "CBRS": "2027-01-29",
+    "CDNS": "2027-01-29",
+    "CRSP": "2027-01-29",
     "IHI": "2027-01-24",
     "IREN": "2027-01-24",
     "LIS": "2027-01-24",
@@ -424,11 +424,12 @@
     "NFLX": "2027-01-18",
     "NOW": "2027-01-24",
     "NU": "2027-01-21",
+    "NVDA": "2027-01-29",
     "OKLO": "2027-01-24",
     "ONDS": "2027-01-24",
-    "PRME": "2027-01-28",
-    "QQQ": "2027-01-28",
-    "QQQI": "2027-01-28",
+    "PRME": "2027-01-29",
+    "QQQ": "2027-01-29",
+    "QQQI": "2027-01-29",
     "SOXX": "2027-01-24",
     "SPCX": "2027-01-24",
     "U": "2027-01-28",
@@ -437,16 +438,11 @@
   },
   "last_events": {
     "locked": [],
-    "cleared": [
-      "APLD",
-      "IREN",
-      "KTOS",
-      "NBIS"
-    ],
+    "cleared": [],
     "extended": []
   },
   "lots_cache": {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "data": {
       "AMZN": {
         "shares": 136.9167,
@@ -469,24 +465,34 @@
         "next_lt": "2027-12-15"
       },
       "CBRS": {
-        "shares": 12.0,
-        "st_shares": 12.0,
+        "shares": 14.0,
+        "st_shares": 14.0,
         "lt_shares": 0.0,
         "loss_shares": 12.0,
-        "loss_usd": -108.12,
+        "loss_usd": -149.28,
         "gain_usd": 0.0,
-        "recent_shares": 12.0,
+        "recent_shares": 14.0,
         "next_lt": "2027-12-25"
       },
       "CDNS": {
+        "shares": 22.0,
+        "st_shares": 22.0,
+        "lt_shares": 0.0,
+        "loss_shares": 20.0,
+        "loss_usd": -872.0,
+        "gain_usd": 0.0,
+        "recent_shares": 22.0,
+        "next_lt": "2027-12-25"
+      },
+      "CRSP": {
         "shares": 20.0,
         "st_shares": 20.0,
         "lt_shares": 0.0,
-        "loss_shares": 20.0,
-        "loss_usd": -864.0,
-        "gain_usd": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 4.5,
         "recent_shares": 20.0,
-        "next_lt": "2027-12-25"
+        "next_lt": "2027-12-29"
       },
       "IREN": {
         "shares": 250.0,
@@ -558,6 +564,16 @@
         "recent_shares": 100.0,
         "next_lt": "2027-12-22"
       },
+      "NVDA": {
+        "shares": 10.0,
+        "st_shares": 10.0,
+        "lt_shares": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 0.0,
+        "recent_shares": 10.0,
+        "next_lt": "2027-12-30"
+      },
       "OKLO": {
         "shares": 1.0,
         "st_shares": 1.0,
@@ -578,6 +594,16 @@
         "recent_shares": 250.0,
         "next_lt": "2027-12-25"
       },
+      "PRME": {
+        "shares": 75.0,
+        "st_shares": 75.0,
+        "lt_shares": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 5.88,
+        "recent_shares": 75.0,
+        "next_lt": "2027-12-29"
+      },
       "SPCX": {
         "shares": 30.0,
         "st_shares": 30.0,
@@ -587,6 +613,16 @@
         "gain_usd": 0.0,
         "recent_shares": 30.0,
         "next_lt": "2027-12-23"
+      },
+      "U": {
+        "shares": 10.0,
+        "st_shares": 10.0,
+        "lt_shares": 0.0,
+        "loss_shares": 0.0,
+        "loss_usd": 0.0,
+        "gain_usd": 0.0,
+        "recent_shares": 10.0,
+        "next_lt": "2027-12-29"
       },
       "UNH": {
         "shares": 5.0,
@@ -607,37 +643,8 @@
         "gain_usd": 0.19,
         "recent_shares": 2.0,
         "next_lt": "2027-12-25"
-      },
-      "CRSP": {
-        "shares": 10.0,
-        "st_shares": 10.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 0.0,
-        "recent_shares": 10.0,
-        "next_lt": "2027-12-29"
-      },
-      "PRME": {
-        "shares": 25.0,
-        "st_shares": 25.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 0.0,
-        "recent_shares": 25.0,
-        "next_lt": "2027-12-29"
-      },
-      "U": {
-        "shares": 10.0,
-        "st_shares": 10.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 0.0,
-        "recent_shares": 10.0,
-        "next_lt": "2027-12-29"
       }
-    }
+    },
+    "note": "2026-12-29: re-pulled NVDA/CDNS/CRSP/CBRS/PRME (bought today); other names carried from the 12-28 pull"
   }
 }
