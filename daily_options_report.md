@@ -1,65 +1,53 @@
-# Daily report: trading day 2026-12-28 (Monday, session 19 of December)
+# Daily report: trading day 2026-12-29 (Tuesday, session 20 of December)
 
-*Written by the 15:16 ET run (20:16Z, prompt v22), the first run at or after 2:15 pm CT. Amended by the 15:31 ET decision-window run (20:31Z) with the day's six orders. The market table, weekly scorecard and growth paper are still as of 20:16Z.*
+*Written by the 15:16 ET run (20:16Z, prompt v22), the first run at or after 2:15 pm CT. Prices are as of 20:16Z. The swing decision comes at 15:31 ET; that run adds its orders here.*
 
-**Today in one line:** QQQ **678.30, −0.37%** (prior close 680.84), still under its 200-day average (688.96). SPY 738.84, −0.19%. SOXX 142.07, +0.22%, also under its 200-day (163.55). The sleeves are **+0.04%** on **$3,887.19**. The window run made six trades, the largest a $738.57 buy of NVDL.
+**Today in one line:** QQQ **674.41, −0.63%** (prior close 678.67), still under its 200-day average (689.36). SPY 736.20, −0.32%. SOXX 139.78, −1.99%, also under its 200-day (163.70). The sleeves are **−0.35%** on **$3,873.72**. One trade so far: NVDL was sold on its stop this morning.
 
-## Orders today (all filled at 15:31 ET)
+## Orders today
 | Order | Shares | Price | Dollars | Why |
 |---|---|---|---|---|
-| Sell PANW | 0.173176 | $499.16 | $86.44 (+$0.11) | No rule keeps it on: Thursday's official close did not confirm the dip signal it was bought on |
-| Sell AMD | 0.178896 | $480.38 | $85.94 (−$0.39) | Same, and price is now near the high of its day (IBS 0.95) |
-| Sell CRWD | 0.333394 | $258.37 | $86.14 (−$0.18) | Same (IBS 0.89) |
-| Buy MRNA | 0.379986 | $233.25 | $88.63 | RSI(2) 9.0, under 10, and above its 200-day (down 7% today) |
-| Buy MPC | 0.243185 | $364.45 | $88.63 | IBS rule still on from Thursday's close (IBS now 0.35, exit is above 0.8) |
-| Buy NVDL | 63.179640 | $11.69 | $738.57 | BBW entry signal on the 15:15-15:30 ET candle |
+| Sell NVDL (09:46 ET) | 63.179640 | $11.28 | $712.87 (−$25.70) | BBW 2.5% stop: the 9:30-9:45 candle closed at $11.35, below the $11.40 stop line |
 
-## Sleeves (after the 15:31 ET orders)
-- **SWING_Q (QLD, 33% of base):** flat. QQQ is under its 200-day, so neither dip rule can buy, and today is not a turn-of-the-month day. Confirmed in the window: no order.
-- **SWING_M (24%, 2.4% a pick):** four names held, about $351 in total. The 15:46 ET run re-checks them on fresher prices.
+**Most of that drop was probably a cash distribution, not a fall in the fund.** Robinhood cut NVDL's previous close from $11.67 to $11.36 this morning, which looks like a payout of about $0.31 a share. I have not confirmed it with a second source. If it is right:
+- About **$19.86** is still due in cash, so the trade really lost about $6 (−0.8%), not $25.70 (−3.5%).
+- Allowing for the payout, the 9:45 price was still above the stop line, so the stop would not have fired then. NVDL has since slipped to $11.05, so selling did not cost money.
+- The figures below leave the payout out, so they read about 0.5% low.
 
-| Name | Shares | Cost | Now | Today | P/L | Rule holding it |
+**A decision for Ryan (not urgent):** the BBW rule reads raw prices, so any large payout can set off the stop. Adjusting the stop for payouts would be a rule change, and no scheduled run may make one. To change it, raise it in a live session.
+
+## Sleeves
+- **SWING_Q (QLD, 33% of base):** flat. At last night's close no rule was on. QQQ is under its 200-day, so neither dip rule can buy, and today is not a turn-of-the-month day.
+- **SWING_M (24%, 2.4% a pick):** four names held, about $363 in total. Sell or keep is decided at 15:31 ET.
+
+| Name | Shares | Cost | Now | Today | P/L | Rule holding it at last night's close |
 |---|---|---|---|---|---|---|
-| TGT (since 12-21) | 0.540408 | $159.62 | $162.32 | +2.8% | +$1.46 | IBS (0.72, exit above 0.8) |
-| VLO (since 12-24) | 0.235340 | $366.83 | $365.21 | −0.1% | −$0.38 | IBS (0.34) |
-| MRNA (today) | 0.379986 | $233.25 | $233.35 | −7.0% | +$0.04 | RSI(2) 9.0 |
-| MPC (today) | 0.243185 | $364.45 | $364.51 | −0.4% | +$0.01 | IBS (0.35) |
+| TGT (since 12-21) | 0.540408 | $159.62 | $161.55 | −0.4% | +$1.04 | IBS |
+| VLO (since 12-24) | 0.235340 | $366.83 | $377.01 | +3.0% | +$2.40 | IBS |
+| MRNA (since 12-28) | 0.379986 | $233.25 | $252.03 | +7.3% | +$7.13 | RSI(2) |
+| MPC (since 12-28) | 0.243185 | $364.46 | $375.68 | +2.8% | +$2.73 | IBS |
 
-  Not held: PANW, AMD, CRWD (sold today), and MU, DELL, WDC (under their 200-day averages).
-- **BBW (20%):** bought NVDL, 63.18 shares at $11.69 ($738.57), on the first entry signal since 12-21. Exits are checked at each 15-minute candle close: 2.5% stop (about $11.40), 6% trail from the highest close, 10 candles if losing, 50 candles at most. It can be held overnight. Weekly search done this morning: only NVDL (live), NVDU and NVDA pass. NVDU and NVDA have been waiting for Ryan's yes or no since 11-02; both follow the same stock as NVDL.
-- **LEVX (10%, live, sleeve $369.28):** nothing held overnight, so nothing to sell this morning. The TQQQ DAY check was off every half hour from 10:00 to 15:30 ET (it needed a close above at least 54.49; TQQQ is 53.89). The NIGHT decision is at 15:46 ET. With QQQ and SOXX both under their 200-day averages, both weights stay 0 unless that changes.
+- **BBW (20%):** flat since the NVDL sale. No new entry signal on any candle through 3:15 pm ET. Three trades so far, none a winner: −$31.29 before the payout. The strategy is about 4% below its high; it pauses itself at 20%.
+- **LEVX (10%, live, sleeve $368.00):** nothing was held overnight, so there was nothing to sell this morning. The TQQQ DAY check was off every half hour from 10:00 to 15:00 ET: it needed a close above at least $54.83, and TQQQ is at $52.94. The last DAY check is at 15:30 and the NIGHT decision at 15:46. With QQQ and SOXX both under their 200-day averages, both NIGHT weights are 0 at these prices.
 - **PCS (13%, live):** no position. Next entry 2027-01-19. The 13% is in cash.
 - **Legacy book:** closed 2026-10-14. **Options:** none open in the account.
 
-## Capital and drawdown (20:31Z)
-- Total value **$3,887.19** before the orders, $3,886.96 after. Cash is now $2,797.69. Cash includes a $100 deposit that arrived since Thursday; the broker still lists $100 as pending. Ryan's own positions: **none**, so sleeve money = **$3,887.19**. Base $3,692.83, reserve $194.36, deployable after the orders about **$2,603**.
-- Sleeve index 0.948082 against a high-water mark of 1.022029 (2026-10-09): **−7.24%**. That is **$534.89** of further sleeve loss before the −20% notice and **$744.41** before the −25% halt. Action: none.
-- Realized equity P/L, all time (broker, before today's sales): **+$149.26**; today's three sales come to −$0.46.
+## Capital and drawdown (20:16Z)
+- Total value **$3,873.72**, of which cash is $3,510.57. Ryan's own positions: **none**, so sleeve money is the same **$3,873.72**. Base $3,680.03, reserve $193.69, deployable $3,316.88.
+- Sleeve index 0.944798 against a high-water mark of 1.022029 (2026-10-09): **−7.56%**. That is **$521.42** of further sleeve loss before the −20% notice and **$730.94** before the −25% halt. Action: none.
+- Realized equity P/L, all time (broker): **+$123.13**.
 
 | | Sleeves | QQQ |
 |---|---|---|
-| Today | +0.04% | −0.37% |
-| December to date | +3.93% | +3.06% |
-| Since 2026-09-30 | −5.19% | −8.30% |
-
-## Weekly scorecard (taken at 10:31 ET, closes from the broker)
-Last week: 4 closes, 3 wins, −$2.57. Since the start:
-
-| Sleeve | Closes | Win rate | Win rate needed to break even | Realized |
-|---|---|---|---|---|
-| SWING_Q | 8 | 62.5% | 39.1% | +$78.68 |
-| SWING_M | 74 | 71.6% | 62.6% | +$55.22 |
-| BBW NVDL | 2 | 0% | n/a | −$5.59 |
-| LEVX | 8 | 62.5% | 55.7% | +$7.37 |
-| PCS | 0 | n/a | n/a | $0 |
-
-It includes a few sleeve closes Ryan made himself (11-20 and 12-02). BBW, LEVX and PCS have too few trades to judge.
+| Today | −0.35% | −0.63% |
+| December to date | +3.57% | +2.47% |
+| Since 2026-09-30 | −5.52% | −8.83% |
 
 ## Growth paper (no real orders)
-5 names, cost $252.17, value **$264.35 (+4.8%)**: ANET +29.6%, NET +8.3%, SNOW +2.1%, LLY −2.1%, CRWD −5.1%. Monday's exit check found no reason to sell any of them.
+5 names, cost $252.17, value **$266.61 (+5.7%)**: ANET +29.0%, NET +9.6%, SNOW +3.0%, LLY −1.8%, CRWD −3.5%.
 
 ## What's next
-- **12-29 and 12-30:** normal sessions, not turn of the month.
+- **12-30:** a normal session, not turn of the month.
 - **Turn of the month:** starts Thursday 12-31 and runs through the first 3 sessions of January. It turns on QLD and every SWING_M pick, whatever the 200-day averages say.
 - **First session of January:** new SWING_M picks, the BBW monthly review and the growth scorecard.
-- **For an interactive session (not urgent):** one BBW test, `test_backtest_reproduces`, fails because the price cache now runs past the period it was written for. The trading rules are unchanged and the live-path test passes.
+- **Still waiting on Ryan:** NVDU and NVDA passed the BBW search and have been proposed since 11-02. Both follow the same stock as NVDL.
