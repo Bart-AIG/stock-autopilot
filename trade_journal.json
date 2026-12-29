@@ -17737,6 +17737,16 @@
       "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, MRNA 0.379986, MPC 0.243185, NVDL 63.17964; no options; 6 orders today, all filled 20:31Z. TV 3886.02, UBP 2797.69, user value 0, sleeve money 3886.02, base 3691.72, deployable 2603.39. U 1.39, R 148.80 (fresh). index 0.948155, dd -7.23% (none; $534.98 to notify, $744.42 to halt); today +0.04%, MTD +3.94%, since start -5.18%.",
       "tape": "Last regular trades: QQQ 678.70 (-0.31%), SPY 738.72, SOXX 142.78, NVDL 11.68, TGT 162.23, VLO 366.04, MRNA 234.78, MPC 365.36.",
       "actions": "NONE. BBW 20:45Z candle: hold, 2 candles held, peak 11.69, -0.09%; last_candle -> 20:45Z. Nothing held in LEVX or PCS. Daily report already on master; not rewritten (nothing material changed)."
+    },
+    {
+      "run_utc": "2026-12-29T14:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-29",
+      "headline": "First run of the day, 09:31 ET (prompt v22): LEVX MORNING had nothing to sell, BBW NVDL hold, no orders.",
+      "reconciliation": "ZERO DRIFT: TGT 0.540408, VLO 0.23534, MRNA 0.379986, MPC 0.243185, NVDL 63.17964; no options; no orders today. TV 3873.16, UBP 2797.69, user value 0, sleeve money 3873.16, base 3679.50, deployable 2604.03. U -14.28, R 148.80 (fresh). index 0.944331, dd -7.60% (none; $519.69 to notify, $729.28 to halt).",
+      "why_flat": "LEVX: morning phase, inputs fresh, targets 0, nothing held; score check ok. BBW: no new candle since 12-28T20:45Z, hold. SWING and PCS: outside the decision window.",
+      "note": "NVDL quote shows adjusted_previous_close 11.3557 vs close 11.67, which looks like a distribution of about $0.314 a share going ex today (about $19.86 on 63.18 shares; not confirmed from a second source). At 11.425 NVDL is -2.27% from entry but +0.6% adjusted. bbw.py reads unadjusted bars, so its 2.5% stop (a 15-min close <= 11.398) can fire on the distribution alone; the rule runs as coded. capital.py U and R leave dividends out, so the index would understate by about 0.5%. Carry into today's daily report.",
+      "duties": "Heartbeat stamped. capital.py drawdown written. sleeves_state decision_session 2026-12-29 is current for the 15:20 ET window."
     }
   ]
 }
