@@ -17747,6 +17747,32 @@
       "why_flat": "LEVX: morning phase, inputs fresh, targets 0, nothing held; score check ok. BBW: no new candle since 12-28T20:45Z, hold. SWING and PCS: outside the decision window.",
       "note": "NVDL quote shows adjusted_previous_close 11.3557 vs close 11.67, which looks like a distribution of about $0.314 a share going ex today (about $19.86 on 63.18 shares; not confirmed from a second source). At 11.425 NVDL is -2.27% from entry but +0.6% adjusted. bbw.py reads unadjusted bars, so its 2.5% stop (a 15-min close <= 11.398) can fire on the distribution alone; the rule runs as coded. capital.py U and R leave dividends out, so the index would understate by about 0.5%. Carry into today's daily report.",
       "duties": "Heartbeat stamped. capital.py drawdown written. sleeves_state decision_session 2026-12-29 is current for the 15:20 ET window."
+    },
+    {
+      "run_utc": "2026-12-29T14:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-29",
+      "headline": "09:46 ET (prompt v22): BBW sold all NVDL on its 2.5% stop; the drop that fired it was mostly a distribution going ex.",
+      "orders": [
+        {
+          "symbol": "NVDL",
+          "side": "sell",
+          "sleeve": "bbw",
+          "shares": 63.17964,
+          "avg_price": 11.2836,
+          "fees_usd": 0.02,
+          "proceeds_usd": 712.87,
+          "realized_pnl_usd": -25.7,
+          "filled_utc": "2026-12-29T14:46:44.939Z",
+          "order_id": "6b33c7d4-fd1a-4d38-ac78-811899743898",
+          "why": "stop: 14:30Z candle close 11.35 <= 11.398 (entry 11.69, -2.91%), held 3 candles, not late"
+        }
+      ],
+      "reconciliation": "ZERO DRIFT before and after. Now TGT 0.540408, VLO 0.23534, MRNA 0.379986, MPC 0.243185; no options; one order today, filled. Pre-order reading: TV 3867.71, UBP 2797.69, user value 0, sleeve money 3867.71, base 3674.32, deployable 2604.30; U -18.41, R 148.80; index 0.943324, dd -7.70% (none; $515.39 to notify, $724.91 to halt). After the sale: TV 3866.77, UBP 3510.57.",
+      "finding": "NVDL previous close 11.67, adjusted 11.3557: about $0.314 a share ex today, about $19.86 on 63.18 shares, which the account should be paid because it held through the 12-28 close. Second check: NVDA was -0.25% at 14:46Z, so a 2x fund should be near 11.61, and 11.30 + 0.314 = 11.614. Adding it back, the candle closed 11.664, -0.2% from entry, and the stop would NOT have fired. bbw.py ran as coded and as backtested (unadjusted for distributions). Real cost of the trade about -$5.84 once the cash arrives. Adjusting the entry price on ex-dates is a rule change and needs a live Ryan turn; he was notified this run.",
+      "why_flat": "LEVX: morning phase, inputs fresh, targets 0, nothing held. SWING and PCS: outside the decision window.",
+      "method_note": "bbw.decide_one was run on the committed 15-min cache plus candles built from the 12-28 20:30Z to 12-29 14:40Z 5-min bars; an exit reads only closes from the fill candle on, so the result is the same as from the full 6-day pull.",
+      "duties": "capital.py drawdown written. BBW strategy equity checked against the -20% pause: not near. Daily report still due at or after 14:15 CT: include this exit and the pending distribution."
     }
   ]
 }
