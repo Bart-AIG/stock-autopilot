@@ -1,76 +1,7 @@
 {
   "_comment": "Positions ledger. positions[] holds the sleeve positions (sleeve swing_q, swing_m, bbw, levx) and Ryan's own positions (placed_agent 'user': never sold by the agent). _closed_positions[] holds every closed position. _SLEEVE_PROCESS holds the sleeve process state, including the real-money drawdown reading (drawdown_real, written by capital.py). The agent places no stop orders. Notes from the earlier processes are in ledger_findings_archive.json.",
-  "updated_utc": "2026-12-29T14:47Z",
-  "positions": [
-    {
-      "symbol": "TGT",
-      "sleeve": "swing_m",
-      "signal_symbol": "TGT",
-      "entry_date": "2026-12-21",
-      "entry_price": 159.62,
-      "shares": 0.540408,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "IBS"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b298cb5-080d-4936-9d57-6ff02645ae16",
-      "filled_utc": "2026-12-21T20:31:49.668Z",
-      "cost_usd": 86.26
-    },
-    {
-      "symbol": "VLO",
-      "sleeve": "swing_m",
-      "signal_symbol": "VLO",
-      "entry_date": "2026-12-24",
-      "entry_price": 366.83,
-      "shares": 0.23534,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "IBS"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b2d5711-f92c-4f22-8176-4db4d1647fef",
-      "filled_utc": "2026-12-24T17:32:02.105Z",
-      "cost_usd": 86.33
-    },
-    {
-      "symbol": "MRNA",
-      "sleeve": "swing_m",
-      "signal_symbol": "MRNA",
-      "entry_date": "2026-12-28",
-      "entry_price": 233.245,
-      "shares": 0.379986,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "RSI2"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b32c73b-b338-4800-817e-7cb4d90f0276",
-      "filled_utc": "2026-12-28T20:31:55.979Z",
-      "cost_usd": 88.63
-    },
-    {
-      "symbol": "MPC",
-      "sleeve": "swing_m",
-      "signal_symbol": "MPC",
-      "entry_date": "2026-12-28",
-      "entry_price": 364.4541,
-      "shares": 0.243185,
-      "placed_agent": "agentic",
-      "legs_on": [
-        "IBS"
-      ],
-      "stop": null,
-      "target": null,
-      "order_id": "6b32c73d-1744-4f7b-9278-071ec883a30d",
-      "filled_utc": "2026-12-28T20:31:57.483Z",
-      "cost_usd": 88.63
-    }
-  ],
+  "updated_utc": "2026-12-29T20:33Z",
+  "positions": [],
   "_resolved_flags": [
     {
       "resolved_utc": "2026-07-14T19:20:00Z",
@@ -3996,6 +3927,118 @@
       "exit_filled_utc": "2026-12-29T14:46:44.939Z",
       "closed_by": "agentic",
       "exit_why": "BBW stop exit: 14:30Z candle closed 11.35, at or below the 11.398 stop (2.5% under entry). The day's fall was mostly a distribution of about $0.314 a share going ex."
+    },
+    {
+      "symbol": "TGT",
+      "sleeve": "swing_m",
+      "signal_symbol": "TGT",
+      "entry_date": "2026-12-21",
+      "entry_price": 159.62,
+      "shares": 0.540408,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "IBS"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b298cb5-080d-4936-9d57-6ff02645ae16",
+      "filled_utc": "2026-12-21T20:31:49.668Z",
+      "cost_usd": 86.26,
+      "exit_date": "2026-12-29",
+      "exit_price": 161.8812,
+      "proceeds_usd": 87.48,
+      "realized_pnl_usd": 1.22,
+      "exit_order_id": "6b3418d5-2fba-4cd5-9883-aa1a63097fab",
+      "exit_filled_utc": "2026-12-29T20:32:21.808Z",
+      "closed_by": "agentic",
+      "legs_turned_off": [
+        "IBS"
+      ],
+      "exit_why": "Decision window 15:31 ET: no leg on (IBS 0.800 (above 0.8) and 5th session of the IBS leg, RSI2 65.3, not TOM); hold_through_close false."
+    },
+    {
+      "symbol": "VLO",
+      "sleeve": "swing_m",
+      "signal_symbol": "VLO",
+      "entry_date": "2026-12-24",
+      "entry_price": 366.83,
+      "shares": 0.23534,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "IBS"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b2d5711-f92c-4f22-8176-4db4d1647fef",
+      "filled_utc": "2026-12-24T17:32:02.105Z",
+      "cost_usd": 86.33,
+      "exit_date": "2026-12-29",
+      "exit_price": 377.35,
+      "proceeds_usd": 88.81,
+      "realized_pnl_usd": 2.48,
+      "exit_order_id": "6b3418d2-4d7e-44bd-87ee-907f2513413f",
+      "exit_filled_utc": "2026-12-29T20:32:18.823Z",
+      "closed_by": "agentic",
+      "legs_turned_off": [
+        "IBS"
+      ],
+      "exit_why": "Decision window 15:31 ET: no leg on (IBS 0.930, RSI2 96.4, not TOM); hold_through_close false."
+    },
+    {
+      "symbol": "MRNA",
+      "sleeve": "swing_m",
+      "signal_symbol": "MRNA",
+      "entry_date": "2026-12-28",
+      "entry_price": 233.245,
+      "shares": 0.379986,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "RSI2"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b32c73b-b338-4800-817e-7cb4d90f0276",
+      "filled_utc": "2026-12-28T20:31:55.979Z",
+      "cost_usd": 88.63,
+      "exit_date": "2026-12-29",
+      "exit_price": 252.73,
+      "proceeds_usd": 96.03,
+      "realized_pnl_usd": 7.4,
+      "exit_order_id": "6b3418d0-098d-4871-837c-a5d0c4b5fe5e",
+      "exit_filled_utc": "2026-12-29T20:32:17.038Z",
+      "closed_by": "agentic",
+      "legs_turned_off": [
+        "RSI2"
+      ],
+      "exit_why": "Decision window 15:31 ET: no leg on (price 252.175 above the 5-day average 247.857, IBS 0.937, not TOM); hold_through_close false."
+    },
+    {
+      "symbol": "MPC",
+      "sleeve": "swing_m",
+      "signal_symbol": "MPC",
+      "entry_date": "2026-12-28",
+      "entry_price": 364.4541,
+      "shares": 0.243185,
+      "placed_agent": "agentic",
+      "legs_on": [
+        "IBS"
+      ],
+      "stop": null,
+      "target": null,
+      "order_id": "6b32c73d-1744-4f7b-9278-071ec883a30d",
+      "filled_utc": "2026-12-28T20:31:57.483Z",
+      "cost_usd": 88.63,
+      "exit_date": "2026-12-29",
+      "exit_price": 376.18,
+      "proceeds_usd": 91.48,
+      "realized_pnl_usd": 2.85,
+      "exit_order_id": "6b3418d4-5482-4faf-ae00-ec431e4754dd",
+      "exit_filled_utc": "2026-12-29T20:32:20.260Z",
+      "closed_by": "agentic",
+      "legs_turned_off": [
+        "IBS"
+      ],
+      "exit_why": "Decision window 15:31 ET: no leg on (IBS 0.918, RSI2 94.2, not TOM); hold_through_close false."
     }
   ],
   "_findings_archive_pointer": "Notes and findings from the August and September 2026 processes live in ledger_findings_archive.json under their original key names (first move 2026-08-28; the rest moved 2026-11-13; nothing deleted). A holdings.json._KEY named in CLAUDE.md that is not in this file is there. Journal entries older than 30 days are in trade_journal_archive_YYYY-MM.json. Keep THIS file to the book plus live state.",
@@ -4081,7 +4124,7 @@
       "rule": "Since 2026-11-13 (Ryan, REAL live turn, audit finding 4: 'lets fix finding 4. 5.'). The sleeves' return on SLEEVE MONEY (total_value minus Ryan's own positions), written only by capital.py: index *= 1 + (change in sleeve P/L) / (sleeve money at the last reading). -20% from the high-water mark: notify Ryan once. -25%: notify him, no new sleeve buys until a live Ryan turn runs capital.py lift. His own trades and deposits never move it. Spec: docs/sleeve-money.md.",
       "start": "2026-09-30 close = 1.0",
       "seeded": "Index and high-water mark seeded 2026-11-13 from capital_backfill.py (daily closes 2026-09-30 to 11-12: high 1.022029 at the 2026-10-09 close, 0.909264 at the 2026-11-12 close), then stepped to the 2026-11-13 close on ILMN's move.",
-      "index": 0.9449146441057046,
+      "index": 0.9448902542392775,
       "hwm_index": 1.022029,
       "hwm_utc": "2026-10-09T20:00Z",
       "drawdown_pct": -7.55,
@@ -4090,12 +4133,12 @@
       "halt": null,
       "suspect": null,
       "last": {
-        "utc": "2026-12-29T20:18:52Z",
-        "sleeve_pnl": 136.91,
+        "utc": "2026-12-29T20:31:44Z",
+        "sleeve_pnl": 136.81,
         "realized": 123.13,
-        "unrealized": 13.78,
-        "sleeve_money": 3874.21,
-        "total_value": 3874.21,
+        "unrealized": 13.68,
+        "sleeve_money": 3874.07,
+        "total_value": 3874.07,
         "user_value": 0.0
       },
       "marks": {
