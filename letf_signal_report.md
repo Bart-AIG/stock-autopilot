@@ -1,4 +1,4 @@
-# Joint leveraged-ETF signal: 11:09 am CT Tue Dec 29
+# Joint leveraged-ETF signal: 12:08 pm CT Tue Dec 29
 
 Reading during the session (live prices stand in for today's close). Session 2026-12-29. Rule and evidence: `docs/joint-letf-process.md`, `letf_joint_results.md`.
 Advisory only. Ryan places every joint trade himself.
@@ -7,9 +7,9 @@ Advisory only. Ryan places every joint trade himself.
 
 | Index (fund) | Close | 200-day | vs 200-day | State | Turns ON above | Turns OFF below | 20-day vol | Size if ON |
 |---|---|---|---|---|---|---|---|---|
-| SPY (UPRO) | 735.96 | 737.77 | -0.2% | OFF since 2026-11-19 | 752.52 | 723.01 | 20% | 82% |
-| QQQ (TQQQ) | 676.28 | 689.37 | -1.9% | OFF since 2026-11-05 | 703.16 | 675.59 | 28% | 60% |
-| SOXX (SOXL) | 140.32 | 163.70 | -14.3% | OFF since 2026-11-02 | 166.97 | 160.43 | 65% | 26% |
+| SPY (UPRO) | 735.99 | 737.77 | -0.2% | OFF since 2026-11-19 | 752.52 | 723.01 | 20% | 82% |
+| QQQ (TQQQ) | 676.06 | 689.37 | -1.9% | OFF since 2026-11-05 | 703.16 | 675.58 | 28% | 60% |
+| SOXX (SOXL) | 140.56 | 163.70 | -14.1% | OFF since 2026-11-02 | 166.97 | 160.43 | 65% | 26% |
 
 ## On the last completed close
 
