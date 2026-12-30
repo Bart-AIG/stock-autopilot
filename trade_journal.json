@@ -18679,6 +18679,17 @@
       "other_sleeves": "LEVX: day phase, 15:30 check off (TQQQ bar close 51.57, session open 53.40, 72 of 72 bars), both targets $0, inputs fresh, nothing held. BBW NVDL: 20:15Z candle closed 10.465, no signal. PCS: live, no position, not an entry day (next 2027-01-19). Trade approvals off; every buy tradable and fractional.",
       "method_note": "Swing highs/lows came from 30-minute bars, not the 5-minute bars the prompt names. The 15:00Z and 16:00Z bars look holed for several names, so IBS readings are approximate; TOM alone set hold_through_close for all 11. QLD was the only order put through review_equity_order (no alerts). BBW input: 15-minute closes from the 5-minute bars. LEVX input: 5-minute closes and the session open. PCS plan used a placeholder VIX (20); its answer depends only on the date and the empty position.",
       "duties": "capital.py drawdown written before the orders; ledger; BBW last_candle -> 20:15Z; daily report amended."
+    },
+    {
+      "run_utc": "2026-12-30T20:46Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-30",
+      "headline": "15:46 ET (prompt v22): LEVX NIGHT decision and second swing window run. No orders: LEVX targets $0, all 11 swing positions keep.",
+      "reconciliation": "ZERO DRIFT: 11 positions match the ledger, no options, only the 15:31 run's 11 fills today, all filled. TV 3873.54, UBP 1776.36, user value 0, sleeve money 3873.54, base 3679.86, deployable 1582.68. U -0.84, R 137.07 (fresh). index 0.944749, dd -7.56% (none).",
+      "tape": "QQQ 668.99 (674.72), SPY 729.46 (736.27), SOXX 137.59 (139.97), TQQQ 51.65 (53.01), SOXL 35.27 (37.20), NVDL 10.45 (11.07) at 20:46:18Z; prior close in brackets.",
+      "why_flat": "LEVX NIGHT: QQQ 668.99 < 200d 689.71 and SOXX 137.59 < 163.82, both weights 0, nothing held; no position tonight. SWING: decide() re-run on fresh prices, hold_through_close true for all 11 on TOM (TGT also IBS), so KEEP. BBW NVDL: 20:30Z candle closed 10.4701, no signal. PCS: live, no position, not an entry day.",
+      "method_note": "Swing highs/lows from 30-minute bars plus the live price, so IBS is approximate; TOM alone decides. BBW input: 15-minute closes from the 5-minute bars. PCS plan used a placeholder VIX (20); its answer depends only on the date and the empty position.",
+      "duties": "capital.py drawdown written; BBW last_candle -> 20:30Z. Heartbeat (14:32Z) and daily report already done; report not re-pushed, its expected LEVX result held."
     }
   ]
 }
