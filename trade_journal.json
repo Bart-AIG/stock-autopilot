@@ -18324,6 +18324,16 @@
       "why_flat": "LEVX: DAY phase, catch-up run, no position, both targets $0, inputs fresh; next check is the 12:30 bar. BBW NVDL: 17:00Z candle closed 10.556, no signal. SWING and PCS act only in the 15:20-15:52 ET window.",
       "method_note": "BBW input: 15-minute closes from the 5-minute bars. LEVX input: 5-minute closes and the session open.",
       "duties": "capital.py drawdown written; BBW last_candle -> 17:00Z. Heartbeat already stamped at 14:32Z."
+    },
+    {
+      "run_utc": "2026-12-30T17:19Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-30",
+      "headline": "12:19 ET (prompt v22): no orders. Second run in the 12:16 slot (a sibling logged 17:16Z); nothing new to act on, still all cash.",
+      "reconciliation": "ZERO DRIFT: 0 positions, no options, no orders today. TV 3874.37, UBP 3874.37, user value 0, sleeve money 3874.37, base 3680.65, deployable 3680.65. U 0, R 137.07 (fresh). index 0.944954, dd -7.54% (none).",
+      "tape": "QQQ 671.50 (674.72), SOXX 138.51 (139.97), TQQQ 52.243 (53.01), SOXL 35.98 (37.20), NVDL 10.57 (11.07) at 17:18:50Z; prior close in brackets.",
+      "why_flat": "LEVX: DAY phase, catch-up run, no position, both targets $0, inputs fresh; next check is the 12:30 bar. BBW NVDL: the newest closed candle (17:00Z) was already evaluated by the 17:16Z run, so bars were not re-fetched and bbw.py decide was not re-run; the next candle closes 17:30Z. SWING and PCS act only in the 15:20-15:52 ET window.",
+      "duties": "capital.py drawdown written. Heartbeat already stamped at 14:32Z."
     }
   ]
 }
