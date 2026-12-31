@@ -18858,6 +18858,17 @@
       "tape": "17:18:50Z (prior close): QQQ 658.85 (669.63), SPY 720.38 (729.61), SOXX 135.10 (137.82), TQQQ 49.25 (51.82), SOXL 33.30 (35.42), NVDL 10.20 (10.51), QLD 72.74 (75.22).",
       "why_flat": "LEVX DAY: flat, last check 12:00 out, target $0, inputs current. BBW NVDL: no candle closed since the 17:00Z one the 17:16Z run handled, so bbw.py was not re-run. SWING: outside the window. PCS: live, no position, next entry 2027-01-19.",
       "duties": "capital.py drawdown written. Heartbeat and levx.py score already done at 14:31Z."
+    },
+    {
+      "run_utc": "2026-12-31T17:31Z",
+      "run_type": "market_hours_regular",
+      "trading_day_et": "2026-12-31",
+      "headline": "12:31 ET (prompt v22): no orders. LEVX 12:30 check gave no TQQQ entry, BBW had no signal, 11 swing positions held.",
+      "reconciliation": "ZERO DRIFT: 11 positions match the ledger, no options, no orders today. TV 3824.25 (cash 1776.36 plus positions at the quotes; broker showed 3824.21), UBP 1776.36, user value 0, sleeve money 3824.25, base 3633.04, deployable 1585.15. U -50.12, R 137.07 (fresh). index 0.932729, dd -8.74% (none; $471.94 to notify, $681.46 to halt).",
+      "tape": "17:31:19Z (prior close): QQQ 659.03 (669.63), SPY 720.49 (729.61), SOXX 135.05 (137.82), TQQQ 49.28 (51.82), SOXL 33.25 (35.42), NVDL 10.19 (10.51), QLD 72.81 (75.22).",
+      "why_flat": "LEVX DAY: 12:30 check, last 5-minute bar closed 49.385, under the 51.82 reference before its breakout margin; target $0, inputs current. BBW NVDL: 17:15Z candle closed 10.20, no signal. SWING: outside the window. PCS: live, no position, next entry 2027-01-19.",
+      "method_note": "BBW input: 15-minute closes from the 5-minute bars (the rules use closes only). pcs.py plan/decide not run: no position and not a window run.",
+      "duties": "capital.py drawdown written; BBW last_candle -> 17:15Z. Heartbeat and levx.py score already done at 14:31Z."
     }
   ]
 }
