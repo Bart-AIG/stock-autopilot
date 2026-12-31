@@ -1,8 +1,8 @@
-# Anthropic (ANT) lock-up watch, Wed Dec 30, 2026
+# Anthropic (ANT) lock-up watch, Thu Dec 31, 2026
 
-Price $151.94 (IPO $83.00). Shares that can trade now: up to 1.75B of 13.37B outstanding. Average volume: 154M shares a day.
+Price $145.85 (IPO $83.00). Shares that can trade now: up to 1.75B of 13.37B outstanding. Average volume: 153M shares a day.
 
-**Next release:** Tue Jan 5, 2027, 303M shares (up to), 17% of the 1.75B that can trade, ~$46B at today's price, ~2.0 days of average volume. **Risk: MEDIUM.** Other pre-IPO holders: a further 6%; holders above 0.5%: a further 1.8%.
+**Next release:** Tue Jan 5, 2027, 303M shares (up to), 17% of the 1.75B that can trade, ~$44B at today's price, ~2.0 days of average volume. **Risk: MEDIUM.** Other pre-IPO holders: a further 6%; holders above 0.5%: a further 1.8%.
 
 ## Release schedule (prospectus ceilings)
 
@@ -19,12 +19,12 @@ Price $151.94 (IPO $83.00). Shares that can trade now: up to 1.75B of 13.37B out
 | T08 | Tue Apr 6, 2027 | 480M | 9% | 3.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
 | T09 | Tue Apr 20, 2027 | 480M | 8% | 3.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
 | T10 | Tue May 4, 2027 | 480M | 8% | 3.1 | LOW | Other holders: a further 9.5%; holders above 0.5%: 2.85% | estimated |
-| T11 | no later than Tue May 18, 2027 | 3.00B | 44% | 19.5 | HIGH | Employees and non-founder directors/officers: everything left; holders of ~2.7B shares: everything left; co-founders: first 29%; holders above 0.5%: 4.2% | confirmed |
+| T11 | no later than Tue May 18, 2027 | 3.00B | 44% | 19.6 | HIGH | Employees and non-founder directors/officers: everything left; holders of ~2.7B shares: everything left; co-founders: first 29%; holders above 0.5%: 4.2% | confirmed |
 | T12 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 5% | 2.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
 | T13 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 2.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
 | T14 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 2.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
 | T15 | tied to Q1 2027 results, late Apr to mid-May 2027 (not announced) | 447M | 4% | 2.9 | LOW | Holders above 0.5%: a further 5.6% | estimated |
-| T16 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 558M | 5% | 3.6 | LOW | Holders above 0.5%: a further 7% | estimated |
+| T16 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 558M | 5% | 3.7 | LOW | Holders above 0.5%: a further 7% | estimated |
 | T17 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 3.3 | LOW | Holders above 0.5%: a further 6.3% | estimated |
 | T18 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 3.3 | LOW | Holders above 0.5%: a further 6.3% | estimated |
 | T19 | tied to Q2 2027 results, late Jul to mid-Aug 2027 (not announced) | 502M | 4% | 3.3 | LOW | Holders above 0.5%: a further 6.3% | estimated |
