@@ -1,6 +1,6 @@
 {
   "_comment": "Wash-sale watch for the JOINT account (Ryan, live turn 2026-10-23: a Robinhood list the routine keeps current, plus a reminder). lockouts = joint names sold at a LOSS in the last 30 days; buying one before 'clear' (last loss sale + 31 days) defers that loss into the new shares, and a buy in an IRA loses it for good. Buys in ANY of Ryan's accounts count, including the Robinhood managed portfolios and the agentic sleeves. sell_traps = names held now that were bought in the last 30 days: a loss sale before the date is washed. Rebuilt every run of the Quality @ 200-day routine (step 4e, docs/quality-watch-prompt.md v6) from get_pnl_trade_history + get_equity_orders; mirrored to the Robinhood list 'Wash-Sale Lockout' (watchlists.json managed.wash_sale). Code: wash_sale.py. A reminder, not tax advice; stock trades only (options on a locked stock are not checked).",
-  "asof_utc": "2026-12-30T20:33Z",
+  "asof_utc": "2026-12-31T20:35Z",
   "seeded": "2026-10-23 live session, from get_pnl_trade_history (3month) and filled orders in all 7 accounts since 2026-04-23 (joint) / 2026-08-23 (others)",
   "accounts": {
     "116713985343": "joint_tenancy_with_ros",
@@ -12,12 +12,6 @@
     "182791678945": "ira_traditional (managed)"
   },
   "lockouts": {
-    "MRVL": {
-      "loss_usd": -4.24,
-      "last_loss_sale": "2026-12-01",
-      "sales": 1,
-      "clear": "2027-01-01"
-    },
     "ANT": {
       "loss_usd": -256.94,
       "last_loss_sale": "2026-12-04",
@@ -151,7 +145,7 @@
       "clear": "2027-01-30"
     },
     "SPCX": {
-      "loss_usd": -120.26,
+      "loss_usd": -120.25,
       "last_loss_sale": "2026-12-30",
       "sales": 1,
       "clear": "2027-01-30"
@@ -171,8 +165,8 @@
     {
       "symbol": "AMD",
       "account": "718757339",
-      "buy_date": "2026-12-24",
-      "shares": 0.3126,
+      "buy_date": "2026-12-30",
+      "shares": 0.4991,
       "after_sale": true,
       "permanent": false,
       "recurring": false,
@@ -279,36 +273,6 @@
       "managed": false
     },
     {
-      "symbol": "MRVL",
-      "account": "116713985343",
-      "buy_date": "2026-12-01",
-      "shares": 32.0,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": false
-    },
-    {
-      "symbol": "MRVL",
-      "account": "181054271778",
-      "buy_date": "2026-11-02",
-      "shares": 0.0886,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
-      "symbol": "MRVL",
-      "account": "718757339",
-      "buy_date": "2026-11-30",
-      "shares": 0.5375,
-      "after_sale": false,
-      "permanent": false,
-      "recurring": false,
-      "managed": true
-    },
-    {
       "symbol": "MU",
       "account": "116713985343",
       "buy_date": "2026-12-10",
@@ -321,9 +285,9 @@
     {
       "symbol": "MU",
       "account": "718757339",
-      "buy_date": "2026-11-30",
-      "shares": 0.1125,
-      "after_sale": false,
+      "buy_date": "2026-12-30",
+      "shares": 0.2389,
+      "after_sale": true,
       "permanent": false,
       "recurring": false,
       "managed": true
@@ -421,8 +385,8 @@
     {
       "symbol": "QQQI",
       "account": "116713985343",
-      "buy_date": "2026-12-30",
-      "shares": 128.1668,
+      "buy_date": "2026-12-31",
+      "shares": 128.2685,
       "after_sale": true,
       "permanent": false,
       "recurring": true,
@@ -495,96 +459,57 @@
     "OKLO": "2027-01-24",
     "ONDS": "2027-01-24",
     "PRME": "2027-01-29",
-    "QQQ": "2027-01-30",
-    "QQQI": "2027-01-30",
+    "QQQ": "2027-01-31",
+    "QQQI": "2027-01-31",
     "SPCX": "2027-01-30",
     "UNH": "2027-01-24"
   },
   "last_events": {
-    "locked": [
-      "APLD",
-      "CBRS",
-      "LIS",
-      "NBIS",
-      "SPCX"
+    "locked": [],
+    "cleared": [
+      "MRVL"
     ],
-    "cleared": [],
-    "extended": [
-      "CDNS",
-      "MUU",
-      "NVDA",
-      "SOXX"
-    ]
+    "extended": []
   },
   "lots_cache": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "data": {
+      "NU": {
+        "shares": 100.0,
+        "st_shares": 100.0,
+        "lt_shares": 0.0,
+        "loss_shares": 100.0,
+        "loss_usd": -35.0,
+        "gain_usd": 0.0,
+        "recent_shares": 100.0,
+        "next_lt": "2027-12-22"
+      },
       "META": {
         "shares": 20.0,
         "st_shares": 20.0,
         "lt_shares": 0.0,
         "loss_shares": 20.0,
-        "loss_usd": -3351.35,
+        "loss_usd": -3373.05,
         "gain_usd": 0.0,
         "recent_shares": 20.0,
         "next_lt": "2027-12-16"
       },
-      "APLD": {
-        "shares": 50.0,
-        "st_shares": 50.0,
+      "ONDS": {
+        "shares": 250.0,
+        "st_shares": 250.0,
         "lt_shares": 0.0,
-        "loss_shares": 50.0,
-        "loss_usd": -25.5,
+        "loss_shares": 250.0,
+        "loss_usd": -11.82,
         "gain_usd": 0.0,
-        "recent_shares": 50.0,
+        "recent_shares": 250.0,
         "next_lt": "2027-12-25"
-      },
-      "OKLO": {
-        "shares": 1.0,
-        "st_shares": 1.0,
-        "lt_shares": 0.0,
-        "loss_shares": 1.0,
-        "loss_usd": -0.92,
-        "gain_usd": 0.0,
-        "recent_shares": 1.0,
-        "next_lt": "2027-12-25"
-      },
-      "NVDA": {
-        "shares": 5.0,
-        "st_shares": 5.0,
-        "lt_shares": 0.0,
-        "loss_shares": 5.0,
-        "loss_usd": -25.17,
-        "gain_usd": 0.0,
-        "recent_shares": 5.0,
-        "next_lt": "2027-12-30"
-      },
-      "AMZN": {
-        "shares": 136.9167,
-        "st_shares": 136.9167,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 3229.0,
-        "recent_shares": 50.0,
-        "next_lt": "2027-02-07"
-      },
-      "NFLX": {
-        "shares": 100.0,
-        "st_shares": 100.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 49.5,
-        "recent_shares": 100.0,
-        "next_lt": "2027-12-19"
       },
       "NOW": {
         "shares": 50.0,
         "st_shares": 50.0,
         "lt_shares": 0.0,
         "loss_shares": 50.0,
-        "loss_usd": -11.0,
+        "loss_usd": -894.0,
         "gain_usd": 0.0,
         "recent_shares": 50.0,
         "next_lt": "2027-12-25"
@@ -593,71 +518,101 @@
         "shares": 50.0,
         "st_shares": 50.0,
         "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 26.75,
+        "loss_shares": 50.0,
+        "loss_usd": -24.82,
+        "gain_usd": 0.0,
         "recent_shares": 50.0,
         "next_lt": "2027-12-25"
       },
-      "ONDS": {
-        "shares": 250.0,
-        "st_shares": 250.0,
+      "NFLX": {
+        "shares": 100.0,
+        "st_shares": 100.0,
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 0.08,
-        "recent_shares": 250.0,
+        "gain_usd": 46.0,
+        "recent_shares": 100.0,
+        "next_lt": "2027-12-19"
+      },
+      "OKLO": {
+        "shares": 1.0,
+        "st_shares": 1.0,
+        "lt_shares": 0.0,
+        "loss_shares": 1.0,
+        "loss_usd": -0.87,
+        "gain_usd": 0.0,
+        "recent_shares": 1.0,
         "next_lt": "2027-12-25"
+      },
+      "AMZN": {
+        "shares": 136.9167,
+        "st_shares": 136.9167,
+        "lt_shares": 0.0,
+        "loss_shares": 5.0,
+        "loss_usd": -0.7,
+        "gain_usd": 3032.54,
+        "recent_shares": 50.0,
+        "next_lt": "2027-02-07"
+      },
+      "APLD": {
+        "shares": 50.0,
+        "st_shares": 50.0,
+        "lt_shares": 0.0,
+        "loss_shares": 50.0,
+        "loss_usd": -38.75,
+        "gain_usd": 0.0,
+        "recent_shares": 50.0,
+        "next_lt": "2027-12-25"
+      },
+      "LIS": {
+        "shares": 20.0,
+        "st_shares": 20.0,
+        "lt_shares": 0.0,
+        "loss_shares": 20.0,
+        "loss_usd": -22.0,
+        "gain_usd": 0.0,
+        "recent_shares": 20.0,
+        "next_lt": "2027-12-25"
+      },
+      "SPCX": {
+        "shares": 20.0,
+        "st_shares": 20.0,
+        "lt_shares": 0.0,
+        "loss_shares": 20.0,
+        "loss_usd": -761.3,
+        "gain_usd": 0.0,
+        "recent_shares": 20.0,
+        "next_lt": "2027-12-25"
+      },
+      "PRME": {
+        "shares": 75.0,
+        "st_shares": 75.0,
+        "lt_shares": 0.0,
+        "loss_shares": 50.0,
+        "loss_usd": -3.5,
+        "gain_usd": 1.75,
+        "recent_shares": 75.0,
+        "next_lt": "2027-12-29"
+      },
+      "NVDA": {
+        "shares": 5.0,
+        "st_shares": 5.0,
+        "lt_shares": 0.0,
+        "loss_shares": 5.0,
+        "loss_usd": -31.72,
+        "gain_usd": 0.0,
+        "recent_shares": 5.0,
+        "next_lt": "2027-12-30"
       },
       "NBIS": {
         "shares": 27.0,
         "st_shares": 27.0,
         "lt_shares": 0.0,
         "loss_shares": 27.0,
-        "loss_usd": -594.51,
+        "loss_usd": -1413.83,
         "gain_usd": 0.0,
         "recent_shares": 27.0,
         "next_lt": "2027-12-17"
-      },
-      "CRSP": {
-        "shares": 70.0,
-        "st_shares": 70.0,
-        "lt_shares": 0.0,
-        "loss_shares": 70.0,
-        "loss_usd": -20.97,
-        "gain_usd": 0.0,
-        "recent_shares": 70.0,
-        "next_lt": "2027-12-29"
-      },
-      "SPCX": {
-        "shares": 20.0,
-        "st_shares": 20.0,
-        "lt_shares": 0.0,
-        "loss_shares": 10.0,
-        "loss_usd": -469.4,
-        "gain_usd": 7.93,
-        "recent_shares": 20.0,
-        "next_lt": "2027-12-25"
-      },
-      "NU": {
-        "shares": 100.0,
-        "st_shares": 100.0,
-        "lt_shares": 0.0,
-        "loss_shares": 100.0,
-        "loss_usd": -20.98,
-        "gain_usd": 0.0,
-        "recent_shares": 100.0,
-        "next_lt": "2027-12-22"
-      },
-      "LIS": {
-        "shares": 20.0,
-        "st_shares": 20.0,
-        "lt_shares": 0.0,
-        "loss_shares": 0.0,
-        "loss_usd": 0.0,
-        "gain_usd": 27.2,
-        "recent_shares": 20.0,
-        "next_lt": "2027-12-25"
       },
       "UNH": {
         "shares": 5.0,
@@ -665,18 +620,18 @@
         "lt_shares": 0.0,
         "loss_shares": 0.0,
         "loss_usd": 0.0,
-        "gain_usd": 13.0,
+        "gain_usd": 7.57,
         "recent_shares": 5.0,
         "next_lt": "2027-12-25"
       },
-      "PRME": {
-        "shares": 75.0,
-        "st_shares": 75.0,
+      "CRSP": {
+        "shares": 70.0,
+        "st_shares": 70.0,
         "lt_shares": 0.0,
-        "loss_shares": 75.0,
-        "loss_usd": -9.25,
-        "gain_usd": 0.0,
-        "recent_shares": 75.0,
+        "loss_shares": 20.0,
+        "loss_usd": -13.2,
+        "gain_usd": 7.0,
+        "recent_shares": 70.0,
         "next_lt": "2027-12-29"
       }
     }
