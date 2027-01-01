@@ -1,19 +1,17 @@
 {
- "asof_utc": "2026-12-31T15:14Z",
+ "asof_utc": "2027-01-01T15:11Z",
  "rows": {
   "EOG": {
-   "score": 10,
+   "score": 5,
    "label": "WEAK",
    "why": [
     "MACD above signal",
     "above a rising 20-day",
-    "up-volume > down-volume",
     "PENALTY: below a falling 50-day"
    ],
    "flags": [
     "macd_above",
     "rising_20d",
-    "up_volume",
     "pen_falling_50d"
    ],
    "feat": {
@@ -29,30 +27,30 @@
     "macd_cross": false,
     "macd_above": true,
     "rising_20d": true,
-    "up_volume": true,
+    "up_volume": false,
     "reclaim_50d": false,
     "below_falling_50d": true
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 149.91
+   "price": 149.2
   },
   "WES": {
-   "score": 55,
+   "score": 35,
    "label": "CONSTRUCTIVE",
    "why": [
     "double bottom near trigger",
     "MACD above signal",
     "above a rising 20-day",
     "up-volume > down-volume",
-    "reclaimed the 50-day"
+    "PENALTY: below a falling 50-day"
    ],
    "flags": [
     "double_bottom:near",
     "macd_above",
     "rising_20d",
     "up_volume",
-    "reclaim_50d"
+    "pen_falling_50d"
    ],
    "feat": {
     "pattern_forming": true,
@@ -62,23 +60,61 @@
     "rsi14_below_40": false,
     "below_20d": false,
     "pullback_8pct": true,
-    "volume_drying": true,
+    "volume_drying": false,
     "higher_low": false,
     "macd_cross": false,
     "macd_above": true,
     "rising_20d": true,
     "up_volume": true,
-    "reclaim_50d": true,
-    "below_falling_50d": false
+    "reclaim_50d": false,
+    "below_falling_50d": true
    },
-   "pre": 43,
-   "pre_label": "PULLING BACK",
-   "price": 42.3,
+   "pre": 29,
+   "pre_label": "MIXED",
+   "price": 41.93,
    "pattern": {
     "name": "double bottom",
     "state": "near",
     "trigger": 42.54,
     "support": 39.35
+   }
+  },
+  "ASND": {
+   "score": 25,
+   "label": "NEUTRAL",
+   "why": [
+    "double bottom forming",
+    "higher low"
+   ],
+   "flags": [
+    "double_bottom:forming",
+    "higher_low"
+   ],
+   "feat": {
+    "pattern_forming": true,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": true,
+    "below_20d": true,
+    "pullback_8pct": true,
+    "volume_drying": true,
+    "higher_low": true,
+    "macd_cross": false,
+    "macd_above": false,
+    "rising_20d": false,
+    "up_volume": false,
+    "reclaim_50d": false,
+    "below_falling_50d": false
+   },
+   "pre": 71,
+   "pre_label": "COILED",
+   "price": 256.65,
+   "pattern": {
+    "name": "double bottom",
+    "state": "forming",
+    "trigger": 278.56,
+    "support": 248.31
    }
   },
   "AFRM": {
@@ -113,7 +149,7 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 64.58
+   "price": 65.32
   },
   "NBIX": {
    "score": 40,
@@ -145,7 +181,7 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 160.07,
+   "price": 160.65,
    "pattern": {
     "name": "double bottom",
     "state": "breakout",
@@ -183,13 +219,49 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 1398.4,
+   "price": 1383.47,
    "pattern": {
     "name": "bull flag",
     "state": "forming",
     "trigger": 1545.93,
-    "support": 1381.84
+    "support": 1363.92
    }
+  },
+  "AVGO": {
+   "score": 30,
+   "label": "NEUTRAL",
+   "why": [
+    "higher low",
+    "MACD above signal",
+    "above a rising 20-day",
+    "up-volume > down-volume"
+   ],
+   "flags": [
+    "higher_low",
+    "macd_above",
+    "rising_20d",
+    "up_volume"
+   ],
+   "feat": {
+    "pattern_forming": false,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": false,
+    "below_20d": false,
+    "pullback_8pct": false,
+    "volume_drying": false,
+    "higher_low": true,
+    "macd_cross": false,
+    "macd_above": true,
+    "rising_20d": true,
+    "up_volume": true,
+    "reclaim_50d": false,
+    "below_falling_50d": false
+   },
+   "pre": 0,
+   "pre_label": "EXTENDED",
+   "price": 386.85
   },
   "TXN": {
    "score": 20,
@@ -223,7 +295,81 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 286.35
+   "price": 283.62
+  },
+  "BAM": {
+   "score": 25,
+   "label": "NEUTRAL",
+   "why": [
+    "double bottom forming",
+    "MACD crossed up"
+   ],
+   "flags": [
+    "double_bottom:forming",
+    "macd_cross"
+   ],
+   "feat": {
+    "pattern_forming": true,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": false,
+    "below_20d": true,
+    "pullback_8pct": true,
+    "volume_drying": true,
+    "higher_low": false,
+    "macd_cross": true,
+    "macd_above": false,
+    "rising_20d": false,
+    "up_volume": false,
+    "reclaim_50d": false,
+    "below_falling_50d": false
+   },
+   "pre": 57,
+   "pre_label": "PULLING BACK",
+   "price": 50.65,
+   "pattern": {
+    "name": "double bottom",
+    "state": "forming",
+    "trigger": 55.9,
+    "support": 48.03
+   }
+  },
+  "APA": {
+   "score": 15,
+   "label": "NEUTRAL",
+   "why": [
+    "MACD crossed up",
+    "above a rising 20-day",
+    "up-volume > down-volume",
+    "PENALTY: below a falling 50-day"
+   ],
+   "flags": [
+    "macd_cross",
+    "rising_20d",
+    "up_volume",
+    "pen_falling_50d"
+   ],
+   "feat": {
+    "pattern_forming": false,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": false,
+    "below_20d": false,
+    "pullback_8pct": true,
+    "volume_drying": false,
+    "higher_low": false,
+    "macd_cross": true,
+    "macd_above": false,
+    "rising_20d": true,
+    "up_volume": true,
+    "reclaim_50d": false,
+    "below_falling_50d": true
+   },
+   "pre": 14,
+   "pre_label": "EXTENDED",
+   "price": 42.64
   },
   "PAC": {
    "score": 45,
@@ -257,7 +403,7 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 214.8,
+   "price": 214.28,
    "pattern": {
     "name": "falling wedge",
     "state": "near",
@@ -275,10 +421,10 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": false,
+    "rsi14_below_40": true,
     "below_20d": true,
     "pullback_8pct": false,
-    "volume_drying": true,
+    "volume_drying": false,
     "higher_low": false,
     "macd_cross": false,
     "macd_above": false,
@@ -289,7 +435,7 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 220.56
+   "price": 218.4
   },
   "MSFT": {
    "score": 0,
@@ -323,7 +469,7 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 459.37
+   "price": 457.31
   },
   "SEIC": {
    "score": 5,
@@ -343,7 +489,7 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": false,
+    "rsi14_below_40": true,
     "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": false,
@@ -355,9 +501,9 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 98.88
+   "pre": 43,
+   "pre_label": "PULLING BACK",
+   "price": 98.52
   },
   "WPM": {
    "score": 35,
@@ -391,7 +537,7 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 136.51,
+   "price": 134.44,
    "pattern": {
     "name": "bull flag",
     "state": "forming",
@@ -415,7 +561,7 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": true,
+    "rsi14_below_40": false,
     "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": false,
@@ -427,9 +573,43 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
+   "pre": 29,
+   "pre_label": "MIXED",
+   "price": 218.45
+  },
+  "AEM": {
+   "score": 10,
+   "label": "WEAK",
+   "why": [
+    "higher low",
+    "MACD crossed up",
+    "PENALTY: below a falling 50-day"
+   ],
+   "flags": [
+    "higher_low",
+    "macd_cross",
+    "pen_falling_50d"
+   ],
+   "feat": {
+    "pattern_forming": false,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": false,
+    "below_20d": true,
+    "pullback_8pct": true,
+    "volume_drying": true,
+    "higher_low": true,
+    "macd_cross": true,
+    "macd_above": false,
+    "rising_20d": false,
+    "up_volume": false,
+    "reclaim_50d": false,
+    "below_falling_50d": true
+   },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 216.84
+   "price": 165.78
   },
   "NEM": {
    "score": 10,
@@ -452,7 +632,7 @@
     "rsi_divergence": false,
     "fresh_60d_low": false,
     "rsi14_below_40": false,
-    "below_20d": false,
+    "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": true,
     "higher_low": true,
@@ -463,9 +643,9 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 107.36
+   "pre": 43,
+   "pre_label": "PULLING BACK",
+   "price": 105.95
   },
   "PSA": {
    "score": 5,
@@ -481,7 +661,7 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": false,
+    "rsi14_below_40": true,
     "below_20d": true,
     "pullback_8pct": false,
     "volume_drying": true,
@@ -493,9 +673,9 @@
     "reclaim_50d": false,
     "below_falling_50d": false
    },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 319.85
+   "pre": 43,
+   "pre_label": "PULLING BACK",
+   "price": 316.56
   },
   "VRTX": {
    "score": 25,
@@ -527,49 +707,13 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 511.24,
+   "price": 512.51,
    "pattern": {
     "name": "double bottom",
     "state": "forming",
     "trigger": 548.42,
     "support": 502.9
    }
-  },
-  "ADI": {
-   "score": 10,
-   "label": "WEAK",
-   "why": [
-    "higher low",
-    "MACD above signal",
-    "up-volume > down-volume",
-    "PENALTY: below a falling 50-day"
-   ],
-   "flags": [
-    "higher_low",
-    "macd_above",
-    "up_volume",
-    "pen_falling_50d"
-   ],
-   "feat": {
-    "pattern_forming": false,
-    "pattern_broke_out": false,
-    "rsi_divergence": false,
-    "fresh_60d_low": false,
-    "rsi14_below_40": false,
-    "below_20d": true,
-    "pullback_8pct": true,
-    "volume_drying": true,
-    "higher_low": true,
-    "macd_cross": false,
-    "macd_above": true,
-    "rising_20d": false,
-    "up_volume": true,
-    "reclaim_50d": false,
-    "below_falling_50d": true
-   },
-   "pre": 43,
-   "pre_label": "PULLING BACK",
-   "price": 353.62
   },
   "AM": {
    "score": 65,
@@ -609,7 +753,7 @@
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 21.27,
+   "price": 21.07,
    "pattern": {
     "name": "double bottom",
     "state": "near",
@@ -649,7 +793,7 @@
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 430.08
+   "price": 430.44
   },
   "BSY": {
    "score": 40,
@@ -681,7 +825,7 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 36.01,
+   "price": 35.93,
    "pattern": {
     "name": "double bottom",
     "state": "breakout",
@@ -721,7 +865,7 @@
    },
    "pre": 71,
    "pre_label": "COILED",
-   "price": 7.92
+   "price": 7.71
   },
   "AMZN": {
    "score": 55,
@@ -759,50 +903,12 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 270.1,
+   "price": 270.02,
    "pattern": {
     "name": "double bottom",
     "state": "near",
     "trigger": 275.34,
     "support": 229.36
-   }
-  },
-  "ASND": {
-   "score": 25,
-   "label": "NEUTRAL",
-   "why": [
-    "double bottom forming",
-    "higher low"
-   ],
-   "flags": [
-    "double_bottom:forming",
-    "higher_low"
-   ],
-   "feat": {
-    "pattern_forming": true,
-    "pattern_broke_out": false,
-    "rsi_divergence": false,
-    "fresh_60d_low": false,
-    "rsi14_below_40": true,
-    "below_20d": true,
-    "pullback_8pct": true,
-    "volume_drying": true,
-    "higher_low": true,
-    "macd_cross": false,
-    "macd_above": false,
-    "rising_20d": false,
-    "up_volume": false,
-    "reclaim_50d": false,
-    "below_falling_50d": false
-   },
-   "pre": 71,
-   "pre_label": "COILED",
-   "price": 256.59,
-   "pattern": {
-    "name": "double bottom",
-    "state": "forming",
-    "trigger": 278.56,
-    "support": 248.31
    }
   },
   "AUR": {
@@ -828,7 +934,7 @@
     "rsi14_below_40": true,
     "below_20d": true,
     "pullback_8pct": true,
-    "volume_drying": true,
+    "volume_drying": false,
     "higher_low": false,
     "macd_cross": false,
     "macd_above": true,
@@ -837,9 +943,9 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
-   "pre": 86,
+   "pre": 71,
    "pre_label": "COILED",
-   "price": 3.25,
+   "price": 3.26,
    "pattern": {
     "name": "falling wedge",
     "state": "forming",
@@ -881,7 +987,7 @@
    },
    "pre": 71,
    "pre_label": "COILED",
-   "price": 270.14,
+   "price": 268.19,
    "pattern": {
     "name": "falling wedge",
     "state": "forming",
@@ -921,7 +1027,7 @@
    },
    "pre": 71,
    "pre_label": "COILED",
-   "price": 88.03,
+   "price": 87.68,
    "pattern": {
     "name": "falling wedge",
     "state": "forming",
@@ -930,7 +1036,7 @@
    }
   },
   "GOOGL": {
-   "score": 25,
+   "score": 20,
    "label": "NEUTRAL",
    "why": [
     "falling wedge near trigger",
@@ -961,7 +1067,7 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 281.23,
+   "price": 281.25,
    "pattern": {
     "name": "falling wedge",
     "state": "near",
@@ -1001,7 +1107,7 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 70.65
+   "price": 69.96
   },
   "IONQ": {
    "score": 40,
@@ -1039,7 +1145,7 @@
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 33.38
+   "price": 32.49
   },
   "META": {
    "score": 30,
@@ -1063,7 +1169,7 @@
     "fresh_60d_low": false,
     "rsi14_below_40": false,
     "below_20d": false,
-    "pullback_8pct": true,
+    "pullback_8pct": false,
     "volume_drying": true,
     "higher_low": true,
     "macd_cross": false,
@@ -1073,9 +1179,9 @@
     "reclaim_50d": false,
     "below_falling_50d": false
    },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 699.83
+   "pre": 14,
+   "pre_label": "EXTENDED",
+   "price": 703.13
   },
   "NBIS": {
    "score": 5,
@@ -1095,7 +1201,7 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": false,
+    "rsi14_below_40": true,
     "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": true,
@@ -1107,9 +1213,9 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
-   "pre": 43,
+   "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 87.5
+   "price": 85.94
   },
   "NOW": {
    "score": 0,
@@ -1127,7 +1233,7 @@
     "pattern_broke_out": false,
     "rsi_divergence": false,
     "fresh_60d_low": false,
-    "rsi14_below_40": true,
+    "rsi14_below_40": false,
     "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": true,
@@ -1139,9 +1245,9 @@
     "reclaim_50d": false,
     "below_falling_50d": true
    },
-   "pre": 57,
+   "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 80.4
+   "price": 81.63
   },
   "OKLO": {
    "score": 20,
@@ -1177,7 +1283,7 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 19.11,
+   "price": 19.24,
    "pattern": {
     "name": "double bottom",
     "state": "forming",
@@ -1186,82 +1292,6 @@
    }
   },
   "QQQ": {
-   "score": 20,
-   "label": "NEUTRAL",
-   "why": [
-    "higher low",
-    "MACD above signal",
-    "above a rising 20-day",
-    "up-volume > down-volume",
-    "PENALTY: below a falling 50-day"
-   ],
-   "flags": [
-    "higher_low",
-    "macd_above",
-    "rising_20d",
-    "up_volume",
-    "pen_falling_50d"
-   ],
-   "feat": {
-    "pattern_forming": false,
-    "pattern_broke_out": false,
-    "rsi_divergence": false,
-    "fresh_60d_low": false,
-    "rsi14_below_40": false,
-    "below_20d": false,
-    "pullback_8pct": true,
-    "volume_drying": true,
-    "higher_low": true,
-    "macd_cross": false,
-    "macd_above": true,
-    "rising_20d": true,
-    "up_volume": true,
-    "reclaim_50d": false,
-    "below_falling_50d": true
-   },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 666.19
-  },
-  "QQQI": {
-   "score": 20,
-   "label": "NEUTRAL",
-   "why": [
-    "higher low",
-    "MACD above signal",
-    "above a rising 20-day",
-    "up-volume > down-volume",
-    "PENALTY: below a falling 50-day"
-   ],
-   "flags": [
-    "higher_low",
-    "macd_above",
-    "rising_20d",
-    "up_volume",
-    "pen_falling_50d"
-   ],
-   "feat": {
-    "pattern_forming": false,
-    "pattern_broke_out": false,
-    "rsi_divergence": false,
-    "fresh_60d_low": false,
-    "rsi14_below_40": false,
-    "below_20d": false,
-    "pullback_8pct": true,
-    "volume_drying": true,
-    "higher_low": true,
-    "macd_cross": false,
-    "macd_above": true,
-    "rising_20d": true,
-    "up_volume": true,
-    "reclaim_50d": false,
-    "below_falling_50d": true
-   },
-   "pre": 29,
-   "pre_label": "MIXED",
-   "price": 49.65
-  },
-  "SNDK": {
    "score": 10,
    "label": "WEAK",
    "why": [
@@ -1295,7 +1325,77 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 85.89
+   "price": 662.52
+  },
+  "QQQI": {
+   "score": 5,
+   "label": "WEAK",
+   "why": [
+    "higher low",
+    "MACD above signal",
+    "PENALTY: below a falling 50-day"
+   ],
+   "flags": [
+    "higher_low",
+    "macd_above",
+    "pen_falling_50d"
+   ],
+   "feat": {
+    "pattern_forming": false,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": false,
+    "below_20d": true,
+    "pullback_8pct": true,
+    "volume_drying": true,
+    "higher_low": true,
+    "macd_cross": false,
+    "macd_above": true,
+    "rising_20d": false,
+    "up_volume": false,
+    "reclaim_50d": false,
+    "below_falling_50d": true
+   },
+   "pre": 43,
+   "pre_label": "PULLING BACK",
+   "price": 49.42
+  },
+  "SNDK": {
+   "score": 10,
+   "label": "WEAK",
+   "why": [
+    "higher low",
+    "MACD above signal",
+    "up-volume > down-volume",
+    "PENALTY: below a falling 50-day"
+   ],
+   "flags": [
+    "higher_low",
+    "macd_above",
+    "up_volume",
+    "pen_falling_50d"
+   ],
+   "feat": {
+    "pattern_forming": false,
+    "pattern_broke_out": false,
+    "rsi_divergence": false,
+    "fresh_60d_low": false,
+    "rsi14_below_40": true,
+    "below_20d": true,
+    "pullback_8pct": true,
+    "volume_drying": true,
+    "higher_low": true,
+    "macd_cross": false,
+    "macd_above": true,
+    "rising_20d": false,
+    "up_volume": true,
+    "reclaim_50d": false,
+    "below_falling_50d": true
+   },
+   "pre": 57,
+   "pre_label": "PULLING BACK",
+   "price": 83.77
   },
   "SOXL": {
    "score": 5,
@@ -1329,7 +1429,7 @@
    },
    "pre": 43,
    "pre_label": "PULLING BACK",
-   "price": 34.74
+   "price": 33.7
   },
   "SPCX": {
    "score": 45,
@@ -1367,7 +1467,7 @@
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 151.41,
+   "price": 152.34,
    "pattern": {
     "name": "bull flag",
     "state": "forming",
@@ -1376,13 +1476,12 @@
    }
   },
   "VST": {
-   "score": 55,
+   "score": 45,
    "label": "CONSTRUCTIVE",
    "why": [
     "bull flag forming",
     "higher low",
     "MACD above signal",
-    "above a rising 20-day",
     "up-volume > down-volume",
     "reclaimed the 50-day"
    ],
@@ -1390,7 +1489,6 @@
     "bull_flag:forming",
     "higher_low",
     "macd_above",
-    "rising_20d",
     "up_volume",
     "reclaim_50d"
    ],
@@ -1400,25 +1498,25 @@
     "rsi_divergence": false,
     "fresh_60d_low": false,
     "rsi14_below_40": false,
-    "below_20d": false,
+    "below_20d": true,
     "pullback_8pct": true,
     "volume_drying": true,
     "higher_low": true,
     "macd_cross": false,
     "macd_above": true,
-    "rising_20d": true,
+    "rising_20d": false,
     "up_volume": true,
     "reclaim_50d": true,
     "below_falling_50d": false
    },
-   "pre": 43,
+   "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 141.66,
+   "price": 138.68,
    "pattern": {
     "name": "bull flag",
     "state": "forming",
     "trigger": 151.73,
-    "support": 140.57
+    "support": 138.2
    }
   },
   "MNST": {
@@ -1457,7 +1555,7 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 43.93,
+   "price": 43.85,
    "pattern": {
     "name": "double bottom",
     "state": "near",
@@ -1495,7 +1593,7 @@
    },
    "pre": 57,
    "pre_label": "PULLING BACK",
-   "price": 112.75,
+   "price": 112.74,
    "pattern": {
     "name": "double bottom",
     "state": "forming",
@@ -1537,7 +1635,7 @@
    },
    "pre": 0,
    "pre_label": "EXTENDED",
-   "price": 230.94,
+   "price": 228.02,
    "pattern": {
     "name": "double bottom",
     "state": "breakout",
@@ -1546,18 +1644,16 @@
    }
   },
   "UNP": {
-   "score": 40,
-   "label": "CONSTRUCTIVE",
+   "score": 30,
+   "label": "NEUTRAL",
    "why": [
     "double bottom forming",
     "MACD crossed up",
-    "above a rising 20-day",
     "up-volume > down-volume"
    ],
    "flags": [
     "double_bottom:forming",
     "macd_cross",
-    "rising_20d",
     "up_volume"
    ],
    "feat": {
@@ -1566,20 +1662,20 @@
     "rsi_divergence": false,
     "fresh_60d_low": false,
     "rsi14_below_40": false,
-    "below_20d": false,
+    "below_20d": true,
     "pullback_8pct": false,
-    "volume_drying": true,
+    "volume_drying": false,
     "higher_low": false,
     "macd_cross": true,
     "macd_above": false,
-    "rising_20d": true,
+    "rising_20d": false,
     "up_volume": true,
     "reclaim_50d": false,
     "below_falling_50d": false
    },
    "pre": 29,
    "pre_label": "MIXED",
-   "price": 290.08,
+   "price": 288.77,
    "pattern": {
     "name": "double bottom",
     "state": "forming",
@@ -1588,16 +1684,14 @@
    }
   },
   "CPAY": {
-   "score": 40,
+   "score": 35,
    "label": "CONSTRUCTIVE",
    "why": [
     "double bottom near trigger",
-    "MACD above signal",
     "above a rising 20-day"
    ],
    "flags": [
     "double_bottom:near",
-    "macd_above",
     "rising_20d"
    ],
    "feat": {
@@ -1611,7 +1705,7 @@
     "volume_drying": false,
     "higher_low": false,
     "macd_cross": false,
-    "macd_above": true,
+    "macd_above": false,
     "rising_20d": true,
     "up_volume": false,
     "reclaim_50d": false,
@@ -1619,7 +1713,7 @@
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 463.66,
+   "price": 461.87,
    "pattern": {
     "name": "double bottom",
     "state": "near",
@@ -1657,19 +1751,17 @@
    },
    "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 338.86
+   "price": 337.33
   },
   "MA": {
-   "score": 25,
+   "score": 15,
    "label": "NEUTRAL",
    "why": [
     "MACD crossed up",
-    "above a rising 20-day",
     "up-volume > down-volume"
    ],
    "flags": [
     "macd_cross",
-    "rising_20d",
     "up_volume"
    ],
    "feat": {
@@ -1678,20 +1770,20 @@
     "rsi_divergence": false,
     "fresh_60d_low": false,
     "rsi14_below_40": false,
-    "below_20d": false,
+    "below_20d": true,
     "pullback_8pct": false,
     "volume_drying": false,
     "higher_low": false,
     "macd_cross": true,
     "macd_above": false,
-    "rising_20d": true,
+    "rising_20d": false,
     "up_volume": true,
     "reclaim_50d": false,
     "below_falling_50d": false
    },
-   "pre": 0,
+   "pre": 14,
    "pre_label": "EXTENDED",
-   "price": 670.85
+   "price": 663.6
   }
  }
 }
